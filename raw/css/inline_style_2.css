@@ -1,0 +1,1355 @@
+:root {
+  --v-anchor-base: #ff8700;
+  --v-primary-base: #ff8700;
+  --v-primary-lighten5: #ffff9d;
+  --v-primary-lighten4: #fff681;
+  --v-primary-lighten3: #ffda66;
+  --v-primary-lighten2: #ffbd4a;
+  --v-primary-lighten1: #ffa22c;
+  --v-primary-darken1: #df6d00;
+  --v-primary-darken2: #bf5300;
+  --v-primary-darken3: #a03a00;
+  --v-primary-darken4: #831f00;
+  --v-secondary-base: #002357;
+  --v-secondary-lighten5: #8f99db;
+  --v-secondary-lighten4: #7480bf;
+  --v-secondary-lighten3: #5a67a4;
+  --v-secondary-lighten2: #3f4f89;
+  --v-secondary-lighten1: #243870;
+  --v-secondary-darken1: #000e3f;
+  --v-secondary-darken2: #00002a;
+  --v-secondary-darken3: #000018;
+  --v-secondary-darken4: #000000;
+  --v-accent-base: #43ced7;
+  --v-accent-lighten5: #e2ffff;
+  --v-accent-lighten4: #c3ffff;
+  --v-accent-lighten3: #a5ffff;
+  --v-accent-lighten2: #86ffff;
+  --v-accent-lighten1: #66eaf3;
+  --v-accent-darken1: #0cb2bb;
+  --v-accent-darken2: #0097a0;
+  --v-accent-darken3: #007d86;
+  --v-accent-darken4: #00636d;
+  --v-error-base: #f1416c;
+  --v-error-lighten5: #ffd5f2;
+  --v-error-lighten4: #ffb8d6;
+  --v-error-lighten3: #ff9bba;
+  --v-error-lighten2: #ff7e9f;
+  --v-error-lighten1: #ff6085;
+  --v-error-darken1: #d21a54;
+  --v-error-darken2: #b2003d;
+  --v-error-darken3: #930028;
+  --v-error-darken4: #750014;
+  --v-info-base: #019ef6;
+  --v-info-lighten5: #d0ffff;
+  --v-info-lighten4: #b0ffff;
+  --v-info-lighten3: #90f0ff;
+  --v-info-lighten2: #6ed4ff;
+  --v-info-lighten1: #48b9ff;
+  --v-info-darken1: #0084d9;
+  --v-info-darken2: #006bbd;
+  --v-info-darken3: #0053a2;
+  --v-info-darken4: #003d87;
+  --v-success-base: #50cd89;
+  --v-success-lighten5: #e5ffff;
+  --v-success-lighten4: #c7fff7;
+  --v-success-lighten3: #a9ffdb;
+  --v-success-lighten2: #8cffbf;
+  --v-success-lighten1: #6eeaa3;
+  --v-success-darken1: #2eb16f;
+  --v-success-darken2: #009657;
+  --v-success-darken3: #007b3f;
+  --v-success-darken4: #006128;
+  --v-warning-base: #ff9d00;
+  --v-warning-lighten5: #ffffa3;
+  --v-warning-lighten4: #ffff87;
+  --v-warning-lighten3: #fff06a;
+  --v-warning-lighten2: #ffd44e;
+  --v-warning-lighten1: #ffb82f;
+  --v-warning-darken1: #df8300;
+  --v-warning-darken2: #c06900;
+  --v-warning-darken3: #a15100;
+  --v-warning-darken4: #843900;
+  --v-lightSecondary-base: #3d587f;
+  --v-lightSecondary-lighten5: #c2dbff;
+  --v-lightSecondary-lighten4: #a6bfec;
+  --v-lightSecondary-lighten3: #8ba4d0;
+  --v-lightSecondary-lighten2: #718ab4;
+  --v-lightSecondary-lighten1: #577099;
+  --v-lightSecondary-darken1: #234166;
+  --v-lightSecondary-darken2: #032b4e;
+  --v-lightSecondary-darken3: #001737;
+  --v-lightSecondary-darken4: #000022;
+  --v-danger-base: #a61a14;
+  --v-danger-lighten5: #ffa98c;
+  --v-danger-lighten4: #ff8d72;
+  --v-danger-lighten3: #ff7259;
+  --v-danger-lighten2: #e55641;
+  --v-danger-lighten1: #c53a2a;
+  --v-danger-darken1: #870000;
+  --v-danger-darken2: #6a0000;
+  --v-danger-darken3: #500000;
+  --v-danger-darken4: #410000;
+  --v-back-base: #f7f9fe;
+  --v-back-lighten5: #ffffff;
+  --v-back-lighten4: #ffffff;
+  --v-back-lighten3: #ffffff;
+  --v-back-lighten2: #ffffff;
+  --v-back-lighten1: #ffffff;
+  --v-back-darken1: #dbdce1;
+  --v-back-darken2: #bfc1c5;
+  --v-back-darken3: #a4a5aa;
+  --v-back-darken4: #898b90;
+  --v-tableHeader-base: #dae3ed;
+  --v-tableHeader-lighten5: #ffffff;
+  --v-tableHeader-lighten4: #ffffff;
+  --v-tableHeader-lighten3: #ffffff;
+  --v-tableHeader-lighten2: #ffffff;
+  --v-tableHeader-lighten1: #f7ffff;
+  --v-tableHeader-darken1: #bec7d1;
+  --v-tableHeader-darken2: #a3acb5;
+  --v-tableHeader-darken3: #89919a;
+  --v-tableHeader-darken4: #6f7880;
+  --v-cardBack-base: #f4f3f3;
+  --v-cardBack-lighten5: #ffffff;
+  --v-cardBack-lighten4: #ffffff;
+  --v-cardBack-lighten3: #ffffff;
+  --v-cardBack-lighten2: #ffffff;
+  --v-cardBack-lighten1: #ffffff;
+  --v-cardBack-darken1: #d8d7d7;
+  --v-cardBack-darken2: #bcbbbb;
+  --v-cardBack-darken3: #a1a0a0;
+  --v-cardBack-darken4: #878686;
+  --v-snow-base: #ffffff;
+  --v-snow-lighten5: #ffffff;
+  --v-snow-lighten4: #ffffff;
+  --v-snow-lighten3: #ffffff;
+  --v-snow-lighten2: #ffffff;
+  --v-snow-lighten1: #ffffff;
+  --v-snow-darken1: #e2e2e2;
+  --v-snow-darken2: #c6c6c6;
+  --v-snow-darken3: #ababab;
+  --v-snow-darken4: #919191;
+  --v-success_important-base: #04844b;
+  --v-success_important-lighten5: #a7ffcd;
+  --v-success_important-lighten4: #8af3b1;
+  --v-success_important-lighten3: #6ed697;
+  --v-success_important-lighten2: #51ba7c;
+  --v-success_important-lighten1: #329f63;
+  --v-success_important-darken1: #006a34;
+  --v-success_important-darken2: #00511e;
+  --v-success_important-darken3: #003907;
+  --v-success_important-darken4: #002600;
+  --v-black_theme-base: #080707;
+  --v-black_theme-lighten5: #7c7c7c;
+  --v-black_theme-lighten4: #646363;
+  --v-black_theme-lighten3: #4c4b4b;
+  --v-black_theme-lighten2: #353434;
+  --v-black_theme-lighten1: #201f1f;
+  --v-black_theme-darken1: #000000;
+  --v-black_theme-darken2: #000000;
+  --v-black_theme-darken3: #000000;
+  --v-black_theme-darken4: #000000;
+}
+
+.v-application a { color: var(--v-anchor-base); }
+.v-application .primary {
+  background-color: var(--v-primary-base) !important;
+  border-color: var(--v-primary-base) !important;
+}
+.v-application .primary--text {
+  color: var(--v-primary-base) !important;
+  caret-color: var(--v-primary-base) !important;
+}
+.v-application .primary.lighten-5 {
+  background-color: var(--v-primary-lighten5) !important;
+  border-color: var(--v-primary-lighten5) !important;
+}
+.v-application .primary--text.text--lighten-5 {
+  color: var(--v-primary-lighten5) !important;
+  caret-color: var(--v-primary-lighten5) !important;
+}
+.v-application .primary.lighten-4 {
+  background-color: var(--v-primary-lighten4) !important;
+  border-color: var(--v-primary-lighten4) !important;
+}
+.v-application .primary--text.text--lighten-4 {
+  color: var(--v-primary-lighten4) !important;
+  caret-color: var(--v-primary-lighten4) !important;
+}
+.v-application .primary.lighten-3 {
+  background-color: var(--v-primary-lighten3) !important;
+  border-color: var(--v-primary-lighten3) !important;
+}
+.v-application .primary--text.text--lighten-3 {
+  color: var(--v-primary-lighten3) !important;
+  caret-color: var(--v-primary-lighten3) !important;
+}
+.v-application .primary.lighten-2 {
+  background-color: var(--v-primary-lighten2) !important;
+  border-color: var(--v-primary-lighten2) !important;
+}
+.v-application .primary--text.text--lighten-2 {
+  color: var(--v-primary-lighten2) !important;
+  caret-color: var(--v-primary-lighten2) !important;
+}
+.v-application .primary.lighten-1 {
+  background-color: var(--v-primary-lighten1) !important;
+  border-color: var(--v-primary-lighten1) !important;
+}
+.v-application .primary--text.text--lighten-1 {
+  color: var(--v-primary-lighten1) !important;
+  caret-color: var(--v-primary-lighten1) !important;
+}
+.v-application .primary.darken-1 {
+  background-color: var(--v-primary-darken1) !important;
+  border-color: var(--v-primary-darken1) !important;
+}
+.v-application .primary--text.text--darken-1 {
+  color: var(--v-primary-darken1) !important;
+  caret-color: var(--v-primary-darken1) !important;
+}
+.v-application .primary.darken-2 {
+  background-color: var(--v-primary-darken2) !important;
+  border-color: var(--v-primary-darken2) !important;
+}
+.v-application .primary--text.text--darken-2 {
+  color: var(--v-primary-darken2) !important;
+  caret-color: var(--v-primary-darken2) !important;
+}
+.v-application .primary.darken-3 {
+  background-color: var(--v-primary-darken3) !important;
+  border-color: var(--v-primary-darken3) !important;
+}
+.v-application .primary--text.text--darken-3 {
+  color: var(--v-primary-darken3) !important;
+  caret-color: var(--v-primary-darken3) !important;
+}
+.v-application .primary.darken-4 {
+  background-color: var(--v-primary-darken4) !important;
+  border-color: var(--v-primary-darken4) !important;
+}
+.v-application .primary--text.text--darken-4 {
+  color: var(--v-primary-darken4) !important;
+  caret-color: var(--v-primary-darken4) !important;
+}
+.v-application .secondary {
+  background-color: var(--v-secondary-base) !important;
+  border-color: var(--v-secondary-base) !important;
+}
+.v-application .secondary--text {
+  color: var(--v-secondary-base) !important;
+  caret-color: var(--v-secondary-base) !important;
+}
+.v-application .secondary.lighten-5 {
+  background-color: var(--v-secondary-lighten5) !important;
+  border-color: var(--v-secondary-lighten5) !important;
+}
+.v-application .secondary--text.text--lighten-5 {
+  color: var(--v-secondary-lighten5) !important;
+  caret-color: var(--v-secondary-lighten5) !important;
+}
+.v-application .secondary.lighten-4 {
+  background-color: var(--v-secondary-lighten4) !important;
+  border-color: var(--v-secondary-lighten4) !important;
+}
+.v-application .secondary--text.text--lighten-4 {
+  color: var(--v-secondary-lighten4) !important;
+  caret-color: var(--v-secondary-lighten4) !important;
+}
+.v-application .secondary.lighten-3 {
+  background-color: var(--v-secondary-lighten3) !important;
+  border-color: var(--v-secondary-lighten3) !important;
+}
+.v-application .secondary--text.text--lighten-3 {
+  color: var(--v-secondary-lighten3) !important;
+  caret-color: var(--v-secondary-lighten3) !important;
+}
+.v-application .secondary.lighten-2 {
+  background-color: var(--v-secondary-lighten2) !important;
+  border-color: var(--v-secondary-lighten2) !important;
+}
+.v-application .secondary--text.text--lighten-2 {
+  color: var(--v-secondary-lighten2) !important;
+  caret-color: var(--v-secondary-lighten2) !important;
+}
+.v-application .secondary.lighten-1 {
+  background-color: var(--v-secondary-lighten1) !important;
+  border-color: var(--v-secondary-lighten1) !important;
+}
+.v-application .secondary--text.text--lighten-1 {
+  color: var(--v-secondary-lighten1) !important;
+  caret-color: var(--v-secondary-lighten1) !important;
+}
+.v-application .secondary.darken-1 {
+  background-color: var(--v-secondary-darken1) !important;
+  border-color: var(--v-secondary-darken1) !important;
+}
+.v-application .secondary--text.text--darken-1 {
+  color: var(--v-secondary-darken1) !important;
+  caret-color: var(--v-secondary-darken1) !important;
+}
+.v-application .secondary.darken-2 {
+  background-color: var(--v-secondary-darken2) !important;
+  border-color: var(--v-secondary-darken2) !important;
+}
+.v-application .secondary--text.text--darken-2 {
+  color: var(--v-secondary-darken2) !important;
+  caret-color: var(--v-secondary-darken2) !important;
+}
+.v-application .secondary.darken-3 {
+  background-color: var(--v-secondary-darken3) !important;
+  border-color: var(--v-secondary-darken3) !important;
+}
+.v-application .secondary--text.text--darken-3 {
+  color: var(--v-secondary-darken3) !important;
+  caret-color: var(--v-secondary-darken3) !important;
+}
+.v-application .secondary.darken-4 {
+  background-color: var(--v-secondary-darken4) !important;
+  border-color: var(--v-secondary-darken4) !important;
+}
+.v-application .secondary--text.text--darken-4 {
+  color: var(--v-secondary-darken4) !important;
+  caret-color: var(--v-secondary-darken4) !important;
+}
+.v-application .accent {
+  background-color: var(--v-accent-base) !important;
+  border-color: var(--v-accent-base) !important;
+}
+.v-application .accent--text {
+  color: var(--v-accent-base) !important;
+  caret-color: var(--v-accent-base) !important;
+}
+.v-application .accent.lighten-5 {
+  background-color: var(--v-accent-lighten5) !important;
+  border-color: var(--v-accent-lighten5) !important;
+}
+.v-application .accent--text.text--lighten-5 {
+  color: var(--v-accent-lighten5) !important;
+  caret-color: var(--v-accent-lighten5) !important;
+}
+.v-application .accent.lighten-4 {
+  background-color: var(--v-accent-lighten4) !important;
+  border-color: var(--v-accent-lighten4) !important;
+}
+.v-application .accent--text.text--lighten-4 {
+  color: var(--v-accent-lighten4) !important;
+  caret-color: var(--v-accent-lighten4) !important;
+}
+.v-application .accent.lighten-3 {
+  background-color: var(--v-accent-lighten3) !important;
+  border-color: var(--v-accent-lighten3) !important;
+}
+.v-application .accent--text.text--lighten-3 {
+  color: var(--v-accent-lighten3) !important;
+  caret-color: var(--v-accent-lighten3) !important;
+}
+.v-application .accent.lighten-2 {
+  background-color: var(--v-accent-lighten2) !important;
+  border-color: var(--v-accent-lighten2) !important;
+}
+.v-application .accent--text.text--lighten-2 {
+  color: var(--v-accent-lighten2) !important;
+  caret-color: var(--v-accent-lighten2) !important;
+}
+.v-application .accent.lighten-1 {
+  background-color: var(--v-accent-lighten1) !important;
+  border-color: var(--v-accent-lighten1) !important;
+}
+.v-application .accent--text.text--lighten-1 {
+  color: var(--v-accent-lighten1) !important;
+  caret-color: var(--v-accent-lighten1) !important;
+}
+.v-application .accent.darken-1 {
+  background-color: var(--v-accent-darken1) !important;
+  border-color: var(--v-accent-darken1) !important;
+}
+.v-application .accent--text.text--darken-1 {
+  color: var(--v-accent-darken1) !important;
+  caret-color: var(--v-accent-darken1) !important;
+}
+.v-application .accent.darken-2 {
+  background-color: var(--v-accent-darken2) !important;
+  border-color: var(--v-accent-darken2) !important;
+}
+.v-application .accent--text.text--darken-2 {
+  color: var(--v-accent-darken2) !important;
+  caret-color: var(--v-accent-darken2) !important;
+}
+.v-application .accent.darken-3 {
+  background-color: var(--v-accent-darken3) !important;
+  border-color: var(--v-accent-darken3) !important;
+}
+.v-application .accent--text.text--darken-3 {
+  color: var(--v-accent-darken3) !important;
+  caret-color: var(--v-accent-darken3) !important;
+}
+.v-application .accent.darken-4 {
+  background-color: var(--v-accent-darken4) !important;
+  border-color: var(--v-accent-darken4) !important;
+}
+.v-application .accent--text.text--darken-4 {
+  color: var(--v-accent-darken4) !important;
+  caret-color: var(--v-accent-darken4) !important;
+}
+.v-application .error {
+  background-color: var(--v-error-base) !important;
+  border-color: var(--v-error-base) !important;
+}
+.v-application .error--text {
+  color: var(--v-error-base) !important;
+  caret-color: var(--v-error-base) !important;
+}
+.v-application .error.lighten-5 {
+  background-color: var(--v-error-lighten5) !important;
+  border-color: var(--v-error-lighten5) !important;
+}
+.v-application .error--text.text--lighten-5 {
+  color: var(--v-error-lighten5) !important;
+  caret-color: var(--v-error-lighten5) !important;
+}
+.v-application .error.lighten-4 {
+  background-color: var(--v-error-lighten4) !important;
+  border-color: var(--v-error-lighten4) !important;
+}
+.v-application .error--text.text--lighten-4 {
+  color: var(--v-error-lighten4) !important;
+  caret-color: var(--v-error-lighten4) !important;
+}
+.v-application .error.lighten-3 {
+  background-color: var(--v-error-lighten3) !important;
+  border-color: var(--v-error-lighten3) !important;
+}
+.v-application .error--text.text--lighten-3 {
+  color: var(--v-error-lighten3) !important;
+  caret-color: var(--v-error-lighten3) !important;
+}
+.v-application .error.lighten-2 {
+  background-color: var(--v-error-lighten2) !important;
+  border-color: var(--v-error-lighten2) !important;
+}
+.v-application .error--text.text--lighten-2 {
+  color: var(--v-error-lighten2) !important;
+  caret-color: var(--v-error-lighten2) !important;
+}
+.v-application .error.lighten-1 {
+  background-color: var(--v-error-lighten1) !important;
+  border-color: var(--v-error-lighten1) !important;
+}
+.v-application .error--text.text--lighten-1 {
+  color: var(--v-error-lighten1) !important;
+  caret-color: var(--v-error-lighten1) !important;
+}
+.v-application .error.darken-1 {
+  background-color: var(--v-error-darken1) !important;
+  border-color: var(--v-error-darken1) !important;
+}
+.v-application .error--text.text--darken-1 {
+  color: var(--v-error-darken1) !important;
+  caret-color: var(--v-error-darken1) !important;
+}
+.v-application .error.darken-2 {
+  background-color: var(--v-error-darken2) !important;
+  border-color: var(--v-error-darken2) !important;
+}
+.v-application .error--text.text--darken-2 {
+  color: var(--v-error-darken2) !important;
+  caret-color: var(--v-error-darken2) !important;
+}
+.v-application .error.darken-3 {
+  background-color: var(--v-error-darken3) !important;
+  border-color: var(--v-error-darken3) !important;
+}
+.v-application .error--text.text--darken-3 {
+  color: var(--v-error-darken3) !important;
+  caret-color: var(--v-error-darken3) !important;
+}
+.v-application .error.darken-4 {
+  background-color: var(--v-error-darken4) !important;
+  border-color: var(--v-error-darken4) !important;
+}
+.v-application .error--text.text--darken-4 {
+  color: var(--v-error-darken4) !important;
+  caret-color: var(--v-error-darken4) !important;
+}
+.v-application .info {
+  background-color: var(--v-info-base) !important;
+  border-color: var(--v-info-base) !important;
+}
+.v-application .info--text {
+  color: var(--v-info-base) !important;
+  caret-color: var(--v-info-base) !important;
+}
+.v-application .info.lighten-5 {
+  background-color: var(--v-info-lighten5) !important;
+  border-color: var(--v-info-lighten5) !important;
+}
+.v-application .info--text.text--lighten-5 {
+  color: var(--v-info-lighten5) !important;
+  caret-color: var(--v-info-lighten5) !important;
+}
+.v-application .info.lighten-4 {
+  background-color: var(--v-info-lighten4) !important;
+  border-color: var(--v-info-lighten4) !important;
+}
+.v-application .info--text.text--lighten-4 {
+  color: var(--v-info-lighten4) !important;
+  caret-color: var(--v-info-lighten4) !important;
+}
+.v-application .info.lighten-3 {
+  background-color: var(--v-info-lighten3) !important;
+  border-color: var(--v-info-lighten3) !important;
+}
+.v-application .info--text.text--lighten-3 {
+  color: var(--v-info-lighten3) !important;
+  caret-color: var(--v-info-lighten3) !important;
+}
+.v-application .info.lighten-2 {
+  background-color: var(--v-info-lighten2) !important;
+  border-color: var(--v-info-lighten2) !important;
+}
+.v-application .info--text.text--lighten-2 {
+  color: var(--v-info-lighten2) !important;
+  caret-color: var(--v-info-lighten2) !important;
+}
+.v-application .info.lighten-1 {
+  background-color: var(--v-info-lighten1) !important;
+  border-color: var(--v-info-lighten1) !important;
+}
+.v-application .info--text.text--lighten-1 {
+  color: var(--v-info-lighten1) !important;
+  caret-color: var(--v-info-lighten1) !important;
+}
+.v-application .info.darken-1 {
+  background-color: var(--v-info-darken1) !important;
+  border-color: var(--v-info-darken1) !important;
+}
+.v-application .info--text.text--darken-1 {
+  color: var(--v-info-darken1) !important;
+  caret-color: var(--v-info-darken1) !important;
+}
+.v-application .info.darken-2 {
+  background-color: var(--v-info-darken2) !important;
+  border-color: var(--v-info-darken2) !important;
+}
+.v-application .info--text.text--darken-2 {
+  color: var(--v-info-darken2) !important;
+  caret-color: var(--v-info-darken2) !important;
+}
+.v-application .info.darken-3 {
+  background-color: var(--v-info-darken3) !important;
+  border-color: var(--v-info-darken3) !important;
+}
+.v-application .info--text.text--darken-3 {
+  color: var(--v-info-darken3) !important;
+  caret-color: var(--v-info-darken3) !important;
+}
+.v-application .info.darken-4 {
+  background-color: var(--v-info-darken4) !important;
+  border-color: var(--v-info-darken4) !important;
+}
+.v-application .info--text.text--darken-4 {
+  color: var(--v-info-darken4) !important;
+  caret-color: var(--v-info-darken4) !important;
+}
+.v-application .success {
+  background-color: var(--v-success-base) !important;
+  border-color: var(--v-success-base) !important;
+}
+.v-application .success--text {
+  color: var(--v-success-base) !important;
+  caret-color: var(--v-success-base) !important;
+}
+.v-application .success.lighten-5 {
+  background-color: var(--v-success-lighten5) !important;
+  border-color: var(--v-success-lighten5) !important;
+}
+.v-application .success--text.text--lighten-5 {
+  color: var(--v-success-lighten5) !important;
+  caret-color: var(--v-success-lighten5) !important;
+}
+.v-application .success.lighten-4 {
+  background-color: var(--v-success-lighten4) !important;
+  border-color: var(--v-success-lighten4) !important;
+}
+.v-application .success--text.text--lighten-4 {
+  color: var(--v-success-lighten4) !important;
+  caret-color: var(--v-success-lighten4) !important;
+}
+.v-application .success.lighten-3 {
+  background-color: var(--v-success-lighten3) !important;
+  border-color: var(--v-success-lighten3) !important;
+}
+.v-application .success--text.text--lighten-3 {
+  color: var(--v-success-lighten3) !important;
+  caret-color: var(--v-success-lighten3) !important;
+}
+.v-application .success.lighten-2 {
+  background-color: var(--v-success-lighten2) !important;
+  border-color: var(--v-success-lighten2) !important;
+}
+.v-application .success--text.text--lighten-2 {
+  color: var(--v-success-lighten2) !important;
+  caret-color: var(--v-success-lighten2) !important;
+}
+.v-application .success.lighten-1 {
+  background-color: var(--v-success-lighten1) !important;
+  border-color: var(--v-success-lighten1) !important;
+}
+.v-application .success--text.text--lighten-1 {
+  color: var(--v-success-lighten1) !important;
+  caret-color: var(--v-success-lighten1) !important;
+}
+.v-application .success.darken-1 {
+  background-color: var(--v-success-darken1) !important;
+  border-color: var(--v-success-darken1) !important;
+}
+.v-application .success--text.text--darken-1 {
+  color: var(--v-success-darken1) !important;
+  caret-color: var(--v-success-darken1) !important;
+}
+.v-application .success.darken-2 {
+  background-color: var(--v-success-darken2) !important;
+  border-color: var(--v-success-darken2) !important;
+}
+.v-application .success--text.text--darken-2 {
+  color: var(--v-success-darken2) !important;
+  caret-color: var(--v-success-darken2) !important;
+}
+.v-application .success.darken-3 {
+  background-color: var(--v-success-darken3) !important;
+  border-color: var(--v-success-darken3) !important;
+}
+.v-application .success--text.text--darken-3 {
+  color: var(--v-success-darken3) !important;
+  caret-color: var(--v-success-darken3) !important;
+}
+.v-application .success.darken-4 {
+  background-color: var(--v-success-darken4) !important;
+  border-color: var(--v-success-darken4) !important;
+}
+.v-application .success--text.text--darken-4 {
+  color: var(--v-success-darken4) !important;
+  caret-color: var(--v-success-darken4) !important;
+}
+.v-application .warning {
+  background-color: var(--v-warning-base) !important;
+  border-color: var(--v-warning-base) !important;
+}
+.v-application .warning--text {
+  color: var(--v-warning-base) !important;
+  caret-color: var(--v-warning-base) !important;
+}
+.v-application .warning.lighten-5 {
+  background-color: var(--v-warning-lighten5) !important;
+  border-color: var(--v-warning-lighten5) !important;
+}
+.v-application .warning--text.text--lighten-5 {
+  color: var(--v-warning-lighten5) !important;
+  caret-color: var(--v-warning-lighten5) !important;
+}
+.v-application .warning.lighten-4 {
+  background-color: var(--v-warning-lighten4) !important;
+  border-color: var(--v-warning-lighten4) !important;
+}
+.v-application .warning--text.text--lighten-4 {
+  color: var(--v-warning-lighten4) !important;
+  caret-color: var(--v-warning-lighten4) !important;
+}
+.v-application .warning.lighten-3 {
+  background-color: var(--v-warning-lighten3) !important;
+  border-color: var(--v-warning-lighten3) !important;
+}
+.v-application .warning--text.text--lighten-3 {
+  color: var(--v-warning-lighten3) !important;
+  caret-color: var(--v-warning-lighten3) !important;
+}
+.v-application .warning.lighten-2 {
+  background-color: var(--v-warning-lighten2) !important;
+  border-color: var(--v-warning-lighten2) !important;
+}
+.v-application .warning--text.text--lighten-2 {
+  color: var(--v-warning-lighten2) !important;
+  caret-color: var(--v-warning-lighten2) !important;
+}
+.v-application .warning.lighten-1 {
+  background-color: var(--v-warning-lighten1) !important;
+  border-color: var(--v-warning-lighten1) !important;
+}
+.v-application .warning--text.text--lighten-1 {
+  color: var(--v-warning-lighten1) !important;
+  caret-color: var(--v-warning-lighten1) !important;
+}
+.v-application .warning.darken-1 {
+  background-color: var(--v-warning-darken1) !important;
+  border-color: var(--v-warning-darken1) !important;
+}
+.v-application .warning--text.text--darken-1 {
+  color: var(--v-warning-darken1) !important;
+  caret-color: var(--v-warning-darken1) !important;
+}
+.v-application .warning.darken-2 {
+  background-color: var(--v-warning-darken2) !important;
+  border-color: var(--v-warning-darken2) !important;
+}
+.v-application .warning--text.text--darken-2 {
+  color: var(--v-warning-darken2) !important;
+  caret-color: var(--v-warning-darken2) !important;
+}
+.v-application .warning.darken-3 {
+  background-color: var(--v-warning-darken3) !important;
+  border-color: var(--v-warning-darken3) !important;
+}
+.v-application .warning--text.text--darken-3 {
+  color: var(--v-warning-darken3) !important;
+  caret-color: var(--v-warning-darken3) !important;
+}
+.v-application .warning.darken-4 {
+  background-color: var(--v-warning-darken4) !important;
+  border-color: var(--v-warning-darken4) !important;
+}
+.v-application .warning--text.text--darken-4 {
+  color: var(--v-warning-darken4) !important;
+  caret-color: var(--v-warning-darken4) !important;
+}
+.v-application .lightSecondary {
+  background-color: var(--v-lightSecondary-base) !important;
+  border-color: var(--v-lightSecondary-base) !important;
+}
+.v-application .lightSecondary--text {
+  color: var(--v-lightSecondary-base) !important;
+  caret-color: var(--v-lightSecondary-base) !important;
+}
+.v-application .lightSecondary.lighten-5 {
+  background-color: var(--v-lightSecondary-lighten5) !important;
+  border-color: var(--v-lightSecondary-lighten5) !important;
+}
+.v-application .lightSecondary--text.text--lighten-5 {
+  color: var(--v-lightSecondary-lighten5) !important;
+  caret-color: var(--v-lightSecondary-lighten5) !important;
+}
+.v-application .lightSecondary.lighten-4 {
+  background-color: var(--v-lightSecondary-lighten4) !important;
+  border-color: var(--v-lightSecondary-lighten4) !important;
+}
+.v-application .lightSecondary--text.text--lighten-4 {
+  color: var(--v-lightSecondary-lighten4) !important;
+  caret-color: var(--v-lightSecondary-lighten4) !important;
+}
+.v-application .lightSecondary.lighten-3 {
+  background-color: var(--v-lightSecondary-lighten3) !important;
+  border-color: var(--v-lightSecondary-lighten3) !important;
+}
+.v-application .lightSecondary--text.text--lighten-3 {
+  color: var(--v-lightSecondary-lighten3) !important;
+  caret-color: var(--v-lightSecondary-lighten3) !important;
+}
+.v-application .lightSecondary.lighten-2 {
+  background-color: var(--v-lightSecondary-lighten2) !important;
+  border-color: var(--v-lightSecondary-lighten2) !important;
+}
+.v-application .lightSecondary--text.text--lighten-2 {
+  color: var(--v-lightSecondary-lighten2) !important;
+  caret-color: var(--v-lightSecondary-lighten2) !important;
+}
+.v-application .lightSecondary.lighten-1 {
+  background-color: var(--v-lightSecondary-lighten1) !important;
+  border-color: var(--v-lightSecondary-lighten1) !important;
+}
+.v-application .lightSecondary--text.text--lighten-1 {
+  color: var(--v-lightSecondary-lighten1) !important;
+  caret-color: var(--v-lightSecondary-lighten1) !important;
+}
+.v-application .lightSecondary.darken-1 {
+  background-color: var(--v-lightSecondary-darken1) !important;
+  border-color: var(--v-lightSecondary-darken1) !important;
+}
+.v-application .lightSecondary--text.text--darken-1 {
+  color: var(--v-lightSecondary-darken1) !important;
+  caret-color: var(--v-lightSecondary-darken1) !important;
+}
+.v-application .lightSecondary.darken-2 {
+  background-color: var(--v-lightSecondary-darken2) !important;
+  border-color: var(--v-lightSecondary-darken2) !important;
+}
+.v-application .lightSecondary--text.text--darken-2 {
+  color: var(--v-lightSecondary-darken2) !important;
+  caret-color: var(--v-lightSecondary-darken2) !important;
+}
+.v-application .lightSecondary.darken-3 {
+  background-color: var(--v-lightSecondary-darken3) !important;
+  border-color: var(--v-lightSecondary-darken3) !important;
+}
+.v-application .lightSecondary--text.text--darken-3 {
+  color: var(--v-lightSecondary-darken3) !important;
+  caret-color: var(--v-lightSecondary-darken3) !important;
+}
+.v-application .lightSecondary.darken-4 {
+  background-color: var(--v-lightSecondary-darken4) !important;
+  border-color: var(--v-lightSecondary-darken4) !important;
+}
+.v-application .lightSecondary--text.text--darken-4 {
+  color: var(--v-lightSecondary-darken4) !important;
+  caret-color: var(--v-lightSecondary-darken4) !important;
+}
+.v-application .danger {
+  background-color: var(--v-danger-base) !important;
+  border-color: var(--v-danger-base) !important;
+}
+.v-application .danger--text {
+  color: var(--v-danger-base) !important;
+  caret-color: var(--v-danger-base) !important;
+}
+.v-application .danger.lighten-5 {
+  background-color: var(--v-danger-lighten5) !important;
+  border-color: var(--v-danger-lighten5) !important;
+}
+.v-application .danger--text.text--lighten-5 {
+  color: var(--v-danger-lighten5) !important;
+  caret-color: var(--v-danger-lighten5) !important;
+}
+.v-application .danger.lighten-4 {
+  background-color: var(--v-danger-lighten4) !important;
+  border-color: var(--v-danger-lighten4) !important;
+}
+.v-application .danger--text.text--lighten-4 {
+  color: var(--v-danger-lighten4) !important;
+  caret-color: var(--v-danger-lighten4) !important;
+}
+.v-application .danger.lighten-3 {
+  background-color: var(--v-danger-lighten3) !important;
+  border-color: var(--v-danger-lighten3) !important;
+}
+.v-application .danger--text.text--lighten-3 {
+  color: var(--v-danger-lighten3) !important;
+  caret-color: var(--v-danger-lighten3) !important;
+}
+.v-application .danger.lighten-2 {
+  background-color: var(--v-danger-lighten2) !important;
+  border-color: var(--v-danger-lighten2) !important;
+}
+.v-application .danger--text.text--lighten-2 {
+  color: var(--v-danger-lighten2) !important;
+  caret-color: var(--v-danger-lighten2) !important;
+}
+.v-application .danger.lighten-1 {
+  background-color: var(--v-danger-lighten1) !important;
+  border-color: var(--v-danger-lighten1) !important;
+}
+.v-application .danger--text.text--lighten-1 {
+  color: var(--v-danger-lighten1) !important;
+  caret-color: var(--v-danger-lighten1) !important;
+}
+.v-application .danger.darken-1 {
+  background-color: var(--v-danger-darken1) !important;
+  border-color: var(--v-danger-darken1) !important;
+}
+.v-application .danger--text.text--darken-1 {
+  color: var(--v-danger-darken1) !important;
+  caret-color: var(--v-danger-darken1) !important;
+}
+.v-application .danger.darken-2 {
+  background-color: var(--v-danger-darken2) !important;
+  border-color: var(--v-danger-darken2) !important;
+}
+.v-application .danger--text.text--darken-2 {
+  color: var(--v-danger-darken2) !important;
+  caret-color: var(--v-danger-darken2) !important;
+}
+.v-application .danger.darken-3 {
+  background-color: var(--v-danger-darken3) !important;
+  border-color: var(--v-danger-darken3) !important;
+}
+.v-application .danger--text.text--darken-3 {
+  color: var(--v-danger-darken3) !important;
+  caret-color: var(--v-danger-darken3) !important;
+}
+.v-application .danger.darken-4 {
+  background-color: var(--v-danger-darken4) !important;
+  border-color: var(--v-danger-darken4) !important;
+}
+.v-application .danger--text.text--darken-4 {
+  color: var(--v-danger-darken4) !important;
+  caret-color: var(--v-danger-darken4) !important;
+}
+.v-application .back {
+  background-color: var(--v-back-base) !important;
+  border-color: var(--v-back-base) !important;
+}
+.v-application .back--text {
+  color: var(--v-back-base) !important;
+  caret-color: var(--v-back-base) !important;
+}
+.v-application .back.lighten-5 {
+  background-color: var(--v-back-lighten5) !important;
+  border-color: var(--v-back-lighten5) !important;
+}
+.v-application .back--text.text--lighten-5 {
+  color: var(--v-back-lighten5) !important;
+  caret-color: var(--v-back-lighten5) !important;
+}
+.v-application .back.lighten-4 {
+  background-color: var(--v-back-lighten4) !important;
+  border-color: var(--v-back-lighten4) !important;
+}
+.v-application .back--text.text--lighten-4 {
+  color: var(--v-back-lighten4) !important;
+  caret-color: var(--v-back-lighten4) !important;
+}
+.v-application .back.lighten-3 {
+  background-color: var(--v-back-lighten3) !important;
+  border-color: var(--v-back-lighten3) !important;
+}
+.v-application .back--text.text--lighten-3 {
+  color: var(--v-back-lighten3) !important;
+  caret-color: var(--v-back-lighten3) !important;
+}
+.v-application .back.lighten-2 {
+  background-color: var(--v-back-lighten2) !important;
+  border-color: var(--v-back-lighten2) !important;
+}
+.v-application .back--text.text--lighten-2 {
+  color: var(--v-back-lighten2) !important;
+  caret-color: var(--v-back-lighten2) !important;
+}
+.v-application .back.lighten-1 {
+  background-color: var(--v-back-lighten1) !important;
+  border-color: var(--v-back-lighten1) !important;
+}
+.v-application .back--text.text--lighten-1 {
+  color: var(--v-back-lighten1) !important;
+  caret-color: var(--v-back-lighten1) !important;
+}
+.v-application .back.darken-1 {
+  background-color: var(--v-back-darken1) !important;
+  border-color: var(--v-back-darken1) !important;
+}
+.v-application .back--text.text--darken-1 {
+  color: var(--v-back-darken1) !important;
+  caret-color: var(--v-back-darken1) !important;
+}
+.v-application .back.darken-2 {
+  background-color: var(--v-back-darken2) !important;
+  border-color: var(--v-back-darken2) !important;
+}
+.v-application .back--text.text--darken-2 {
+  color: var(--v-back-darken2) !important;
+  caret-color: var(--v-back-darken2) !important;
+}
+.v-application .back.darken-3 {
+  background-color: var(--v-back-darken3) !important;
+  border-color: var(--v-back-darken3) !important;
+}
+.v-application .back--text.text--darken-3 {
+  color: var(--v-back-darken3) !important;
+  caret-color: var(--v-back-darken3) !important;
+}
+.v-application .back.darken-4 {
+  background-color: var(--v-back-darken4) !important;
+  border-color: var(--v-back-darken4) !important;
+}
+.v-application .back--text.text--darken-4 {
+  color: var(--v-back-darken4) !important;
+  caret-color: var(--v-back-darken4) !important;
+}
+.v-application .tableHeader {
+  background-color: var(--v-tableHeader-base) !important;
+  border-color: var(--v-tableHeader-base) !important;
+}
+.v-application .tableHeader--text {
+  color: var(--v-tableHeader-base) !important;
+  caret-color: var(--v-tableHeader-base) !important;
+}
+.v-application .tableHeader.lighten-5 {
+  background-color: var(--v-tableHeader-lighten5) !important;
+  border-color: var(--v-tableHeader-lighten5) !important;
+}
+.v-application .tableHeader--text.text--lighten-5 {
+  color: var(--v-tableHeader-lighten5) !important;
+  caret-color: var(--v-tableHeader-lighten5) !important;
+}
+.v-application .tableHeader.lighten-4 {
+  background-color: var(--v-tableHeader-lighten4) !important;
+  border-color: var(--v-tableHeader-lighten4) !important;
+}
+.v-application .tableHeader--text.text--lighten-4 {
+  color: var(--v-tableHeader-lighten4) !important;
+  caret-color: var(--v-tableHeader-lighten4) !important;
+}
+.v-application .tableHeader.lighten-3 {
+  background-color: var(--v-tableHeader-lighten3) !important;
+  border-color: var(--v-tableHeader-lighten3) !important;
+}
+.v-application .tableHeader--text.text--lighten-3 {
+  color: var(--v-tableHeader-lighten3) !important;
+  caret-color: var(--v-tableHeader-lighten3) !important;
+}
+.v-application .tableHeader.lighten-2 {
+  background-color: var(--v-tableHeader-lighten2) !important;
+  border-color: var(--v-tableHeader-lighten2) !important;
+}
+.v-application .tableHeader--text.text--lighten-2 {
+  color: var(--v-tableHeader-lighten2) !important;
+  caret-color: var(--v-tableHeader-lighten2) !important;
+}
+.v-application .tableHeader.lighten-1 {
+  background-color: var(--v-tableHeader-lighten1) !important;
+  border-color: var(--v-tableHeader-lighten1) !important;
+}
+.v-application .tableHeader--text.text--lighten-1 {
+  color: var(--v-tableHeader-lighten1) !important;
+  caret-color: var(--v-tableHeader-lighten1) !important;
+}
+.v-application .tableHeader.darken-1 {
+  background-color: var(--v-tableHeader-darken1) !important;
+  border-color: var(--v-tableHeader-darken1) !important;
+}
+.v-application .tableHeader--text.text--darken-1 {
+  color: var(--v-tableHeader-darken1) !important;
+  caret-color: var(--v-tableHeader-darken1) !important;
+}
+.v-application .tableHeader.darken-2 {
+  background-color: var(--v-tableHeader-darken2) !important;
+  border-color: var(--v-tableHeader-darken2) !important;
+}
+.v-application .tableHeader--text.text--darken-2 {
+  color: var(--v-tableHeader-darken2) !important;
+  caret-color: var(--v-tableHeader-darken2) !important;
+}
+.v-application .tableHeader.darken-3 {
+  background-color: var(--v-tableHeader-darken3) !important;
+  border-color: var(--v-tableHeader-darken3) !important;
+}
+.v-application .tableHeader--text.text--darken-3 {
+  color: var(--v-tableHeader-darken3) !important;
+  caret-color: var(--v-tableHeader-darken3) !important;
+}
+.v-application .tableHeader.darken-4 {
+  background-color: var(--v-tableHeader-darken4) !important;
+  border-color: var(--v-tableHeader-darken4) !important;
+}
+.v-application .tableHeader--text.text--darken-4 {
+  color: var(--v-tableHeader-darken4) !important;
+  caret-color: var(--v-tableHeader-darken4) !important;
+}
+.v-application .cardBack {
+  background-color: var(--v-cardBack-base) !important;
+  border-color: var(--v-cardBack-base) !important;
+}
+.v-application .cardBack--text {
+  color: var(--v-cardBack-base) !important;
+  caret-color: var(--v-cardBack-base) !important;
+}
+.v-application .cardBack.lighten-5 {
+  background-color: var(--v-cardBack-lighten5) !important;
+  border-color: var(--v-cardBack-lighten5) !important;
+}
+.v-application .cardBack--text.text--lighten-5 {
+  color: var(--v-cardBack-lighten5) !important;
+  caret-color: var(--v-cardBack-lighten5) !important;
+}
+.v-application .cardBack.lighten-4 {
+  background-color: var(--v-cardBack-lighten4) !important;
+  border-color: var(--v-cardBack-lighten4) !important;
+}
+.v-application .cardBack--text.text--lighten-4 {
+  color: var(--v-cardBack-lighten4) !important;
+  caret-color: var(--v-cardBack-lighten4) !important;
+}
+.v-application .cardBack.lighten-3 {
+  background-color: var(--v-cardBack-lighten3) !important;
+  border-color: var(--v-cardBack-lighten3) !important;
+}
+.v-application .cardBack--text.text--lighten-3 {
+  color: var(--v-cardBack-lighten3) !important;
+  caret-color: var(--v-cardBack-lighten3) !important;
+}
+.v-application .cardBack.lighten-2 {
+  background-color: var(--v-cardBack-lighten2) !important;
+  border-color: var(--v-cardBack-lighten2) !important;
+}
+.v-application .cardBack--text.text--lighten-2 {
+  color: var(--v-cardBack-lighten2) !important;
+  caret-color: var(--v-cardBack-lighten2) !important;
+}
+.v-application .cardBack.lighten-1 {
+  background-color: var(--v-cardBack-lighten1) !important;
+  border-color: var(--v-cardBack-lighten1) !important;
+}
+.v-application .cardBack--text.text--lighten-1 {
+  color: var(--v-cardBack-lighten1) !important;
+  caret-color: var(--v-cardBack-lighten1) !important;
+}
+.v-application .cardBack.darken-1 {
+  background-color: var(--v-cardBack-darken1) !important;
+  border-color: var(--v-cardBack-darken1) !important;
+}
+.v-application .cardBack--text.text--darken-1 {
+  color: var(--v-cardBack-darken1) !important;
+  caret-color: var(--v-cardBack-darken1) !important;
+}
+.v-application .cardBack.darken-2 {
+  background-color: var(--v-cardBack-darken2) !important;
+  border-color: var(--v-cardBack-darken2) !important;
+}
+.v-application .cardBack--text.text--darken-2 {
+  color: var(--v-cardBack-darken2) !important;
+  caret-color: var(--v-cardBack-darken2) !important;
+}
+.v-application .cardBack.darken-3 {
+  background-color: var(--v-cardBack-darken3) !important;
+  border-color: var(--v-cardBack-darken3) !important;
+}
+.v-application .cardBack--text.text--darken-3 {
+  color: var(--v-cardBack-darken3) !important;
+  caret-color: var(--v-cardBack-darken3) !important;
+}
+.v-application .cardBack.darken-4 {
+  background-color: var(--v-cardBack-darken4) !important;
+  border-color: var(--v-cardBack-darken4) !important;
+}
+.v-application .cardBack--text.text--darken-4 {
+  color: var(--v-cardBack-darken4) !important;
+  caret-color: var(--v-cardBack-darken4) !important;
+}
+.v-application .snow {
+  background-color: var(--v-snow-base) !important;
+  border-color: var(--v-snow-base) !important;
+}
+.v-application .snow--text {
+  color: var(--v-snow-base) !important;
+  caret-color: var(--v-snow-base) !important;
+}
+.v-application .snow.lighten-5 {
+  background-color: var(--v-snow-lighten5) !important;
+  border-color: var(--v-snow-lighten5) !important;
+}
+.v-application .snow--text.text--lighten-5 {
+  color: var(--v-snow-lighten5) !important;
+  caret-color: var(--v-snow-lighten5) !important;
+}
+.v-application .snow.lighten-4 {
+  background-color: var(--v-snow-lighten4) !important;
+  border-color: var(--v-snow-lighten4) !important;
+}
+.v-application .snow--text.text--lighten-4 {
+  color: var(--v-snow-lighten4) !important;
+  caret-color: var(--v-snow-lighten4) !important;
+}
+.v-application .snow.lighten-3 {
+  background-color: var(--v-snow-lighten3) !important;
+  border-color: var(--v-snow-lighten3) !important;
+}
+.v-application .snow--text.text--lighten-3 {
+  color: var(--v-snow-lighten3) !important;
+  caret-color: var(--v-snow-lighten3) !important;
+}
+.v-application .snow.lighten-2 {
+  background-color: var(--v-snow-lighten2) !important;
+  border-color: var(--v-snow-lighten2) !important;
+}
+.v-application .snow--text.text--lighten-2 {
+  color: var(--v-snow-lighten2) !important;
+  caret-color: var(--v-snow-lighten2) !important;
+}
+.v-application .snow.lighten-1 {
+  background-color: var(--v-snow-lighten1) !important;
+  border-color: var(--v-snow-lighten1) !important;
+}
+.v-application .snow--text.text--lighten-1 {
+  color: var(--v-snow-lighten1) !important;
+  caret-color: var(--v-snow-lighten1) !important;
+}
+.v-application .snow.darken-1 {
+  background-color: var(--v-snow-darken1) !important;
+  border-color: var(--v-snow-darken1) !important;
+}
+.v-application .snow--text.text--darken-1 {
+  color: var(--v-snow-darken1) !important;
+  caret-color: var(--v-snow-darken1) !important;
+}
+.v-application .snow.darken-2 {
+  background-color: var(--v-snow-darken2) !important;
+  border-color: var(--v-snow-darken2) !important;
+}
+.v-application .snow--text.text--darken-2 {
+  color: var(--v-snow-darken2) !important;
+  caret-color: var(--v-snow-darken2) !important;
+}
+.v-application .snow.darken-3 {
+  background-color: var(--v-snow-darken3) !important;
+  border-color: var(--v-snow-darken3) !important;
+}
+.v-application .snow--text.text--darken-3 {
+  color: var(--v-snow-darken3) !important;
+  caret-color: var(--v-snow-darken3) !important;
+}
+.v-application .snow.darken-4 {
+  background-color: var(--v-snow-darken4) !important;
+  border-color: var(--v-snow-darken4) !important;
+}
+.v-application .snow--text.text--darken-4 {
+  color: var(--v-snow-darken4) !important;
+  caret-color: var(--v-snow-darken4) !important;
+}
+.v-application .success_important {
+  background-color: var(--v-success_important-base) !important;
+  border-color: var(--v-success_important-base) !important;
+}
+.v-application .success_important--text {
+  color: var(--v-success_important-base) !important;
+  caret-color: var(--v-success_important-base) !important;
+}
+.v-application .success_important.lighten-5 {
+  background-color: var(--v-success_important-lighten5) !important;
+  border-color: var(--v-success_important-lighten5) !important;
+}
+.v-application .success_important--text.text--lighten-5 {
+  color: var(--v-success_important-lighten5) !important;
+  caret-color: var(--v-success_important-lighten5) !important;
+}
+.v-application .success_important.lighten-4 {
+  background-color: var(--v-success_important-lighten4) !important;
+  border-color: var(--v-success_important-lighten4) !important;
+}
+.v-application .success_important--text.text--lighten-4 {
+  color: var(--v-success_important-lighten4) !important;
+  caret-color: var(--v-success_important-lighten4) !important;
+}
+.v-application .success_important.lighten-3 {
+  background-color: var(--v-success_important-lighten3) !important;
+  border-color: var(--v-success_important-lighten3) !important;
+}
+.v-application .success_important--text.text--lighten-3 {
+  color: var(--v-success_important-lighten3) !important;
+  caret-color: var(--v-success_important-lighten3) !important;
+}
+.v-application .success_important.lighten-2 {
+  background-color: var(--v-success_important-lighten2) !important;
+  border-color: var(--v-success_important-lighten2) !important;
+}
+.v-application .success_important--text.text--lighten-2 {
+  color: var(--v-success_important-lighten2) !important;
+  caret-color: var(--v-success_important-lighten2) !important;
+}
+.v-application .success_important.lighten-1 {
+  background-color: var(--v-success_important-lighten1) !important;
+  border-color: var(--v-success_important-lighten1) !important;
+}
+.v-application .success_important--text.text--lighten-1 {
+  color: var(--v-success_important-lighten1) !important;
+  caret-color: var(--v-success_important-lighten1) !important;
+}
+.v-application .success_important.darken-1 {
+  background-color: var(--v-success_important-darken1) !important;
+  border-color: var(--v-success_important-darken1) !important;
+}
+.v-application .success_important--text.text--darken-1 {
+  color: var(--v-success_important-darken1) !important;
+  caret-color: var(--v-success_important-darken1) !important;
+}
+.v-application .success_important.darken-2 {
+  background-color: var(--v-success_important-darken2) !important;
+  border-color: var(--v-success_important-darken2) !important;
+}
+.v-application .success_important--text.text--darken-2 {
+  color: var(--v-success_important-darken2) !important;
+  caret-color: var(--v-success_important-darken2) !important;
+}
+.v-application .success_important.darken-3 {
+  background-color: var(--v-success_important-darken3) !important;
+  border-color: var(--v-success_important-darken3) !important;
+}
+.v-application .success_important--text.text--darken-3 {
+  color: var(--v-success_important-darken3) !important;
+  caret-color: var(--v-success_important-darken3) !important;
+}
+.v-application .success_important.darken-4 {
+  background-color: var(--v-success_important-darken4) !important;
+  border-color: var(--v-success_important-darken4) !important;
+}
+.v-application .success_important--text.text--darken-4 {
+  color: var(--v-success_important-darken4) !important;
+  caret-color: var(--v-success_important-darken4) !important;
+}
+.v-application .black_theme {
+  background-color: var(--v-black_theme-base) !important;
+  border-color: var(--v-black_theme-base) !important;
+}
+.v-application .black_theme--text {
+  color: var(--v-black_theme-base) !important;
+  caret-color: var(--v-black_theme-base) !important;
+}
+.v-application .black_theme.lighten-5 {
+  background-color: var(--v-black_theme-lighten5) !important;
+  border-color: var(--v-black_theme-lighten5) !important;
+}
+.v-application .black_theme--text.text--lighten-5 {
+  color: var(--v-black_theme-lighten5) !important;
+  caret-color: var(--v-black_theme-lighten5) !important;
+}
+.v-application .black_theme.lighten-4 {
+  background-color: var(--v-black_theme-lighten4) !important;
+  border-color: var(--v-black_theme-lighten4) !important;
+}
+.v-application .black_theme--text.text--lighten-4 {
+  color: var(--v-black_theme-lighten4) !important;
+  caret-color: var(--v-black_theme-lighten4) !important;
+}
+.v-application .black_theme.lighten-3 {
+  background-color: var(--v-black_theme-lighten3) !important;
+  border-color: var(--v-black_theme-lighten3) !important;
+}
+.v-application .black_theme--text.text--lighten-3 {
+  color: var(--v-black_theme-lighten3) !important;
+  caret-color: var(--v-black_theme-lighten3) !important;
+}
+.v-application .black_theme.lighten-2 {
+  background-color: var(--v-black_theme-lighten2) !important;
+  border-color: var(--v-black_theme-lighten2) !important;
+}
+.v-application .black_theme--text.text--lighten-2 {
+  color: var(--v-black_theme-lighten2) !important;
+  caret-color: var(--v-black_theme-lighten2) !important;
+}
+.v-application .black_theme.lighten-1 {
+  background-color: var(--v-black_theme-lighten1) !important;
+  border-color: var(--v-black_theme-lighten1) !important;
+}
+.v-application .black_theme--text.text--lighten-1 {
+  color: var(--v-black_theme-lighten1) !important;
+  caret-color: var(--v-black_theme-lighten1) !important;
+}
+.v-application .black_theme.darken-1 {
+  background-color: var(--v-black_theme-darken1) !important;
+  border-color: var(--v-black_theme-darken1) !important;
+}
+.v-application .black_theme--text.text--darken-1 {
+  color: var(--v-black_theme-darken1) !important;
+  caret-color: var(--v-black_theme-darken1) !important;
+}
+.v-application .black_theme.darken-2 {
+  background-color: var(--v-black_theme-darken2) !important;
+  border-color: var(--v-black_theme-darken2) !important;
+}
+.v-application .black_theme--text.text--darken-2 {
+  color: var(--v-black_theme-darken2) !important;
+  caret-color: var(--v-black_theme-darken2) !important;
+}
+.v-application .black_theme.darken-3 {
+  background-color: var(--v-black_theme-darken3) !important;
+  border-color: var(--v-black_theme-darken3) !important;
+}
+.v-application .black_theme--text.text--darken-3 {
+  color: var(--v-black_theme-darken3) !important;
+  caret-color: var(--v-black_theme-darken3) !important;
+}
+.v-application .black_theme.darken-4 {
+  background-color: var(--v-black_theme-darken4) !important;
+  border-color: var(--v-black_theme-darken4) !important;
+}
+.v-application .black_theme--text.text--darken-4 {
+  color: var(--v-black_theme-darken4) !important;
+  caret-color: var(--v-black_theme-darken4) !important;
+}

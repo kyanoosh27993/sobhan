@@ -1,0 +1,55 @@
+{
+ "url": "https://app.sobhan.cloud/report/ledger/level0",
+ "title": "گردش حساب گروه",
+ "headings": [],
+ "fields": [
+  {
+   "label": "سطح حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "سطح حساب",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "حساب",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی"
+ ],
+ "tabs": [
+  "گزارش کدینگ حساب ها",
+  "گزارش حساب های خلاف ماهیت",
+  "صورت حساب تفصیلی",
+  "گردش حساب",
+  "دفتر روزنامه"
+ ],
+ "tableCols": [],
+ "cards": [
+  "گردش حساب گروه"
+ ],
+ "messages": []
+}

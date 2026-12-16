@@ -1,0 +1,116 @@
+{
+ "url": "https://app.sobhan.cloud/panel/settingUps",
+ "title": "ابر مالی سبحان",
+ "labels": [],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "بزن بریم!",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت مشتری یا فروشنده",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت حساب خزانه",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله قبل",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله بعد",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت یک کالا",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت یک خدمت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله قبل",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله بعد",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت یک انبار جدید",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله قبل",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله بعد",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله قبل",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرحله بعد",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "لیست قیمت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "شروع کار با سبحان",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "متوجه شدم",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [
+  "درخواست حسابداری آنلاین شما ثبت شد ✅"
+ ],
+ "breadcrumbs": []
+}

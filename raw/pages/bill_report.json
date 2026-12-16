@@ -1,0 +1,49 @@
+{
+ "url": "https://app.sobhan.cloud/report/bill",
+ "title": "صورت حساب تفصیلی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "احتساب مانده از قبل",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "حساب",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی"
+ ],
+ "tabs": [
+  "گزارش کدینگ حساب ها",
+  "گزارش حساب های خلاف ماهیت",
+  "صورت حساب تفصیلی",
+  "گردش حساب",
+  "دفتر روزنامه"
+ ],
+ "tableCols": [],
+ "cards": [
+  "صورت حساب تفصیلی"
+ ],
+ "messages": []
+}

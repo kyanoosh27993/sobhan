@@ -1,0 +1,91 @@
+{
+ "url": "https://app.sobhan.cloud/panel/woocommerce-product-import",
+ "title": "وارد کردن کالا از ووکامرس",
+ "labels": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "فقط کالاهای ثبت نشده",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "وارد کردن (0)",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "last_page",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_right",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_left",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "first_page",
+   "icon": false,
+   "disabled": true
+  }
+ ],
+ "tabs": [
+  "تنظیمات فروشگاه",
+  "وارد کردن کالا از ووکامرس",
+  "پیشفرض های ووکامرس"
+ ],
+ "alerts": [
+  "تنظیمات فروشگاه برای شرکت فعال یافت نشد."
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "شناسه",
+  "نام محصول",
+  "کد محصول (SKU)",
+  "قیمت",
+  "ایدی کالا در سبحان"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

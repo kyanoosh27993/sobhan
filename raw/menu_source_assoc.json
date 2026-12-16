@@ -1,0 +1,898 @@
+[
+ {
+  "route": "Profile",
+  "title": "مشخصات کاربر",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "UserTurnover",
+  "title": "گردش حساب کاربر",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "SubscriptionFactorsList",
+  "title": "فاکتور ها",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Wallet",
+  "title": "کیف پول",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Installments",
+  "title": "مدیریت اقساط",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Home",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "AccountingHome",
+  "title": null,
+  "extension": "BAZARGANI_DASHBOARD",
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Accounts",
+  "title": "مدیریت حساب‌ها",
+  "extension": null,
+  "perm": "\"account3\"",
+  "module": null,
+  "params": "level:3"
+ },
+ {
+  "route": "SanadForm",
+  "title": "اسناد",
+  "extension": null,
+  "perm": "\"sanad\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Closing",
+  "title": null,
+  "extension": null,
+  "perm": "\"financialYear\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "OpeningBalance",
+  "title": null,
+  "extension": null,
+  "perm": "\"openingBalance\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "TransactionForm",
+  "title": null,
+  "extension": null,
+  "perm": "\"receiveTransaction\"",
+  "module": null,
+  "params": "type:\"receive\""
+ },
+ {
+  "route": "ChequeForm",
+  "title": null,
+  "extension": "CREATE_NEW_CHEQUE",
+  "perm": "\"receivedCheque\"",
+  "module": null,
+  "params": "type:\"c\",isPaid:!1"
+ },
+ {
+  "route": "TransactionForm",
+  "title": "تنخواه و حساب‌های جاری",
+  "extension": "CREATE_NEW_IMPREST",
+  "perm": "\"imprestTransaction\"",
+  "module": null,
+  "params": "type:\"imprest\""
+ },
+ {
+  "route": "Wares",
+  "title": null,
+  "extension": null,
+  "perm": "\"ware\"",
+  "module": null,
+  "params": "level:3,isService:!0"
+ },
+ {
+  "route": "Services",
+  "title": null,
+  "extension": null,
+  "perm": "\"ware\"",
+  "module": null,
+  "params": "level:3,isService:!1"
+ },
+ {
+  "route": "BuySaleReport",
+  "title": null,
+  "extension": "SALE_REPORT",
+  "perm": "\"saleReport\"",
+  "module": null,
+  "params": "type:\"sale\""
+ },
+ {
+  "route": "FactorForm",
+  "title": null,
+  "extension": null,
+  "perm": "\"firstPeriodInventory\"",
+  "module": null,
+  "params": "isPreFactor:!1,type:\"fpi\""
+ },
+ {
+  "route": "FactorForm",
+  "title": "فاکتور خرید و برگشت از خرید",
+  "extension": null,
+  "perm": "\"buyFactor\"",
+  "module": null,
+  "params": "isPreFactor:!1,type:\"buy\""
+ },
+ {
+  "route": "FactorForm",
+  "title": null,
+  "extension": null,
+  "perm": "\"saleFactor\"",
+  "module": null,
+  "params": "isPreFactor:!1,type:\"sale\""
+ },
+ {
+  "route": "FactorForm",
+  "title": " پیش فاکتور ",
+  "extension": "PRE_FACTOR",
+  "perm": "\"saleFactor\"",
+  "module": null,
+  "params": "isPreFactor:!0,type:\"sale\""
+ },
+ {
+  "route": "Warehouses",
+  "title": null,
+  "extension": null,
+  "perm": "\"warehouse\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "FactorForm",
+  "title": null,
+  "extension": null,
+  "perm": "\"receipt\"",
+  "module": null,
+  "params": "type:\"rc\",isPreFactor:!1"
+ },
+ {
+  "route": "TransferForm",
+  "title": null,
+  "extension": "WAREHOUSE_TRANSFER",
+  "perm": "\"transfer\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "AdjustmentForm",
+  "title": "تعدیل انبار",
+  "extension": "WAREHOUSE_RECEIPT_AND_REMITTANCE",
+  "perm": "\"inputAdjustment\"",
+  "module": null,
+  "params": "type:\"ia\""
+ },
+ {
+  "route": "FactorForm",
+  "title": null,
+  "extension": null,
+  "perm": "\"consumptionWareFactor\"",
+  "module": null,
+  "params": "isPreFactor:!1,type:\"cw\""
+ },
+ {
+  "route": "WarehouseHandlingForm",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "CommissionRanges",
+  "title": "بازه پورسانت",
+  "extension": null,
+  "perm": "\"commissionRange\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Visitors",
+  "title": null,
+  "extension": null,
+  "perm": "\"visitor\"",
+  "module": null,
+  "params": "level:0"
+ },
+ {
+  "route": "Visitors",
+  "title": null,
+  "extension": null,
+  "perm": "\"visitor\"",
+  "module": null,
+  "params": "level:1"
+ },
+ {
+  "route": "Visitors",
+  "title": null,
+  "extension": null,
+  "perm": "\"visitor\"",
+  "module": null,
+  "params": "level:2"
+ },
+ {
+  "route": "Visitors",
+  "title": null,
+  "extension": null,
+  "perm": "\"visitor\"",
+  "module": null,
+  "params": "level:3"
+ },
+ {
+  "route": "Paths",
+  "title": null,
+  "extension": null,
+  "perm": "\"path0\"",
+  "module": null,
+  "params": "level:0"
+ },
+ {
+  "route": "Paths",
+  "title": null,
+  "extension": null,
+  "perm": "\"path1\"",
+  "module": null,
+  "params": "level:1"
+ },
+ {
+  "route": "Paths",
+  "title": null,
+  "extension": null,
+  "perm": "\"path2\"",
+  "module": null,
+  "params": "level:2"
+ },
+ {
+  "route": "Paths",
+  "title": null,
+  "extension": null,
+  "perm": "\"path3\"",
+  "module": null,
+  "params": "level:3"
+ },
+ {
+  "route": "Paths",
+  "title": null,
+  "extension": null,
+  "perm": "\"path4\"",
+  "module": null,
+  "params": "level:4"
+ },
+ {
+  "route": "Drivers",
+  "title": "راننده",
+  "extension": null,
+  "perm": "\"driver\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Distributors",
+  "title": "موزع",
+  "extension": null,
+  "perm": "\"distributor\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Cars",
+  "title": "ماشین",
+  "extension": null,
+  "perm": "\"car\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "DistributionForm",
+  "title": "تحویل فاکتور ها جهت توزیع",
+  "extension": null,
+  "perm": "\"distribution\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "DefaultAccounts",
+  "title": null,
+  "extension": null,
+  "perm": "\"defaultAccount\"",
+  "module": null,
+  "params": "usage:\"costAccounting\""
+ },
+ {
+  "route": "FactorForm",
+  "title": "ثبت تولید",
+  "extension": null,
+  "perm": "\"production\"",
+  "module": null,
+  "params": "isPreFactor:!1,type:\"p\""
+ },
+ {
+  "route": "FactorsList",
+  "title": "لیست تولید ها",
+  "extension": null,
+  "perm": "\"production\"",
+  "module": null,
+  "params": "isPreFactor:!1,type:\"p\""
+ },
+ {
+  "route": "Options",
+  "title": "تنظیمات",
+  "extension": null,
+  "perm": "\"option\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "DefaultAccounts",
+  "title": null,
+  "extension": null,
+  "perm": "\"defaultAccount\"",
+  "module": null,
+  "params": "usage:\"dashtbashi\""
+ },
+ {
+  "route": "Cities",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "DashtbashiCars",
+  "title": "ماشین ها",
+  "extension": null,
+  "perm": "\"car\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "DashtbashiDrivers",
+  "title": "راننده ها",
+  "extension": null,
+  "perm": "\"driver\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Drivings",
+  "title": "انتصاب راننده به ماشین",
+  "extension": null,
+  "perm": "\"driving\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Associations",
+  "title": "انجمن",
+  "extension": null,
+  "perm": "\"association\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "LadingBillSeries",
+  "title": "سری بارنامه",
+  "extension": null,
+  "perm": "\"ladingBillSeries\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "LadingBillSeriesList",
+  "title": "لیست سری های بارنامه",
+  "extension": null,
+  "perm": "\"ladingBillSeries\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "RevokeLadingBillNumber",
+  "title": "ابطال شماره بارنامه",
+  "extension": null,
+  "perm": "\"ladingBillNumber\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Remittance",
+  "title": "ثبت حواله",
+  "extension": null,
+  "perm": "\"remittance\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "RemittancesList",
+  "title": "لیست حواله ها",
+  "extension": null,
+  "perm": "\"remittance\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Lading",
+  "title": "بارگیری حمل و نقل",
+  "extension": null,
+  "perm": "\"lading\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "LadingsList",
+  "title": "لیست بارگیری های حمل و نقل",
+  "extension": null,
+  "perm": "\"lading\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "OilCompanyLading",
+  "title": "بارگیری شرکت نفت",
+  "extension": null,
+  "perm": "\"oilCompanyLading\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "OilCompanyLadingsList",
+  "title": "لیست بارگیری شرکت نفت",
+  "extension": null,
+  "perm": "\"oilCompanyLading\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "OilCompanyLadingsList",
+  "title": "لیست بارگیری شرکت نفت همراه با جزئیات",
+  "extension": null,
+  "perm": "\"oilCompanyLading\"",
+  "module": null,
+  "params": "detailed:!0"
+ },
+ {
+  "route": "FactorsAggregatedSanadForm",
+  "title": "ثبت سند تجمیعی فاکتور خرید",
+  "extension": null,
+  "perm": "\"buyFactorsAggregatedSanad\"",
+  "module": null,
+  "params": "type:\"buy\""
+ },
+ {
+  "route": "FactorsAggregatedSanadsList",
+  "title": "لیست اسناد تجمیعی فاکتور خرید",
+  "extension": null,
+  "perm": "\"buyFactorsAggregatedSanad\"",
+  "module": null,
+  "params": "type:\"buy\""
+ },
+ {
+  "route": "FactorsAggregatedSanadForm",
+  "title": "ثبت سند تجمیعی فاکتور فروش",
+  "extension": null,
+  "perm": "\"saleFactorsAggregatedSanad\"",
+  "module": null,
+  "params": "type:\"sale\""
+ },
+ {
+  "route": "FactorsAggregatedSanadsList",
+  "title": "لیست اسناد تجمیعی فاکتور فروش",
+  "extension": null,
+  "perm": "\"saleFactorsAggregatedSanad\"",
+  "module": null,
+  "params": "type:\"sale\""
+ },
+ {
+  "route": "OtherDriverPayment",
+  "title": "پرداخت راننده متفرقه",
+  "extension": null,
+  "perm": "\"otherDriverPayment\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "OtherDriverPaymentsList",
+  "title": "لیست پرداخت راننده متفرقه",
+  "extension": null,
+  "perm": "\"otherDriverPayment\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "LadingsReportForContractor",
+  "title": "گزارش بارگیری حمل و نقل برای پیمانکار",
+  "extension": null,
+  "perm": "\"lading\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "LadingsReportForDriver",
+  "title": "گزارش بارگیری حمل و نقل برای راننده",
+  "extension": null,
+  "perm": "\"lading\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "TransportationCommissionReport",
+  "title": "گزارش کمیسیون حمل و نقل",
+  "extension": null,
+  "perm": "\"lading\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "OtherDriverPaymentReport",
+  "title": "گزارش مبلغ قابل پرداخت رانندگان متفرقه",
+  "extension": null,
+  "perm": "\"otherDriverPayment\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Workshop",
+  "title": "ثبت کارگاه و ردیف پیمان",
+  "extension": null,
+  "perm": "\"workshop\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "HRTemplate",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "TaxRow",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "MinDayPayment",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Personnel",
+  "title": "ثبت اطلاعات پرسنلی",
+  "extension": null,
+  "perm": "\"personnel\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "WorkshopPersonnel",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "ImportPersonnel",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "WorkshopContract",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "HRLetter",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "AddPersonnelData",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Payment",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "PaymentList",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "PayList",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "PersonnelOperationTabs",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "PayrollReportTabs",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "EndOfSessionBenefitTabs",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "PersonnelReport",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "PersonnelInfoList",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "AccountsCoding",
+  "title": "گزارشات حسابداری",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "AccountsBalanceReport",
+  "title": "تراز حساب ها",
+  "extension": "ACCOUNT_BALANCE",
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "DetailedWareInventoryReport",
+  "title": "گزارش کالا و انبارها",
+  "extension": null,
+  "perm": "\"wareInventoryReport\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "IncomeStatementReport",
+  "title": null,
+  "extension": "GENERAL_INCOME_STATEMENT",
+  "perm": "\"incomeStatementReport\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "NewBalanceSheet",
+  "title": null,
+  "extension": null,
+  "perm": "\"balanceSheetReport\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "UserPackage",
+  "title": "مشاهده بسته فعلی",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "UserUpgrade",
+  "title": "بسته و افزونه ها",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Users",
+  "title": "مدیریت کاربران و نقش ها",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Companies",
+  "title": "مدیریت کسب و کارها",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "DefaultAccounts",
+  "title": "تنظیمات مالی حسابداری",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": "usage:\"factor\""
+ },
+ {
+  "route": "ConfigForm",
+  "title": "تنظیمات کالا و خدمات",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": "module:\"wares\""
+ },
+ {
+  "route": "ConfigForm",
+  "title": "تنظیمات سیستمی و عمومی",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": "module:\"helpers\""
+ },
+ {
+  "route": "StoreConfig",
+  "title": "اتصال به API",
+  "extension": "WOOCOMMERCE_API",
+  "perm": "\"accountsCodingReport\"",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "MoadianConfig",
+  "title": "مدیریت سامانه مودیان",
+  "extension": null,
+  "perm": "[\"keysan_company\",\"keysan_factor\"]",
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "dashboardMizban",
+  "title": "میزبان من",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "rooms",
+  "title": "اتاق ها",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "reservation",
+  "title": "تعریف رزرواسیون",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "guests",
+  "title": "مهمان ها",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "checkIn",
+  "title": "ورود مهمان",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "checkOut",
+  "title": "خروج مهمان",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "reservationsList",
+  "title": "اطلاعات رزرو شده ها",
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Installments",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ },
+ {
+  "route": "Installments",
+  "title": null,
+  "extension": null,
+  "perm": null,
+  "module": null,
+  "params": null
+ }
+]

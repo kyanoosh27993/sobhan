@@ -1,0 +1,157 @@
+{
+ "url": "https://app.sobhan.cloud/report/lists/sanads",
+ "title": "لیست اسناد حسابداری",
+ "headings": [],
+ "fields": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "مرتب کردن کد اسناد بر اساس تاریخ",
+  "مرتب کردن کد اسناد بر اساس عطف",
+  "بازگردانی کد اسناد به حالت اولیه",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ثبت سند",
+  "اسناد حسابداری",
+  "اسناد نامتوازن",
+  "اسناد خالی",
+  "اسناد غیر قطعی",
+  "جزئیات اسناد"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "عطف",
+  "شماره",
+  "تاریخ",
+  "توضیحات",
+  "بدهکار",
+  "بستانکار",
+  "قطعی",
+  "سیستمی",
+  "کاربر ایجاد کننده",
+  "جزئیات"
+ ],
+ "cards": [],
+ "messages": []
+}

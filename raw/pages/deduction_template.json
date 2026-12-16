@@ -1,0 +1,97 @@
+{
+ "url": "https://app.sobhan.cloud/panel/deductionTemplate",
+ "title": "ثبت قالب کسورات اختیاری",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* نام قالب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تاریخ شروع",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* مبلغ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تعداد ماه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ثبت قالب حکم کارگزینی",
+  "لیست قالب حکم کارگزینی",
+  "ثبت قالب کسورات اختیاری",
+  "لیست قالب کسورات اختیاری"
+ ],
+ "tableCols": [
+  "نام قالب",
+  "تاریخ",
+  "مبلغ",
+  "تعداد ماه",
+  "تاریخ اتمام",
+  "مبلغ هر ماه",
+  "نهایی"
+ ],
+ "cards": [
+  "ثبت قالب کسورات اختیاری"
+ ],
+ "messages": []
+}

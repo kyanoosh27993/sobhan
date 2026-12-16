@@ -1,0 +1,518 @@
+{
+ "url": "https://app.sobhan.cloud/panel/workshopSetting",
+ "title": "ابر مالی سبحـان",
+ "headings": [
+  "تنظیمات کلی حقوق و مزایا کارگاه",
+  "تنظیمات کلی محاسبه مزایای پایان سال کارگاه",
+  "مبانی محاسباتی حقوق و دستمزد کارگاه"
+ ],
+ "fields": [
+  {
+   "label": "نرخ حق بیمه سهم کارفرما",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ حق بیمه سهم بیمه شده",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ حق بیمه سهم بیکاری",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ تبصره 1 ماده 86 ق.م.م",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "معافیت مالیاتی حق بیمه سهم بیمه شده",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نحوه محاسبه حق سنوات",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نحوه لحاظ مرخصی استعلاجی جهت پرداخت عائله مندی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حد نصاب مرخصی سالانه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "محاسبه ایام مرخصی تا 9 روز",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "انتقال به سال بعد",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "3",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "40",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": " چهل درصد اضافه بر مزد",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "---",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "35",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "10",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "22.5",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "22.5",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "15",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "نحوه محاسبه مزد مبنا",
+   "value": "مزد مبنا بر اساس مدل روزانه",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "معافیت مالیاتی حق بیمه سهم بیمه شده",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نحوه محاسبه حق سنوات",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نحوه لحاظ مرخصی استعلاجی جهت پرداخت عائله مندی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "بازگشت به کارگاه",
+  "ثبت"
+ ],
+ "tabs": [],
+ "tableCols": [
+  "عنوان",
+  "محاسبه بر مبنای",
+  "نحوه شناسایی",
+  "عنوان حقوق و مزایا",
+  "نرخ قانونی مازاد بر مزد",
+  "نرخ پبش فرض مازاد بر مزد"
+ ],
+ "cards": [
+  "تنظیمات کارگاه"
+ ],
+ "messages": []
+}

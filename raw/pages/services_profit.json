@@ -1,0 +1,130 @@
+{
+ "url": "https://app.sobhan.cloud/report/servicesProfit",
+ "title": "گزارش سود خدمات",
+ "headings": [],
+ "fields": [
+  {
+   "label": "سطح خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "از کد",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تا کد",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "انتخاب خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "وضعیت خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "سطح خدمت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "انتخاب خدمت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "وضعیت خدمت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "گزارش سود کالا",
+  "گزارش سود خدمات"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "کد خدمت",
+  "نام خدمت",
+  "فروش ناخالص",
+  "برگشت از فروش",
+  "تخفیفات خالص",
+  "فروش خالص"
+ ],
+ "cards": [
+  "گزارش سود خدمات"
+ ],
+ "messages": []
+}

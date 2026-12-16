@@ -1,0 +1,142 @@
+{
+ "url": "https://app.sobhan.cloud/panel/transaction/receive",
+ "title": "دریافت",
+ "headings": [],
+ "fields": [
+  {
+   "label": "شماره",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "1405/09/22",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* دریافت از",
+   "type": "text",
+   "required": true,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "شرح",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "1405/09/22",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "بابت دریافت شماره - از حساب - مورخ 1405/09/22",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "بابت دریافت شماره - از حساب - مورخ 1405/09/22",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* دریافت از",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "clear",
+  "prepend icon",
+  "حذف همه ردیف ها",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "ثبت دریافت",
+  "لیست دریافت",
+  "ثبت پرداخت",
+  "لیست پرداخت",
+  "ثبت پرداخت بین بانکی",
+  "لیست پرداخت بین بانکی"
+ ],
+ "tableCols": [
+  "#",
+  "* نوع دریافت",
+  "* کد - نام حساب",
+  "* مبلغ",
+  "شماره پیگیری",
+  "* تاریخ دریافت",
+  "شرح ردیف",
+  "مبلغ کارمزد بانکی"
+ ],
+ "cards": [
+  "دریافت"
+ ],
+ "messages": []
+}

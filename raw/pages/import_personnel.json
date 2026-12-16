@@ -1,0 +1,31 @@
+{
+ "url": "https://app.sobhan.cloud/panel/importPersonnel",
+ "title": "وارد کردن پرسنل با اکسل",
+ "headings": [],
+ "fields": [
+  {
+   "label": "فایل",
+   "type": "file",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "دانلود قالب",
+  "attach_file",
+  "ثبت"
+ ],
+ "tabs": [],
+ "tableCols": [],
+ "cards": [
+  "وارد کردن پرسنل توسط فایل اکسل"
+ ],
+ "messages": []
+}

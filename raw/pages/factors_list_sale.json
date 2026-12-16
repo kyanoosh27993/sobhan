@@ -1,0 +1,138 @@
+{
+ "url": "https://app.sobhan.cloud/report/lists/factors/sale/false",
+ "title": "لیست فاکتور فروش",
+ "headings": [],
+ "fields": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ثبت فاکتور فروش",
+  "لیست فاکتور فروش",
+  "ثبت فاکتور برگشت از فروش",
+  "لیست فاکتور برگشت از فروش"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "شماره",
+  "تاریخ",
+  "مشتری",
+  "شرح",
+  "مبلغ کل فاکتور",
+  "مالیات",
+  "دریافت شده",
+  "ویزیتور",
+  "جزئیات"
+ ],
+ "cards": [
+  "لیست فاکتور فروش"
+ ],
+ "messages": []
+}

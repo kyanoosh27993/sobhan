@@ -1,0 +1,63 @@
+{
+ "url": "https://app.sobhan.cloud/panel/profile",
+ "title": "مشخصات کاربر",
+ "headings": [],
+ "fields": [
+  {
+   "label": "عکس پروفایل",
+   "type": "file",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "تست",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* نام خانوادگی",
+   "type": "text",
+   "required": false,
+   "value": "تست برنامه",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* شماره موبایل",
+   "type": "text",
+   "required": false,
+   "value": "09131928921",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "attach_file",
+  "تغییر شماره موبایل",
+  "ویرایش"
+ ],
+ "tabs": [
+  "مشخصات کاربری",
+  "تغییر کلمه عبور",
+  "لیست دعوت ها",
+  "کد معرف"
+ ],
+ "tableCols": [],
+ "cards": [
+  "مشخصات کاربر"
+ ],
+ "messages": []
+}

@@ -1,0 +1,144 @@
+{
+ "url": "https://app.sobhan.cloud/panel/warehouseHandling/form",
+ "title": "ثبت انبار گردانی",
+ "labels": [
+  {
+   "label": "شماره",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": true,
+   "readonly": false
+  },
+  {
+   "label": "* تاریخ آغاز",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* تاریخ شمارش",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* تاریخ ثبت انبار گردانی",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* ساعت ثبت انبار گردانی",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "14:46",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "شرح",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* انبار گردان",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* انبار",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "وضعیت کالا",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "ثبت انبار گردانی",
+  "لیست انبار گردانی ها"
+ ],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

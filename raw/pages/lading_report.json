@@ -1,0 +1,193 @@
+{
+ "url": "https://app.sobhan.cloud/panel/ladingReportForDriver",
+ "title": "ابر مالی سبحان",
+ "labels": [
+  {
+   "label": "* ماشین",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "last_page",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_right",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_left",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "first_page",
+   "icon": false,
+   "disabled": true
+  }
+ ],
+ "tabs": [],
+ "alerts": [
+  "مورد وجود ندارد"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "عطف",
+  "شماره بارگیری",
+  "تاریخ بارگیری",
+  "کالا",
+  "پیمانکار",
+  "نرخ کرایه",
+  "انعام راننده",
+  "مبدا",
+  "مقصد",
+  "مقدار بارنامه مبدا",
+  "مقدار بارنامه مقصد",
+  "حمل کننده",
+  "ماشین"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

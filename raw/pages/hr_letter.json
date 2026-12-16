@@ -1,0 +1,896 @@
+{
+ "url": "https://app.sobhan.cloud/panel/hrLetter",
+ "title": "ثبت حکم کارگزینی",
+ "headings": [
+  "عناوین حکمی",
+  "عناوین غیر حکمی"
+ ],
+ "fields": [
+  {
+   "label": "کارگاه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "پرسنل",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مزد مبنا",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از بیمه",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "معاف از مالیات",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "کارگاه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "پرسنل",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "مستمر",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "مستمر",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "غیر مستمر",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "غیر مستمر",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "غیر مستمر",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "غیر مستمر",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* ماهیت عناوین شغلی",
+   "value": "غیر مستمر",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ایجاد حکم کارگزینی جدید"
+ ],
+ "tabs": [
+  "ثبت حکم کارگزینی",
+  "لیست حکم های کارگزینی"
+ ],
+ "tableCols": [],
+ "cards": [
+  "ثبت حکم کارگزینی"
+ ],
+ "messages": []
+}

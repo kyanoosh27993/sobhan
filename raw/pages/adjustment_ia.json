@@ -1,0 +1,126 @@
+{
+ "url": "https://app.sobhan.cloud/panel/adjustment/form/ia",
+ "title": "رسید تعدیل انبار",
+ "headings": [],
+ "fields": [
+  {
+   "label": "شماره",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "1405/09/22",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* ساعت",
+   "type": "text",
+   "required": false,
+   "value": "14:48",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "clear",
+  "prepend icon",
+  "delete",
+  "حذف همه ردیف ها",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "ثبت رسید تعدیل انبار",
+  "لیست رسید تعدیل انبار",
+  "ثبت حواله تعدیل انبار",
+  "لیست حواله تعدیل انبار"
+ ],
+ "tableCols": [
+  "#",
+  "* نام/کد کالا",
+  "* واحد",
+  "* انبار",
+  "* تعداد",
+  "قیمت واحد",
+  "مبلغ",
+  "توضیحات"
+ ],
+ "cards": [
+  "رسید تعدیل انبار"
+ ],
+ "messages": []
+}

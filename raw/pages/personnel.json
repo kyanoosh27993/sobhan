@@ -1,0 +1,277 @@
+{
+ "url": "https://app.sobhan.cloud/panel/personnel",
+ "title": "ثبت پرسنل",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* نام خانوادگی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* نام پدر",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "کد پرسنلی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* ملیت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* کشور",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* جنسیت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* خدمت سربازی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* شماره شناسنامه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* کد ملی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تاریخ تولد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تاریخ صدور شناسنامه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* محل تولد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* محل صدور شناسنامه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "بخش محل صدور",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* وضعیت تاهل",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تاریخ عقد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* مدرک تحصیلی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "بیمه تامین اجتماعی دارد",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "شماره بیمه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* وضعیت پرسنل",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* ملیت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* کشور",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* جنسیت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* خدمت سربازی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* محل تولد",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* محل صدور شناسنامه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "بخش محل صدور",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* وضعیت تاهل",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* مدرک تحصیلی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* وضعیت پرسنل",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت"
+ ],
+ "tabs": [
+  "ثبت پرسنل",
+  "لیست پرسنل",
+  "ثبت خانواده پرسنل",
+  "لیست خانواده پرسنل",
+  "اطلاعات پایه",
+  "اطلاعات تکمیلی",
+  "اطلاعات بانکی"
+ ],
+ "tableCols": [],
+ "cards": [
+  "ثبت پرسنل"
+ ],
+ "messages": []
+}

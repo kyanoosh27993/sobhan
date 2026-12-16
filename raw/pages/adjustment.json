@@ -1,0 +1,62 @@
+{
+ "url": "https://app.sobhan.cloud/panel/adjustment",
+ "title": "ابر مالی سبحـان",
+ "headings": [],
+ "fields": [
+  {
+   "label": "ردیف پیمان",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تاریخ پایان جدید",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "مبلغ تعدیل قرارداد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف پیمان",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت"
+ ],
+ "tabs": [],
+ "tableCols": [],
+ "cards": [
+  "ثبت تعدیل"
+ ],
+ "messages": []
+}

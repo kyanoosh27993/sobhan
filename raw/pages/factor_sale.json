@@ -1,0 +1,195 @@
+{
+ "url": "https://app.sobhan.cloud/panel/factor/form/false/sale",
+ "title": "فاکتور فروش",
+ "headings": [
+  "هزینه های فاکتور"
+ ],
+ "fields": [
+  {
+   "label": "شماره",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تاریخ",
+   "type": "text",
+   "required": true,
+   "value": "1405/09/22",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* مشتری",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ویزیتور",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "فاکتور مالیات دارد",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "شرح",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* مشتری",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ویزیتور",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "clear",
+  "prepend icon",
+  "حذف همه ردیف ها",
+  "هزینه های فاکتور",
+  "تخفیف کلی",
+  "پی نوشت فاکتور",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "ثبت فاکتور فروش",
+  "لیست فاکتور فروش",
+  "ثبت فاکتور برگشت از فروش",
+  "لیست فاکتور برگشت از فروش"
+ ],
+ "tableCols": [
+  "#",
+  "* نام کالا",
+  "* واحد",
+  "* انبار",
+  "* تعداد",
+  "* قیمت واحد",
+  "مبلغ کل",
+  "درصد تخفیف",
+  "مبلغ تخفیف",
+  "جمع کل پس از تخفیف",
+  "توضیحات",
+  "ردیف",
+  "نام هزینه ثابت",
+  "مبلغ",
+  "پرداخت کننده",
+  "حساب شناور"
+ ],
+ "cards": [
+  "فاکتور فروش"
+ ],
+ "messages": []
+}

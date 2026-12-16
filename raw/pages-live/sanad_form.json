@@ -1,0 +1,199 @@
+{
+ "url": "https://app.sobhan.cloud/panel/sanad/form",
+ "title": "سند حسابداری",
+ "labels": [
+  {
+   "label": "عطف",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": true,
+   "readonly": false
+  },
+  {
+   "label": "شماره سند",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* تاریخ سند",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "نوع سند",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  },
+  {
+   "label": "شرح سند",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "0",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "0",
+   "disabled": false,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "delete",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "more_vert",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "حذف همه ردیف ها",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "+ افزودن ردیف",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "بازگردانی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "ثبت سند",
+  "اسناد حسابداری",
+  "اسناد نامتوازن",
+  "اسناد خالی",
+  "اسناد غیر قطعی",
+  "جزئیات اسناد"
+ ],
+ "alerts": [],
+ "tableCols": [
+  "* کد و نام حساب",
+  "شرح ردیف",
+  "بدهکار",
+  "بستانکار"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

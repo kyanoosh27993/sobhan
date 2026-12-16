@@ -1,0 +1,100 @@
+{
+ "url": "https://app.sobhan.cloud/panel/financialYears",
+ "title": "سال مالی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* سیستم انبار",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": true
+  },
+  {
+   "label": "* شروع",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* پایان",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* سیستم انبار",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ایجاد کسب و کار جدید",
+  "کسب و کار ها",
+  "سال های مالی"
+ ],
+ "tableCols": [
+  "نام",
+  "سیستم انبار",
+  "شروع",
+  "پایان"
+ ],
+ "cards": [
+  "سال مالی"
+ ],
+ "messages": []
+}

@@ -1,0 +1,97 @@
+{
+ "url": "https://app.sobhan.cloud/report/lists/imprestSettlements",
+ "title": "لیست تسویه های تنخواه",
+ "headings": [],
+ "fields": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "پرداخت تنخواه",
+  "لیست پرداخت تنخواه",
+  "تسویه تنخواه",
+  "لیست تسویه تنخواه",
+  "گردش حساب تنخواه دار"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "شماره",
+  "تنخواه گردان",
+  "تاریخ",
+  "شرح",
+  "مبلغ تسویه",
+  "جزئیات"
+ ],
+ "cards": [
+  "لیست تسویه های تنخواه"
+ ],
+ "messages": []
+}

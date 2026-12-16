@@ -1,0 +1,134 @@
+{
+ "url": "https://app.sobhan.cloud/panel/notificationForm/reminder",
+ "title": "یادآور",
+ "labels": [
+  {
+   "label": "* عنوان",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* توضیحات",
+   "type": "textarea",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* تاریخ",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* ساعت",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "13:00",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "نمایش pop-up",
+   "type": "checkbox",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "last_page",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_right",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_left",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "first_page",
+   "icon": false,
+   "disabled": true
+  }
+ ],
+ "tabs": [
+  "تنظیمات سیستمی",
+  "یادآور",
+  "ارسال اعلان",
+  "اعلان های دریافتی"
+ ],
+ "alerts": [],
+ "tableCols": [
+  "عنوان",
+  "توضیحات",
+  "تاریخ",
+  "ساعت"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

@@ -1,0 +1,177 @@
+{
+ "url": "https://app.sobhan.cloud/panel/contract/list",
+ "title": "ابر مالی سبحـان",
+ "labels": [
+  {
+   "label": "مناقصه",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "عنوان قرارداد",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "شماره قرارداد",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "مبلغ قرارداد",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "حداکثر میزان تغییر مبلغ قرارداد (درصد)",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "پیمانکار",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "از تاریخ",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "تا تاریخ",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "تاریخ ثبت",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "تاریخ شروع",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "حسن انجام کار",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "علی الحساب بیمه",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "سایر",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

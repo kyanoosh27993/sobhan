@@ -1,0 +1,85 @@
+{
+ "url": "https://app.sobhan.cloud/panel/checkOut",
+ "title": "خروج مهمان",
+ "labels": [
+  {
+   "label": "انتخاب اتاق - نام رزرو کننده - تاریخ رزرو",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "مبلغ پرداخت شده",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": true,
+   "readonly": false
+  },
+  {
+   "label": "سایر هزینه و خدمات",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "کل مبلغ رزرو",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": true,
+   "readonly": false
+  },
+  {
+   "label": "مبلغ باقی مانده",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "0",
+   "disabled": true,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

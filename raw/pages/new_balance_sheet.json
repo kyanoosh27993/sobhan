@@ -1,0 +1,74 @@
+{
+ "url": "https://app.sobhan.cloud/report/newBalanceSheet",
+ "title": "ترازنامه کلی",
+ "labels": [
+  {
+   "label": "وضعیت حساب",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "در نظر نگرفتن سند بستن",
+   "type": "checkbox",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "گزارش",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [],
+ "alerts": [],
+ "tableCols": [
+  "دارایی ها",
+  "حقوق مالکانه و بدهی ها"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

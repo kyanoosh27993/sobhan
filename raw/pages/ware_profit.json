@@ -1,0 +1,139 @@
+{
+ "url": "https://app.sobhan.cloud/report/wareProfit/ware",
+ "title": "گزارش سود کالا",
+ "headings": [],
+ "fields": [
+  {
+   "label": "سطح کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "از کد",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تا کد",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "انتخاب کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "وضعیت کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "سطح کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "انتخاب کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "وضعیت کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "کاردکس کالا",
+  "کاردکس همه کالا ها",
+  "گزارش خرید",
+  "گزارش فروش",
+  "گزارش ویزیتور",
+  "گزارش مطالبات پخش",
+  "گزارش سود کالا و خدمات",
+  "کاردکس انبار",
+  "کاردکس انبار همه کالا ها",
+  "گزارش سود کالا",
+  "گزارش سود خدمات"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "کد کالا",
+  "نام کالا (بارکد)",
+  "فروش خالص",
+  "بهای تمام شده کالای فروش رفته",
+  "سود ناخالص",
+  "درصد حاشیه سود ناخالص"
+ ],
+ "cards": [
+  "گزارش سود کالا"
+ ],
+ "messages": []
+}

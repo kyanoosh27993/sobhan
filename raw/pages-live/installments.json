@@ -1,0 +1,32 @@
+{
+ "url": "https://app.sobhan.cloud/panel/installments",
+ "title": "مدیریت اقساط",
+ "labels": [],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "قراردادها",
+  "درخواست‌ها"
+ ],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

@@ -1,0 +1,69 @@
+{
+ "url": "https://app.sobhan.cloud/panel/transaction/bankingOperations",
+ "title": "عملیات بانکی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "پیش فرض های فاکتور",
+  "پیش فرض هزینه ها",
+  "پیش فرض بستن حساب ها",
+  "پیش فرض های خزانه داری",
+  "پیش فرض های حقوق و دستمزد",
+  "سایر پیش فرض ها",
+  "عملیات بانکی"
+ ],
+ "tableCols": [
+  "نام",
+  "توضیحات"
+ ],
+ "cards": [
+  "عملیات بانکی"
+ ],
+ "messages": []
+}

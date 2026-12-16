@@ -1,0 +1,1295 @@
+{
+ "Options": {
+  "len": 337,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DashtbashiCars": {
+  "len": 802,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DashtbashiDrivers": {
+  "len": 378,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Drivings": {
+  "len": 380,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Associations": {
+  "len": 378,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "RevokeLadingBillNumber": {
+  "len": 721,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LadingBillSeries": {
+  "len": 504,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Remittance": {
+  "len": 494,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Lading": {
+  "len": 2977,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "OilCompanyLading": {
+  "len": 3397,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "RemittancesList": {
+  "len": 322,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LadingBillSeriesList": {
+  "len": 225,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LadingsList": {
+  "len": 1137,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "OilCompanyLadingsList": {
+  "len": 1394,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LadingNumberReport": {
+  "len": 705,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LadingsReportForContractor": {
+  "len": 901,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LadingsReportForDriver": {
+  "len": 760,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "TransportationCommissionReport": {
+  "len": 824,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "OtherDriverPaymentsList": {
+  "len": 307,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ContractAllDetails": {
+  "len": 2526,
+  "api": [
+   "reports/lists/sstransactions"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "StatementList": {
+  "len": 1028,
+  "api": [
+   "reports/statement/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelList": {
+  "len": 699,
+  "api": [
+   "payroll/personnel/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ContractRowList": {
+  "len": 1206,
+  "api": [
+   "payroll/contractRows/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WorkshopPersonnelList": {
+  "len": 2157,
+  "api": [
+   "payroll/workshop/personnel/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AbsenceList": {
+  "len": 2491,
+  "api": [
+   "payroll/absence/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "MissionList": {
+  "len": 1720,
+  "api": [
+   "payroll/mission/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PaymentList": {
+  "len": 1033,
+  "api": [
+   "payroll/listOfPayLess/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ListOfPayItem": {
+  "len": 5000,
+  "api": [
+   "payroll/listOfPayItem/less",
+   "payroll/payroll"
+  ],
+  "nav": [
+   "//panel/ListOfPay"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ListOfPayDetail": {
+  "len": 5000,
+  "api": [
+   "payroll/listOfPayItem/less",
+   "payroll/payroll"
+  ],
+  "nav": [
+   "//panel/ListOfPay"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DeductionList": {
+  "len": 1662,
+  "api": [
+   "payroll/deduction/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Payslip": {
+  "len": 1693,
+  "api": [
+   "paylist/item/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PayslipDetail": {
+  "len": 1693,
+  "api": [
+   "paylist/item/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ContractRowAdjustment": {
+  "len": 1118,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "TemplateList": {
+  "len": 840,
+  "api": [
+   "payroll/hrTemplate/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DeductionTemplate": {
+  "len": 2372,
+  "api": [
+   "payroll/deduction/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DeductionTemplateDetail": {
+  "len": 2372,
+  "api": [
+   "payroll/deduction/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ReportList": {
+  "len": 3459,
+  "api": [
+   "payroll/listOfPayItem/less",
+   "payroll/payroll"
+  ],
+  "nav": [
+   "//panel/ListOfPay"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ReportListDetail": {
+  "len": 3459,
+  "api": [
+   "payroll/listOfPayItem/less",
+   "payroll/payroll"
+  ],
+  "nav": [
+   "//panel/ListOfPay"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DeductionTemplateList": {
+  "len": 672,
+  "api": [
+   "payroll/deduction/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PayList": {
+  "len": 976,
+  "api": [
+   "payroll/pay/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AbsenceReport": {
+  "len": 2652,
+  "api": [
+   "payroll/absence/report/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SaveLeavesReport": {
+  "len": 3271,
+  "api": [
+   "payroll/saveLeave/report/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "BonusReport": {
+  "len": 3498,
+  "api": [
+   "payroll/eydi/report/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SeverancePayReport": {
+  "len": 4609,
+  "api": [
+   "payroll/absence/report/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelReport": {
+  "len": 3393,
+  "api": [
+   "payroll/absence/report/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelInfoList": {
+  "len": 1941,
+  "api": [
+   "payroll/personnel/all"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AddPersonnelData": {
+  "len": 2758,
+  "api": [
+   "payroll/absence/report/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ListOfPaySummaryReport": {
+  "len": 1752,
+  "api": [
+   "payroll/listOfPay/summaryReport"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelPaymentList": {
+  "len": 2335,
+  "api": [
+   "payroll/workshop/personnel/report?reportType=total_payment"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelChildBenefitIncluded": {
+  "len": 1492,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ExpiredContractTable": {
+  "len": 1320,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelSanavatIncluded": {
+  "len": 1488,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonPaymentBigChart": {
+  "len": 206,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PayrollBigChart": {
+  "len": 356,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelOverallLeavesReport": {
+  "len": 726,
+  "api": [
+   "payroll/workshop/personnel/report?reportType=leaves"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LeaveOrAbsenceChart": {
+  "len": 360,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelOverTimeReport": {
+  "len": 585,
+  "api": [
+   "payroll/workshop/personnel/report?reportType=overtimes"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "OvertimeChart": {
+  "len": 354,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelOvertimeReportForm": {
+  "len": 2670,
+  "api": [
+   "payroll/overtime/report/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelRealWorkTimeChart": {
+  "len": 207,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelRealWorkTimeReport": {
+  "len": 400,
+  "api": [
+   "payroll/workshop/personnel/absence"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ListOfPayDetailReport": {
+  "len": 3049,
+  "api": [
+   "payroll/listOfPay/report"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PersonnelOperationTabs": {
+  "len": 268,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PayrollReportTabs": {
+  "len": 275,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "EndOfSessionBenefitTabs": {
+  "len": 225,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LeaveRemainChart": {
+  "len": 205,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WorkshopPersonnelListOfPayItemsReport": {
+  "len": 3185,
+  "api": [
+   "payroll/workshopPersonnelListOfPayItemsReport"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "InstallmentCompletion": {
+  "len": 2135,
+  "api": [],
+  "nav": [
+   "Installments"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "dashboardMizban": {
+  "len": 1333,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "checkOut": {
+  "len": 4460,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "rooms": {
+  "len": 884,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "guests": {
+  "len": 664,
+  "api": [
+   "lodging/guests/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "reservationsList": {
+  "len": 1740,
+  "api": [
+   "lodging/checkInList/"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "reservation": {
+  "len": 878,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Panel": {
+  "len": 2654,
+  "api": [],
+  "nav": [
+   "//panel/settingUps"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Profile": {
+  "len": 6433,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Home": {
+  "len": 1133,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "NotificationForm": {
+  "len": 656,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "NotificationsList": {
+  "len": 656,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Users": {
+  "len": 365,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "UserInvitations": {
+  "len": 365,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Roles": {
+  "len": 365,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Cities": {
+  "len": 279,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Companies": {
+  "len": 401,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FinancialYears": {
+  "len": 401,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AccountsTree": {
+  "len": 858,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Accounts": {
+  "len": 858,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FloatAccountGroups": {
+  "len": 858,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FloatAccounts": {
+  "len": 858,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WaresTree": {
+  "len": 720,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ServicesTree": {
+  "len": 673,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ImportWares": {
+  "len": 720,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Wares": {
+  "len": 720,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Services": {
+  "len": 673,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Warehouses": {
+  "len": 231,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "InventoryClerk": {
+  "len": 231,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Units": {
+  "len": 673,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SalePriceTypes": {
+  "len": 673,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DefaultAccounts": {
+  "len": 1085,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "defaultAccountsWoocommerce": {
+  "len": 478,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Transaction": {
+  "len": 40,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "BankingOperations": {
+  "len": 1085,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ImprestLedger": {
+  "len": 1545,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ImprestBalance": {
+  "len": 260,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Sanad": {
+  "len": 40,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Factor": {
+  "len": 41,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FactorForm": {
+  "len": 2299,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "TransferForm": {
+  "len": 1862,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AdjustmentForm": {
+  "len": 2614,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WarehouseHandlingForm": {
+  "len": 2835,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Cheque": {
+  "len": 41,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ChequebookForm": {
+  "len": 861,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ExportVerifiers": {
+  "len": 656,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Closing": {
+  "len": 2620,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "OpeningBalance": {
+  "len": 6609,
+  "api": [],
+  "nav": [
+   "FactorForm"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DefaultTexts": {
+  "len": 656,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "BasicInformation": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AccountingHome": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "TreasuryHome": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "CommerceHome": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WareHouseHome": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ReportHome": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "PayrollHome": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "CreateNewCompany": {
+  "len": 401,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "UserPackage": {
+  "len": 2368,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Initialize": {
+  "len": 890,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SubscriptionFactorForm": {
+  "len": 2050,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SubscriptionFactorDetail": {
+  "len": 702,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SubscriptionFactorsList": {
+  "len": 1141,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "UserTurnover": {
+  "len": 767,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Wallet": {
+  "len": 1243,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "TransactionFailed": {
+  "len": 112,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Wizard": {
+  "len": 458,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "StoreConfig": {
+  "len": 478,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WoocommerceProductImport": {
+  "len": 478,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DashboardTabs": {
+  "len": 674,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "Reports": {
+  "len": 2654,
+  "api": [],
+  "nav": [
+   "//panel/settingUps"
+  ],
+  "buttons": [],
+  "dialogs": []
+ },
+ "TransfersList": {
+  "len": 555,
+  "api": [
+   "reports/lists/transfers"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SanadsList": {
+  "len": 2460,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SanadItemsList": {
+  "len": 1571,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FactorsAggregatedSanadsList": {
+  "len": 671,
+  "api": [
+   "reports/lists/factorsAggregatedSanads"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FactorsList": {
+  "len": 1709,
+  "api": [
+   "reports/lists/factors"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "TransactionsList": {
+  "len": 1627,
+  "api": [
+   "reports/lists/transactions"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ImprestSettlementsList": {
+  "len": 656,
+  "api": [
+   "reports/lists/imprestSettlements"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AdjustmentsList": {
+  "len": 854,
+  "api": [
+   "reports/lists/factors"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WarehouseHandlingList": {
+  "len": 891,
+  "api": [
+   "reports/lists/warehouseHandlings"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SalePricesList": {
+  "len": 673,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AccountsCoding": {
+  "len": 944,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AccountsBalanceReport": {
+  "len": 956,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AccountReviewBalance": {
+  "len": 956,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FloatAccountsBalanceReportByGroup": {
+  "len": 956,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "FloatAccountsBalanceReport": {
+  "len": 317,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "LedgerReport": {
+  "len": 944,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "BillReport": {
+  "len": 944,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DetailedWareInventoryReport": {
+  "len": 1626,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DetailedWarehouseInventoryReport": {
+  "len": 1626,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AllWaresInventoryReport": {
+  "len": 1626,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "AllWarehousesInventoryReport": {
+  "len": 1626,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "JournalReport": {
+  "len": 944,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "BuySaleReport": {
+  "len": 1626,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "DistributionClaimsReport": {
+  "len": 1626,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "InventoryProfitReport": {
+  "len": 1275,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SanadListTabs": {
+  "len": 1372,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "personReport": {
+  "len": 956,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ContraryToNatureAccountsBalance": {
+  "len": 944,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "BuyChartReport": {
+  "len": 88,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "SaleChartReport": {
+  "len": 88,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "WareProfitReport": {
+  "len": 1626,
+  "api": [],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ },
+ "ServicesProfitReport": {
+  "len": 2031,
+  "api": [
+   "reports/serviceProfitRepor"
+  ],
+  "nav": [],
+  "buttons": [],
+  "dialogs": []
+ }
+}

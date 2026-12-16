@@ -1,0 +1,233 @@
+{
+ "url": "https://app.sobhan.cloud/report/personReport/buyer",
+ "title": "گزارش حساب اشخاص",
+ "headings": [],
+ "fields": [
+  {
+   "label": "نوع تراز",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "وضعیت حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "نمایش حساب های خلاف ماهیت",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نمایش حساب های تفضیلی شناور",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "از کد حساب",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تا کد حساب",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "از ماه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "تا ماه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "از تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تا تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "نوع تراز",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "وضعیت حساب",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "سطح حساب",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "حساب های خاص",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "از ماه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "تا ماه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "تراز سطوح حساب ها",
+  "گزارش مرور حساب ها",
+  "تراز گروه و حساب شناور",
+  "گزارش حساب اشخاص",
+  "گزارش خریداران",
+  "گزارش فروشندگان"
+ ],
+ "tableCols": [
+  "کد حساب",
+  "نام حساب",
+  "گردش بدهکار",
+  "گردش بستانکار",
+  "مانده بدهکار",
+  "مانده بستانکار",
+  "گردش"
+ ],
+ "cards": [
+  "فیلتر های اعمال شده : سطح حساب تفضیلی وضعیت حساب حساب های دارای گردش حساب های خاص خریداران"
+ ],
+ "messages": []
+}

@@ -1,0 +1,190 @@
+{
+ "url": "https://app.sobhan.cloud/panel/checkIn",
+ "title": "رزرو اتاق",
+ "labels": [
+  {
+   "label": "انتخاب اتاق",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* تاریخ ورود",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* تاریخ خروج",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "1405/09/24",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "مبلغ قابل پرداخت",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "نحوه پرداخت",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "delete",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "last_page",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_right",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_left",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "first_page",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [],
+ "alerts": [],
+ "tableCols": [
+  "تابعیت",
+  "کد ملی *",
+  "نام",
+  "نام خانوادگی",
+  "شماره تلفن",
+  "آدرس"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

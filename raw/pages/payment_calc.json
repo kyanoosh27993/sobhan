@@ -1,0 +1,64 @@
+{
+ "url": "https://app.sobhan.cloud/panel/payment",
+ "title": "محاسبه حقوق",
+ "headings": [
+  "محاسبه حقوق"
+ ],
+ "fields": [
+  {
+   "label": "کارگاه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "سال",
+   "type": "text",
+   "required": false,
+   "value": "1405",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "ماه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "kind": "select",
+   "label": "کارگاه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "سال",
+   "value": "1405",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ماه",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی"
+ ],
+ "tabs": [],
+ "tableCols": [],
+ "cards": [],
+ "messages": []
+}

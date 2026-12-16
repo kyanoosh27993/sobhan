@@ -1,0 +1,70 @@
+{
+ "url": "https://app.sobhan.cloud/panel/wares/tree",
+ "title": "ماهیت کالا",
+ "headings": [],
+ "fields": [
+  {
+   "label": "جستجو",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "کد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "باز کردن تمام درخت حساب",
+  "ماهیت کالا",
+  "گروه کالا",
+  "دسته بندی کالا",
+  "کالا",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "تعریف محصولات",
+  "ورود کالا با اکسل",
+  "نمودار درختی کالا",
+  "انواع نرخ های فروش",
+  "مدیریت گروهی کالا ها",
+  "لیست واحد شمارش کالا"
+ ],
+ "tableCols": [],
+ "cards": [
+  "نمودار درختی کالا | نمودار درختی خدمات",
+  "تعریف > ماهیت کالا ماهیت کالا گروه کالا دسته بندی کالا کالا"
+ ],
+ "messages": []
+}

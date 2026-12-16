@@ -1,0 +1,100 @@
+{
+ "url": "https://app.sobhan.cloud/panel/listOfPaySummaryReport",
+ "title": "ابر مالی سبحان",
+ "headings": [],
+ "fields": [
+  {
+   "label": "کارگاه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "کارگاه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [],
+ "tableCols": [
+  "کارگاه",
+  "نام لیست",
+  "سال",
+  "ماه",
+  "حقوق شناسایی شده",
+  "بیمه سهم کارفرما و بیکاری",
+  "بیمه سهم کارگر",
+  "مالیات پرداختنی",
+  "سایر کسورات",
+  "حقوق قابل پرداخت"
+ ],
+ "cards": [
+  "گزارش خلاصه حقوق و دستمزد ​ کارگاه arrow_drop_down"
+ ],
+ "messages": []
+}

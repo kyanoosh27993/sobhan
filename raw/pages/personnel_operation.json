@@ -1,0 +1,101 @@
+{
+ "url": "https://app.sobhan.cloud/panel/personnelOperation",
+ "title": "گزارش کارکرد پرسنل",
+ "headings": [],
+ "fields": [
+  {
+   "label": "کارگاه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نوع",
+   "type": "text",
+   "required": false,
+   "value": " ماهانه",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "سال",
+   "type": "text",
+   "required": false,
+   "value": "1405",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "انتخاب ماه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": true
+  },
+  {
+   "kind": "select",
+   "label": "کارگاه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نوع",
+   "value": " ماهانه",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "سال",
+   "value": "1405",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "انتخاب ماه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "کارگاه",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "گزارش"
+ ],
+ "tabs": [
+  "گزارش جامع مرخصی و کارکرد",
+  "گزارش کلی مرخصی و کارکرد",
+  "گزارش جامع اضافه کاری و کسر کار",
+  "گزارش کلی اضافه کاری و کسر کار"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "کارگاه",
+  "ماه"
+ ],
+ "cards": [
+  "مرخصی و کارکرد پرسنل"
+ ],
+ "messages": []
+}

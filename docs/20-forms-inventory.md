@@ -1,0 +1,1399 @@
+# 20. فرم‌های انبار و انبارگردانی
+
+**انبارگردانی (WarehouseHandling)**: WarehouseHandlingForm/List — با شروع/پایان شمردن، تاریخ آغاز و پایان، تکمیل خودکار پس از ثبت. extension=INVENTORY_CLERK برای انباردار.
+
+**حواله‌ها**: Remittance (حواله)، Lading (بارنامه)، انتقال بین انبارها (TransferForm)، تعدیل (Adjustment).
+
+
+---
+
+
+### Wares — `wares/:level`
+
+- **کامپوننت** `Wares` (obj=720, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Mc:
+    - **کامپوننت** `Wares~Mc` (obj=4528, render=16652)
+      - data: activeAlignment, item, config, baseUrl, permissionBasename, rowKey, pricesDialog, MOADIAN_SEND_TYPES, rules, send_exclusive
+      - computed: moadianProductDescriptionError, pricesDialogWidth, title, isWare, parentItems, items, parents, defaultPricingType, cols, textFilterKeys
+      - methods: moadianProductDescriptionLength, submitWare, getConfigs, success, error, setDefaults, getWareTitle, getRowTemplate, getData, unitDisplay, setItem, success, getSerialized, getItemTemplate, exclusiveIdKeyPress
+      - watch: config
+      - فیلدها (labels):  *  | کد |  * نام | ایران کد | واحد کالا | * واحد کالا | قیمت کالا | نحوه ارسال به مودیان  | نام عمومی  | نوع | شناسه عمومی  | نرخ مالیات ارزش افزوده | نام در سامانه مودیان | شناسه در سامانه مودیان | موجودی کالای منفی |  * نوع قیمت گذاری |  * انبار پیشفرض | بارکد | حداقل فروش | حداکثر فروش | توضیحات | حداقل موجودی | حداکثر موجودی | فعال
+      - v-model: item.parent | item.code | item.name | item.iran_code | rows[0].unit | rows[0].prices[salePriceType.id] | rows[0].prices[salePriceTypes[0].id] | send_exclusive | isWare && isEditing | item.base_ware | item.base_ware_title | item.base_ware_type | item.base_ware_code | item.base_ware_value_added_tax | !send_exclusive | item.exclusive_name | item.exclusive_id | item.value_added_tax | item.moadian_product_description | item.check_inventory | item.pricingType | item.warehouse | item.barcode | item.minSale | item.maxSale | item.explanation | item.minInventory | item.maxInventory | item.is_active | pricesDialog | row.unit | row.conversion_factor | row.prices[salePriceType.id] | rows
+      - API: companies/config | wares/wares/
+      - متون UI:  * واحد و قیمت فروش  |  اضاف کردن چندین واحد و قیمت فروش  |  اطلاعات مربوط به سامانه مودیان  |  شرح شناسه کالا یا خدمت  |  واحد و قیمت فروش  |  واحد کالا از کوچک به بزرگ ثبت شود | ردیف | واحد |  ضریب تبدیل  | واحد پایه | (پیشفرض) | تایید 
+      - **کامپوننت** `Wares~Mc>CleaveBaseWare` (obj=990, render=0)
+        - data: descriptionLimit, entries, isLoading, model, search
+        - computed: title, fields, items
+        - watch: search, success, model
+        - API: wares/baseWareSearch/
+  - TAB fF:
+    - **کامپوننت** `Wares~fF` (obj=555, render=1707)
+      - data: item, hasConfirmation, formData, baseUrl
+      - computed: templateUrl
+      - methods: clearForm
+      - فیلدها (labels): دسته بندی کالا | انبار | فایل
+      - v-model: item.parent | item.warehouse | item.file
+      - متون UI:  دانلود قالب 
+      - **کامپوننت** `Wares~fF>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB kF:
+      - data: item, tree, parent, level
+      - computed: items, root
+      - methods: setServiceTree, setWareTree, setItem, contextMenu, updateRoot, createChildItem
+      - متون UI:  نمودار درختی کالا  |  |  |  نمودار درختی خدمات  | fas fa-plus | افزودن فرزند
+        - data: searchValue, filteredData
+        - computed: childBind
+        - methods: performSearch, isLeaf, emitEventToParent, addNode, addNodes, delNode, openTree, expandNode
+        - watch: searchValue, data
+      - **کامپوننت** `Wares~kF>WaresForm` (obj=4528, render=16652)
+        - data: activeAlignment, item, config, baseUrl, permissionBasename, rowKey, pricesDialog, MOADIAN_SEND_TYPES, rules, send_exclusive
+        - computed: moadianProductDescriptionError, pricesDialogWidth, title, isWare, parentItems, items, parents, defaultPricingType, cols, textFilterKeys
+        - methods: moadianProductDescriptionLength, submitWare, getConfigs, success, error, setDefaults, getWareTitle, getRowTemplate, getData, unitDisplay, setItem, success, getSerialized, getItemTemplate, exclusiveIdKeyPress
+        - watch: config
+        - فیلدها (labels):  *  | کد |  * نام | ایران کد | واحد کالا | * واحد کالا | قیمت کالا | نحوه ارسال به مودیان  | نام عمومی  | نوع | شناسه عمومی  | نرخ مالیات ارزش افزوده | نام در سامانه مودیان | شناسه در سامانه مودیان | موجودی کالای منفی |  * نوع قیمت گذاری |  * انبار پیشفرض | بارکد | حداقل فروش | حداکثر فروش | توضیحات | حداقل موجودی | حداکثر موجودی | فعال
+        - v-model: item.parent | item.code | item.name | item.iran_code | rows[0].unit | rows[0].prices[salePriceType.id] | rows[0].prices[salePriceTypes[0].id] | send_exclusive | isWare && isEditing | item.base_ware | item.base_ware_title | item.base_ware_type | item.base_ware_code | item.base_ware_value_added_tax | !send_exclusive | item.exclusive_name | item.exclusive_id | item.value_added_tax | item.moadian_product_description | item.check_inventory | item.pricingType | item.warehouse | item.barcode | item.minSale | item.maxSale | item.explanation | item.minInventory | item.maxInventory | item.is_active | pricesDialog | row.unit | row.conversion_factor | row.prices[salePriceType.id] | rows
+        - API: companies/config | wares/wares/
+        - متون UI:  * واحد و قیمت فروش  |  اضاف کردن چندین واحد و قیمت فروش  |  اطلاعات مربوط به سامانه مودیان  |  شرح شناسه کالا یا خدمت  |  واحد و قیمت فروش  |  واحد کالا از کوچک به بزرگ ثبت شود | ردیف | واحد |  ضریب تبدیل  | واحد پایه | (پیشفرض) | تایید 
+  - TAB AF:
+    - **کامپوننت** `Wares~AF` (obj=335, render=823)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels):  * نام
+      - v-model: item.name
+  - TAB jF:
+    - **کامپوننت** `Wares~jF` (obj=2960, render=4536)
+      - data: filters, url, bulkDeleteWaresDialog, changeSalePricesDialog, item, salePriceChangesUrl, salePriceChangesDialog, salePriceChangesFilters, wareSalePriceChangesUrl, wareSalePriceChangesDialog, wareSalePriceChangesFilters, salePriceChange
+      - computed: title, headers, salePriceChangesHeaders, wareSalePriceChangesHeaders
+      - methods: openSalePriceChangesDialog, openWareSalePriceChanges, handleBulkDeleteWaresDialog, submitChangeSalePrice, success, bulkDeleteWares, success
+      - فیلدها (labels): افزایش | کاهش | درصد | مبلغ
+      - v-model: salePriceChangesDialog | wareSalePriceChangesDialog | changeSalePricesDialog | item.is_increase | item.is_percent | item.rate | bulkDeleteWaresDialog
+      - API: wares/changeSalePrices | wares/wares/bulkDelete
+      - متون UI: تغییر قیمت موارد فیلتر شده  | تاریخچه تغییر قیمت کالاها و خدمات ها  |  حذف کالا های انتخاب شده  | تاریخچه تغییر قیمت کالا ها و خدمات ها | جزئیات  | جزئیات تغییر قیمت کالا ها | تغییر گروهی قیمت کالا ها | ثبت  | آیا اطمینان دارید؟ | آیا از حدف همه کالا های انتخاب شده مطمئنید؟ کالا های حذف شده قابل بازیابی نمی‌باشند. | خیر | تایید
+  - TAB UF:
+      - data: filters, cols
+      - computed: title
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### WaresTree — `wares/tree`
+
+- **کامپوننت** `WaresTree` (obj=720, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Mc:
+    - **کامپوننت** `WaresTree~Mc` (obj=4528, render=16652)
+      - data: activeAlignment, item, config, baseUrl, permissionBasename, rowKey, pricesDialog, MOADIAN_SEND_TYPES, rules, send_exclusive
+      - computed: moadianProductDescriptionError, pricesDialogWidth, title, isWare, parentItems, items, parents, defaultPricingType, cols, textFilterKeys
+      - methods: moadianProductDescriptionLength, submitWare, getConfigs, success, error, setDefaults, getWareTitle, getRowTemplate, getData, unitDisplay, setItem, success, getSerialized, getItemTemplate, exclusiveIdKeyPress
+      - watch: config
+      - فیلدها (labels):  *  | کد |  * نام | ایران کد | واحد کالا | * واحد کالا | قیمت کالا | نحوه ارسال به مودیان  | نام عمومی  | نوع | شناسه عمومی  | نرخ مالیات ارزش افزوده | نام در سامانه مودیان | شناسه در سامانه مودیان | موجودی کالای منفی |  * نوع قیمت گذاری |  * انبار پیشفرض | بارکد | حداقل فروش | حداکثر فروش | توضیحات | حداقل موجودی | حداکثر موجودی | فعال
+      - v-model: item.parent | item.code | item.name | item.iran_code | rows[0].unit | rows[0].prices[salePriceType.id] | rows[0].prices[salePriceTypes[0].id] | send_exclusive | isWare && isEditing | item.base_ware | item.base_ware_title | item.base_ware_type | item.base_ware_code | item.base_ware_value_added_tax | !send_exclusive | item.exclusive_name | item.exclusive_id | item.value_added_tax | item.moadian_product_description | item.check_inventory | item.pricingType | item.warehouse | item.barcode | item.minSale | item.maxSale | item.explanation | item.minInventory | item.maxInventory | item.is_active | pricesDialog | row.unit | row.conversion_factor | row.prices[salePriceType.id] | rows
+      - API: companies/config | wares/wares/
+      - متون UI:  * واحد و قیمت فروش  |  اضاف کردن چندین واحد و قیمت فروش  |  اطلاعات مربوط به سامانه مودیان  |  شرح شناسه کالا یا خدمت  |  واحد و قیمت فروش  |  واحد کالا از کوچک به بزرگ ثبت شود | ردیف | واحد |  ضریب تبدیل  | واحد پایه | (پیشفرض) | تایید 
+      - **کامپوننت** `WaresTree~Mc>CleaveBaseWare` (obj=990, render=0)
+        - data: descriptionLimit, entries, isLoading, model, search
+        - computed: title, fields, items
+        - watch: search, success, model
+        - API: wares/baseWareSearch/
+  - TAB fF:
+    - **کامپوننت** `WaresTree~fF` (obj=555, render=1707)
+      - data: item, hasConfirmation, formData, baseUrl
+      - computed: templateUrl
+      - methods: clearForm
+      - فیلدها (labels): دسته بندی کالا | انبار | فایل
+      - v-model: item.parent | item.warehouse | item.file
+      - متون UI:  دانلود قالب 
+      - **کامپوننت** `WaresTree~fF>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB kF:
+      - data: item, tree, parent, level
+      - computed: items, root
+      - methods: setServiceTree, setWareTree, setItem, contextMenu, updateRoot, createChildItem
+      - متون UI:  نمودار درختی کالا  |  |  |  نمودار درختی خدمات  | fas fa-plus | افزودن فرزند
+        - data: searchValue, filteredData
+        - computed: childBind
+        - methods: performSearch, isLeaf, emitEventToParent, addNode, addNodes, delNode, openTree, expandNode
+        - watch: searchValue, data
+      - **کامپوننت** `WaresTree~kF>WaresForm` (obj=4528, render=16652)
+        - data: activeAlignment, item, config, baseUrl, permissionBasename, rowKey, pricesDialog, MOADIAN_SEND_TYPES, rules, send_exclusive
+        - computed: moadianProductDescriptionError, pricesDialogWidth, title, isWare, parentItems, items, parents, defaultPricingType, cols, textFilterKeys
+        - methods: moadianProductDescriptionLength, submitWare, getConfigs, success, error, setDefaults, getWareTitle, getRowTemplate, getData, unitDisplay, setItem, success, getSerialized, getItemTemplate, exclusiveIdKeyPress
+        - watch: config
+        - فیلدها (labels):  *  | کد |  * نام | ایران کد | واحد کالا | * واحد کالا | قیمت کالا | نحوه ارسال به مودیان  | نام عمومی  | نوع | شناسه عمومی  | نرخ مالیات ارزش افزوده | نام در سامانه مودیان | شناسه در سامانه مودیان | موجودی کالای منفی |  * نوع قیمت گذاری |  * انبار پیشفرض | بارکد | حداقل فروش | حداکثر فروش | توضیحات | حداقل موجودی | حداکثر موجودی | فعال
+        - v-model: item.parent | item.code | item.name | item.iran_code | rows[0].unit | rows[0].prices[salePriceType.id] | rows[0].prices[salePriceTypes[0].id] | send_exclusive | isWare && isEditing | item.base_ware | item.base_ware_title | item.base_ware_type | item.base_ware_code | item.base_ware_value_added_tax | !send_exclusive | item.exclusive_name | item.exclusive_id | item.value_added_tax | item.moadian_product_description | item.check_inventory | item.pricingType | item.warehouse | item.barcode | item.minSale | item.maxSale | item.explanation | item.minInventory | item.maxInventory | item.is_active | pricesDialog | row.unit | row.conversion_factor | row.prices[salePriceType.id] | rows
+        - API: companies/config | wares/wares/
+        - متون UI:  * واحد و قیمت فروش  |  اضاف کردن چندین واحد و قیمت فروش  |  اطلاعات مربوط به سامانه مودیان  |  شرح شناسه کالا یا خدمت  |  واحد و قیمت فروش  |  واحد کالا از کوچک به بزرگ ثبت شود | ردیف | واحد |  ضریب تبدیل  | واحد پایه | (پیشفرض) | تایید 
+  - TAB AF:
+    - **کامپوننت** `WaresTree~AF` (obj=335, render=823)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels):  * نام
+      - v-model: item.name
+  - TAB jF:
+    - **کامپوننت** `WaresTree~jF` (obj=2960, render=4536)
+      - data: filters, url, bulkDeleteWaresDialog, changeSalePricesDialog, item, salePriceChangesUrl, salePriceChangesDialog, salePriceChangesFilters, wareSalePriceChangesUrl, wareSalePriceChangesDialog, wareSalePriceChangesFilters, salePriceChange
+      - computed: title, headers, salePriceChangesHeaders, wareSalePriceChangesHeaders
+      - methods: openSalePriceChangesDialog, openWareSalePriceChanges, handleBulkDeleteWaresDialog, submitChangeSalePrice, success, bulkDeleteWares, success
+      - فیلدها (labels): افزایش | کاهش | درصد | مبلغ
+      - v-model: salePriceChangesDialog | wareSalePriceChangesDialog | changeSalePricesDialog | item.is_increase | item.is_percent | item.rate | bulkDeleteWaresDialog
+      - API: wares/changeSalePrices | wares/wares/bulkDelete
+      - متون UI: تغییر قیمت موارد فیلتر شده  | تاریخچه تغییر قیمت کالاها و خدمات ها  |  حذف کالا های انتخاب شده  | تاریخچه تغییر قیمت کالا ها و خدمات ها | جزئیات  | جزئیات تغییر قیمت کالا ها | تغییر گروهی قیمت کالا ها | ثبت  | آیا اطمینان دارید؟ | آیا از حدف همه کالا های انتخاب شده مطمئنید؟ کالا های حذف شده قابل بازیابی نمی‌باشند. | خیر | تایید
+  - TAB UF:
+      - data: filters, cols
+      - computed: title
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### Warehouses — `warehouses`
+
+- **کامپوننت** `Warehouses` (obj=231, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB i$:
+    - **کامپوننت** `Warehouses~i$` (obj=735, render=1521)
+      - data: inventoryClerks, item, baseUrl, permissionBasename, cols
+      - computed: title, items
+      - methods: getData, getInventoryClerk, success
+      - فیلدها (labels):  * نام | توضیحات | انبارگردان ها
+      - v-model: item.name | item.explanation | item.inventory_clerk
+      - API: wares/inventory_clerk/
+  - TAB RO:
+    - **کامپوننت** `Warehouses~RO` (obj=887, render=1495)
+      - data: cols, baseUrl, permissionBasename, items
+      - computed: title, createUrl, updateUrl, deleteUrl
+      - methods: getInventoryClerks, success, getData
+      - فیلدها (labels):  نام |  نام خانوادگی | توضیحات
+      - v-model: item.first_name | item.last_name | item.explanation
+      - API: wares/inventory_clerk/
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### ImportWares — `wares/import`
+
+- **کامپوننت** `ImportWares` (obj=720, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Mc:
+    - **کامپوننت** `ImportWares~Mc` (obj=4528, render=16652)
+      - data: activeAlignment, item, config, baseUrl, permissionBasename, rowKey, pricesDialog, MOADIAN_SEND_TYPES, rules, send_exclusive
+      - computed: moadianProductDescriptionError, pricesDialogWidth, title, isWare, parentItems, items, parents, defaultPricingType, cols, textFilterKeys
+      - methods: moadianProductDescriptionLength, submitWare, getConfigs, success, error, setDefaults, getWareTitle, getRowTemplate, getData, unitDisplay, setItem, success, getSerialized, getItemTemplate, exclusiveIdKeyPress
+      - watch: config
+      - فیلدها (labels):  *  | کد |  * نام | ایران کد | واحد کالا | * واحد کالا | قیمت کالا | نحوه ارسال به مودیان  | نام عمومی  | نوع | شناسه عمومی  | نرخ مالیات ارزش افزوده | نام در سامانه مودیان | شناسه در سامانه مودیان | موجودی کالای منفی |  * نوع قیمت گذاری |  * انبار پیشفرض | بارکد | حداقل فروش | حداکثر فروش | توضیحات | حداقل موجودی | حداکثر موجودی | فعال
+      - v-model: item.parent | item.code | item.name | item.iran_code | rows[0].unit | rows[0].prices[salePriceType.id] | rows[0].prices[salePriceTypes[0].id] | send_exclusive | isWare && isEditing | item.base_ware | item.base_ware_title | item.base_ware_type | item.base_ware_code | item.base_ware_value_added_tax | !send_exclusive | item.exclusive_name | item.exclusive_id | item.value_added_tax | item.moadian_product_description | item.check_inventory | item.pricingType | item.warehouse | item.barcode | item.minSale | item.maxSale | item.explanation | item.minInventory | item.maxInventory | item.is_active | pricesDialog | row.unit | row.conversion_factor | row.prices[salePriceType.id] | rows
+      - API: companies/config | wares/wares/
+      - متون UI:  * واحد و قیمت فروش  |  اضاف کردن چندین واحد و قیمت فروش  |  اطلاعات مربوط به سامانه مودیان  |  شرح شناسه کالا یا خدمت  |  واحد و قیمت فروش  |  واحد کالا از کوچک به بزرگ ثبت شود | ردیف | واحد |  ضریب تبدیل  | واحد پایه | (پیشفرض) | تایید 
+      - **کامپوننت** `ImportWares~Mc>CleaveBaseWare` (obj=990, render=0)
+        - data: descriptionLimit, entries, isLoading, model, search
+        - computed: title, fields, items
+        - watch: search, success, model
+        - API: wares/baseWareSearch/
+  - TAB fF:
+    - **کامپوننت** `ImportWares~fF` (obj=555, render=1707)
+      - data: item, hasConfirmation, formData, baseUrl
+      - computed: templateUrl
+      - methods: clearForm
+      - فیلدها (labels): دسته بندی کالا | انبار | فایل
+      - v-model: item.parent | item.warehouse | item.file
+      - متون UI:  دانلود قالب 
+      - **کامپوننت** `ImportWares~fF>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB kF:
+      - data: item, tree, parent, level
+      - computed: items, root
+      - methods: setServiceTree, setWareTree, setItem, contextMenu, updateRoot, createChildItem
+      - متون UI:  نمودار درختی کالا  |  |  |  نمودار درختی خدمات  | fas fa-plus | افزودن فرزند
+        - data: searchValue, filteredData
+        - computed: childBind
+        - methods: performSearch, isLeaf, emitEventToParent, addNode, addNodes, delNode, openTree, expandNode
+        - watch: searchValue, data
+      - **کامپوننت** `ImportWares~kF>WaresForm` (obj=4528, render=16652)
+        - data: activeAlignment, item, config, baseUrl, permissionBasename, rowKey, pricesDialog, MOADIAN_SEND_TYPES, rules, send_exclusive
+        - computed: moadianProductDescriptionError, pricesDialogWidth, title, isWare, parentItems, items, parents, defaultPricingType, cols, textFilterKeys
+        - methods: moadianProductDescriptionLength, submitWare, getConfigs, success, error, setDefaults, getWareTitle, getRowTemplate, getData, unitDisplay, setItem, success, getSerialized, getItemTemplate, exclusiveIdKeyPress
+        - watch: config
+        - فیلدها (labels):  *  | کد |  * نام | ایران کد | واحد کالا | * واحد کالا | قیمت کالا | نحوه ارسال به مودیان  | نام عمومی  | نوع | شناسه عمومی  | نرخ مالیات ارزش افزوده | نام در سامانه مودیان | شناسه در سامانه مودیان | موجودی کالای منفی |  * نوع قیمت گذاری |  * انبار پیشفرض | بارکد | حداقل فروش | حداکثر فروش | توضیحات | حداقل موجودی | حداکثر موجودی | فعال
+        - v-model: item.parent | item.code | item.name | item.iran_code | rows[0].unit | rows[0].prices[salePriceType.id] | rows[0].prices[salePriceTypes[0].id] | send_exclusive | isWare && isEditing | item.base_ware | item.base_ware_title | item.base_ware_type | item.base_ware_code | item.base_ware_value_added_tax | !send_exclusive | item.exclusive_name | item.exclusive_id | item.value_added_tax | item.moadian_product_description | item.check_inventory | item.pricingType | item.warehouse | item.barcode | item.minSale | item.maxSale | item.explanation | item.minInventory | item.maxInventory | item.is_active | pricesDialog | row.unit | row.conversion_factor | row.prices[salePriceType.id] | rows
+        - API: companies/config | wares/wares/
+        - متون UI:  * واحد و قیمت فروش  |  اضاف کردن چندین واحد و قیمت فروش  |  اطلاعات مربوط به سامانه مودیان  |  شرح شناسه کالا یا خدمت  |  واحد و قیمت فروش  |  واحد کالا از کوچک به بزرگ ثبت شود | ردیف | واحد |  ضریب تبدیل  | واحد پایه | (پیشفرض) | تایید 
+  - TAB AF:
+    - **کامپوننت** `ImportWares~AF` (obj=335, render=823)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels):  * نام
+      - v-model: item.name
+  - TAB jF:
+    - **کامپوننت** `ImportWares~jF` (obj=2960, render=4536)
+      - data: filters, url, bulkDeleteWaresDialog, changeSalePricesDialog, item, salePriceChangesUrl, salePriceChangesDialog, salePriceChangesFilters, wareSalePriceChangesUrl, wareSalePriceChangesDialog, wareSalePriceChangesFilters, salePriceChange
+      - computed: title, headers, salePriceChangesHeaders, wareSalePriceChangesHeaders
+      - methods: openSalePriceChangesDialog, openWareSalePriceChanges, handleBulkDeleteWaresDialog, submitChangeSalePrice, success, bulkDeleteWares, success
+      - فیلدها (labels): افزایش | کاهش | درصد | مبلغ
+      - v-model: salePriceChangesDialog | wareSalePriceChangesDialog | changeSalePricesDialog | item.is_increase | item.is_percent | item.rate | bulkDeleteWaresDialog
+      - API: wares/changeSalePrices | wares/wares/bulkDelete
+      - متون UI: تغییر قیمت موارد فیلتر شده  | تاریخچه تغییر قیمت کالاها و خدمات ها  |  حذف کالا های انتخاب شده  | تاریخچه تغییر قیمت کالا ها و خدمات ها | جزئیات  | جزئیات تغییر قیمت کالا ها | تغییر گروهی قیمت کالا ها | ثبت  | آیا اطمینان دارید؟ | آیا از حدف همه کالا های انتخاب شده مطمئنید؟ کالا های حذف شده قابل بازیابی نمی‌باشند. | خیر | تایید
+  - TAB UF:
+      - data: filters, cols
+      - computed: title
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### TransferForm — `transfer/form/:id?`
+
+- **کامپوننت** `TransferForm` (obj=1862, render=5400)
+  - data: baseUrl, permissionBasename, appendSlash, rowKey, hasList, hasIdProp, isDefinable, hasLock, inventory
+  - computed: title, inputTableHeight, sum
+  - methods: getData, validate, getSerialized, setItem, defineItem, success
+  - فیلدها (labels): شماره انتقال |  * تاریخ |  * ساعت | کاربر | قطعی شده | توضیحات
+  - v-model: item.code | item.date | item.time | item.created_by.name | item.is_defined | item.explanation | rows[i].ware | rows[i].unit | rows[i].output_warehouse | rows[i].unit_count | rows[i].input_warehouse | rows[i].explanation | rows
+  - متون UI: # | * نام/کد کالا | * واحد | * از انبار | * تعداد | * به انبار | توضیحات | - | delete |  حذف همه ردیف ها  | جمع
+  - **کامپوننت** `TransferForm>TransferTabs` (obj=371, render=440)
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - v-model: selectedTab
+    - data: formattedAmount
+    - computed: listeners
+    - methods: setAmount, getAmount, change
+    - watch: value
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+    - data: localValue, mask, isDirty, id
+    - methods: change, setToday
+    - watch: value
+
+
+### TransfersList — `lists/transfers`
+
+- **کامپوننت** `TransfersList` (obj=555, render=548)
+  - data: filters, url
+  - computed: title, headers
+  - methods: to
+  - **کامپوننت** `TransfersList>TransferTabs` (obj=371, render=440)
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - v-model: selectedTab
+
+
+### AdjustmentForm — `adjustment/form/:type/:id?`
+
+- **کامپوننت** `AdjustmentForm` (obj=2614, render=6470)
+  - data: baseUrl, appendSlash, rowKey, hasList, hasIdProp, isDefinable, hasLock, inventory, d
+  - computed: errorDialog, defineUrl, toggleLockUrl, permissionBasename, inputTableHeight, title, sum, valueSum
+  - methods: getItemByPosition, success, getData, validate, getSerialized, setItem, getLastBuyPrice, success
+  - فیلدها (labels): شماره |  * تاریخ |  * ساعت | قطعی شده | توضیحات
+  - v-model: item.code | item.date | item.time | item.is_defined | item.explanation | rows[i].ware | rows[i].unit | rows[i].warehouse | rows[i].unit_count | rows[i].fee | rows[i].explanation | rows
+  - API: factors/factors/byPosition | wares/lastBuyPrice
+  - متون UI: # | * نام/کد کالا | * واحد | * انبار | * تعداد | قیمت واحد | مبلغ | توضیحات | fa-trash | - | delete |  حذف همه ردیف ها  | جمع
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - data: formattedAmount
+    - computed: listeners
+    - methods: setAmount, getAmount, change
+    - watch: value
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+    - data: localValue, mask, isDirty, id
+    - methods: change, setToday
+    - watch: value
+
+
+### AdjustmentList — `adjustmentList`
+
+- **کامپوننت** `AdjustmentList` (obj=498, render=0)
+  - data: url, exportUrl, filters
+  - computed: headers
+  - methods: to
+
+
+### AdjustmentDetail — `:id`
+
+- **کامپوننت** `AdjustmentDetail` (obj=1851, render=0)
+  - data: STATUS_TYPE, printUrl, isWorkshopConfirmed, baseUrl, permissionBasename, appendSlash, hasList, error_dialog, hasIdProp, contractRow, contractRows, hasLock, isDefinable, myClass, PathLevels, VisitorLevels, paymentDialog, deleteVerify, payment, performClearForm, rules
+  - computed: headers
+  - methods: NumbersOnly, sub, success, error, verifyDelete, to
+  - API: payroll/contract/row/ | payroll/adjustment/
+  - **کامپوننت** `AdjustmentDetail>WorkshopContractSummaryList` (obj=3397, render=6530)
+    - data: hasList, hasIdProp, baseUrl, appendSlash, permissionBasename
+    - computed: rowsTaxPrice, rowsComplicationPrice
+    - methods: getItemTemplate, getData, getRowTemplate, taxPrice, complicationPrice, rowSum, netPrice, companyCommission, carIncome, getItemByPosition, success, setItem, deleteRow, getSerialized
+    - watch: handler
+    - فیلدها (labels): عطف | ماه | تاریخ ثبت | تاریخ سیاهه | خروجی | حمل کننده | توضیحات | کاربر
+    - v-model: item.local_id | item.month | item.date | item.list_date | item.export_date | item.driving | item.explanation | item.created_by.name | row.date | row.bill_number | row.origin | row.destination | row.weight | row.gross_price | row.insurance_price | row.tax_percent | row.complication_percent
+    - API: dashtbashi/oilCompanyLadings/byPosition
+    - متون UI: # | تاریخ بارگیری | شماره بارنامه | مبدا | مقصد | وزن | مبلغ ناخالص | حق بیمه تامین اجتماعی | درصد مالیات بر ارزش افزوده | مبلغ مالیات بر ارزش افزوده | درصد عوارض بر ارزش افزوده | مبلغ عوارض بر ارزش افزوده | مبلغ کل با ارزش افزوده | مبلغ خالص | کمیسیون شرکت | درآمد ماشین | delete | مجموع: | delete_sweep
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value
+
+
+### AdjustmentsList — `lists/adjustments/:type`
+
+- **کامپوننت** `AdjustmentsList` (obj=854, render=850)
+  - data: filters, exportUrl, url
+  - computed: title, headers
+  - methods: to
+  - watch: $route
+  - متون UI: تسویه 
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+
+
+### Remittance — `remittance/:id?`
+
+- **کامپوننت** `Remittance` (obj=494, render=4886)
+  - data: item, hasList, hasIdProp, baseUrl, appendSlash
+  - methods: getData, getItemByPosition, success, error
+  - فیلدها (labels): عطف | شماره حواله | تاریخ صدور | تاریخ بارگیری | تاریخ پایان حواله | مقدار حواله | کالا | نرخ حواله پیمانکار | نرخ کرایه | انعام | پرداخت کننده انعام | مبلغ اختلاف بارنامه | روش پرداخت مبلغ حواله | مبدا | مقصد | نام پیمانکار | توضیحات | کاربر | اتمام بارگیری
+  - v-model: item.local_id | item.code | item.issue_date | item.loading_date | item.end_date | item.amount | item.ware | item.contractor_price | item.fare_price | item.driver_tip_price | item.driver_tip_payer | item.lading_bill_difference | item.remittance_payment_method | item.origin | item.destination | item.contractor | item.explanation | item.created_by.name | item.is_finished
+  - API: dashtbashi/remittances/byPosition
+
+
+### RemittancesList — `remittancesList`
+
+- **کامپوننت** `RemittancesList` (obj=322, render=436)
+  - data: filters, headers
+  - متون UI: لیست حواله ها
+
+
+### Lading — `Lading/:id?`
+
+- **کامپوننت** `Lading` (obj=2977, render=13399)
+  - data: baseUrl, appendSlash, permissionBasename, formData, hasList, hasIdProp, ladingBillSeries, ladingBillSeriesItems, ladingBillSearchInput, is_destination_amount_dirty, remittanceSearch, remittances, remittance, contractorTypes, wareTypes, types
+  - computed: billTotalPrice, ladingTotalValue, companyCommissionIncome, carIncome
+  - methods: clearForm, getItemTemplate, getData, getLadingBillSeries, success, setItem, getItemByPosition, success, error
+  - watch: ladingBillSearchInput, remittanceSearch, remittance
+  - فیلدها (labels): عطف | حمل کننده | نوع بارگیری | شماره حواله | شماره بارگیری | تاریخ سند | تاریخ بارگیری | کالا | پیمانکار | نرخ حواله پیمانکار | نرخ کرایه | فی کمیسیون | انعام راننده | پرداخت کننده انعام | مبلغ اختلاف بارنامه | دریافت کننده اختلاف بارنامه | روش پرداخت مبلغ حواله | مقدار بارنامه مبدا | مقدار بارنامه مقصد | مبدا | مقصد | فایل | نوع پیمانکار | نوع هزینه ی حمل | کاربر | خرج سرویس | پرداخت کننده خرج سرویس | حساب پرداخت کننده خرج سرویس | توضیحات بارگیری | مبلغ کل | درآمد کمسیون  | o | سری بارنامه | شماره بارنامه | تاریخ بارنامه | مبلغ بارنامه | انعام باربری | انجمن | مبلغ انجمن | نحوه دریافت | ارزش افزوده بارنامه دولتی | توضیحات بارنامه | مبلغ کل بارنامه
+  - v-model: item.local_id | item.driving | item.type | remittance | item.lading_number | item.sanad_date | item.lading_date | item.ware | item.contractor | item.contractor_price | item.fare_price | +item.contractor_price - +item.fare_price | item.driver_tip_price | item.driver_tip_payer | item.lading_bill_difference | item.lading_bill_difference_receiver | item.remittance_payment_method | item.origin_amount | item.destination_amount | item.origin | item.destination | item.lading_attachment | item.contractor_type | item.ware_type | item.created_by.name | item.service_cost | item.service_cost_payer | item.service_cost_payer_account | item.lading_explanation | ladingBillSeries | item.billNumber | item.bill_date | item.bill_price | item.cargo_tip_price | item.association | item.association_price | item.receive_type | item.bill_attachment | item.bill_explanation
+  - API: dashtbashi/ladingBillSeries/?limit=10&offset=0 | dashtbashi/ladings/byPosition
+  - متون UI: بارگیری | بارنامه دولتی
+
+
+### LadingsList — `ladingsList`
+
+- **کامپوننت** `LadingsList` (obj=1137, render=837)
+  - data: filters
+  - computed: headers
+  - فیلدها (labels): * ماشین
+  - v-model: filters.driving__car
+  - متون UI: لیست بارگیری های حمل و نقل
+
+
+### LadingBillSeries — `ladingBillSeries/:id?`
+
+- **کامپوننت** `LadingBillSeries` (obj=504, render=1549)
+  - data: item, baseUrl, appendSlash, hasList, hasIdProp
+  - methods: getData, getItemByPosition, success, error
+  - فیلدها (labels): عطف | تاریخ | سریال | از شماره | تا شماره
+  - v-model: item.id | item.date | item.serial | item.from_bill_number | item.to_bill_number
+  - API: dashtbashi/ladingBillSeries/byPosition
+
+
+### LadingBillSeriesList — `ladingBillSeriesList`
+
+- **کامپوننت** `LadingBillSeriesList` (obj=225, render=458)
+  - data: filters, headers
+  - متون UI: لیست سری های بارنامه
+
+
+### RevokeLadingBillNumber — `revokeLadingBillNumber`
+
+- **کامپوننت** `RevokeLadingBillNumber` (obj=721, render=1282)
+  - data: filters, item, date, dialog
+  - computed: headers
+  - methods: openRevokeDialog, revokeLadingBillNumber, success
+  - v-model: dialog | date
+  - API: dashtbashi/ladingBillNumbers/revoke
+  - متون UI: ابطال شماره بارنامه | لغو ابطال | ابطال
+
+
+### WarehouseHandlingForm — `warehouseHandling/form/:id?`
+
+- **کامپوننت** `WarehouseHandlingForm` (obj=2835, render=7158)
+  - data: baseUrl, permissionBasename, appendSlash, hasList, hasIdProp, hasLock, filters, inventory, inventoryClerks, rows
+  - computed: errorDialog, title
+  - methods: getInventoryClerk, success, getWareInventory, success, definite, success, clearForm, getFilterTemplate, getSystemRemain, getContradiction, getContradictionStyle, getItemTemplate, setItem, getSerialized
+  - watch: handler
+  - فیلدها (labels): شماره |  * تاریخ آغاز |  * تاریخ شمارش |  * تاریخ ثبت انبار گردانی | * ساعت ثبت انبار گردانی | شرح | * انبار گردان | * انبار | وضعیت کالا
+  - v-model: item.code | item.start_date | item.counting_date | item.submit_date | item.submit_time | item.explanation | item.handler | filters.warehouse | filters.status | row.warehouse_remain | row.explanation | rows | errorDialog.show
+  - API: wares/inventory_clerk/ | reports/inventory/warehouse/all | factors/warehouseHandlings/definite
+  - متون UI: مشاهده رسید | مشاهده حواله | چاپ بدون مانده | PDF بدون مانده | اکسل بدون مانده | ثبت نهایی  | # | کد کالا | نام کالا (بارکد) | واحد | * موجودی شمارش شده انبار | مانده سیستم | مغایرت | توضیحات |  عملیات با خطا های زیر به رو شد | متن خطا
+  - **کامپوننت** `WarehouseHandlingForm>WarehouseHandlingTabs` (obj=410, render=461)
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - v-model: selectedTab
+    - data: formattedAmount
+    - computed: listeners
+    - methods: setAmount, getAmount, change
+    - watch: value
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+    - data: localValue, mask, isDirty, id
+    - methods: change, setToday
+    - watch: value
+
+
+### WarehouseHandlingList — `lists/warehouseHandling`
+
+- **کامپوننت** `WarehouseHandlingList` (obj=891, render=558)
+  - data: filters, url
+  - computed: title, headers
+  - methods: to
+  - watch: $route
+  - **کامپوننت** `WarehouseHandlingList>WarehouseHandlingTabs` (obj=410, render=461)
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - v-model: selectedTab
+
+
+### InventoryClerk — `inventoryClerk`
+
+- **کامپوننت** `InventoryClerk` (obj=231, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB i$:
+    - **کامپوننت** `InventoryClerk~i$` (obj=735, render=1521)
+      - data: inventoryClerks, item, baseUrl, permissionBasename, cols
+      - computed: title, items
+      - methods: getData, getInventoryClerk, success
+      - فیلدها (labels):  * نام | توضیحات | انبارگردان ها
+      - v-model: item.name | item.explanation | item.inventory_clerk
+      - API: wares/inventory_clerk/
+  - TAB RO:
+    - **کامپوننت** `InventoryClerk~RO` (obj=887, render=1495)
+      - data: cols, baseUrl, permissionBasename, items
+      - computed: title, createUrl, updateUrl, deleteUrl
+      - methods: getInventoryClerks, success, getData
+      - فیلدها (labels):  نام |  نام خانوادگی | توضیحات
+      - v-model: item.first_name | item.last_name | item.explanation
+      - API: wares/inventory_clerk/
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### AllWarehousesInventoryReport — `inventory/warehouse/all`
+
+- **کامپوننت** `AllWarehousesInventoryReport` (obj=1626, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB DN:
+    - **کامپوننت** `AllWarehousesInventoryReport~DN` (obj=3870, render=5590)
+      - data: notice_dialog, filter_warehouses, showComplexFees, showWarehouses, url, inventory, filters
+      - computed: title, headers, wares
+      - methods: getWarehousesRemains, getItemClass, setFilterWithWarehouses, getDetailLink, getToFpi
+      - watch: passed_ware, handler
+      - فیلدها (labels): نام کالا | کد کالا | واحد | انبار | نمایش فی مرکب | نمایش انبار
+      - v-model: inventory.ware | filter_warehouses | showComplexFees | showWarehouses | notice_dialog
+      - متون UI: fa-pallet | # | تاریخ | نوع عملیات | شماره | شرح فاکتور | نام حساب | وارده | صادره | مانده | انبار | مقدار | فی | مبلغ |  -  |  توجه!  |  با توجه به ادواری بودن سیستم انبار، جهت مشاهده مبلغ صحیح مانده،روی دکمه مرتب سازی کلیک کنید  |  بستن 
+      - **کامپوننت** `AllWarehousesInventoryReport~DN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+        - computed: isArray, filteredFees
+        - متون UI:  - 
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `AllWarehousesInventoryReport~DN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB ON:
+    - **کامپوننت** `AllWarehousesInventoryReport~ON` (obj=2982, render=1695)
+      - data: filter_warehouses, appliedFilters, url, headers, filters
+      - computed: title
+      - methods: setFilterWithWarehouses, warehouseName, setFilterWithWareLevel, wareLevelName, setFilterWithWareStatus, wareStatusName, setWarehouseAppliedFilter
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `AllWarehousesInventoryReport~ON>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `AllWarehousesInventoryReport~ON>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB MN:
+    - **کامپوننت** `AllWarehousesInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `AllWarehousesInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `AllWarehousesInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB mM:
+    - **کامپوننت** `AllWarehousesInventoryReport~mM` (obj=865, render=2093)
+      - data: url, filters
+      - computed: title, headers
+      - methods: goToFactor, goToSanad
+      - فیلدها (labels): از تاریخ فاکتور | تا تاریخ فاکتور | از تاریخ پرداختی | تا تاریخ پرداختی | فقط حساب‌های دارای مانده
+      - v-model: filters.last_sale__date__gte | filters.last_sale__date__lte | filters.last_receipt__date__gte | filters.last_receipt__date__lte | filters.has_balance
+  - TAB GN:
+    - **کامپوننت** `AllWarehousesInventoryReport~GN` (obj=2598, render=2221)
+      - data: filters, filtered_wares, appliedFilters
+      - computed: isService, url, headers, title, levelLabel, statusLabel, wareSelectLabel
+      - methods: setFilterWithWareLevel, setFilterWithWareStatus, wareStatusName, wareLevelName, setWareFilter
+      - فیلدها (labels): از کد  | تا کد 
+      - v-model: false | filters.level | filters.code__gte | filters.code__lte | filtered_wares | filters.status
+        - data: tabs
+        - computed: selectedTab
+        - methods: changeRoute
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `AllWarehousesInventoryReport~GN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `AllWarehousesInventoryReport~GN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB eM:
+    - **کامپوننت** `AllWarehousesInventoryReport~eM` (obj=1250, render=1606)
+      - data: ware, url, filter_warehouses, headers, filters
+      - computed: title
+      - methods: getToFpi, goToFactor, setFilterWithWarehouses
+      - فیلدها (labels): نام کالا | کد کالا | انبار
+      - v-model: ware | filter_warehouses
+      - **کامپوننت** `AllWarehousesInventoryReport~eM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB oM:
+    - **کامپوننت** `AllWarehousesInventoryReport~oM` (obj=823, render=1263)
+      - data: filter_warehouses, url, warehouse, filters, headers
+      - computed: title
+      - methods: setFilterWithWarehouses
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+      - **کامپوننت** `AllWarehousesInventoryReport~oM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### AllWaresInventoryReport — `inventory/ware/all`
+
+- **کامپوننت** `AllWaresInventoryReport` (obj=1626, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB DN:
+    - **کامپوننت** `AllWaresInventoryReport~DN` (obj=3870, render=5590)
+      - data: notice_dialog, filter_warehouses, showComplexFees, showWarehouses, url, inventory, filters
+      - computed: title, headers, wares
+      - methods: getWarehousesRemains, getItemClass, setFilterWithWarehouses, getDetailLink, getToFpi
+      - watch: passed_ware, handler
+      - فیلدها (labels): نام کالا | کد کالا | واحد | انبار | نمایش فی مرکب | نمایش انبار
+      - v-model: inventory.ware | filter_warehouses | showComplexFees | showWarehouses | notice_dialog
+      - متون UI: fa-pallet | # | تاریخ | نوع عملیات | شماره | شرح فاکتور | نام حساب | وارده | صادره | مانده | انبار | مقدار | فی | مبلغ |  -  |  توجه!  |  با توجه به ادواری بودن سیستم انبار، جهت مشاهده مبلغ صحیح مانده،روی دکمه مرتب سازی کلیک کنید  |  بستن 
+      - **کامپوننت** `AllWaresInventoryReport~DN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+        - computed: isArray, filteredFees
+        - متون UI:  - 
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `AllWaresInventoryReport~DN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB ON:
+    - **کامپوننت** `AllWaresInventoryReport~ON` (obj=2982, render=1695)
+      - data: filter_warehouses, appliedFilters, url, headers, filters
+      - computed: title
+      - methods: setFilterWithWarehouses, warehouseName, setFilterWithWareLevel, wareLevelName, setFilterWithWareStatus, wareStatusName, setWarehouseAppliedFilter
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `AllWaresInventoryReport~ON>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `AllWaresInventoryReport~ON>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB MN:
+    - **کامپوننت** `AllWaresInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `AllWaresInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `AllWaresInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB mM:
+    - **کامپوننت** `AllWaresInventoryReport~mM` (obj=865, render=2093)
+      - data: url, filters
+      - computed: title, headers
+      - methods: goToFactor, goToSanad
+      - فیلدها (labels): از تاریخ فاکتور | تا تاریخ فاکتور | از تاریخ پرداختی | تا تاریخ پرداختی | فقط حساب‌های دارای مانده
+      - v-model: filters.last_sale__date__gte | filters.last_sale__date__lte | filters.last_receipt__date__gte | filters.last_receipt__date__lte | filters.has_balance
+  - TAB GN:
+    - **کامپوننت** `AllWaresInventoryReport~GN` (obj=2598, render=2221)
+      - data: filters, filtered_wares, appliedFilters
+      - computed: isService, url, headers, title, levelLabel, statusLabel, wareSelectLabel
+      - methods: setFilterWithWareLevel, setFilterWithWareStatus, wareStatusName, wareLevelName, setWareFilter
+      - فیلدها (labels): از کد  | تا کد 
+      - v-model: false | filters.level | filters.code__gte | filters.code__lte | filtered_wares | filters.status
+        - data: tabs
+        - computed: selectedTab
+        - methods: changeRoute
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `AllWaresInventoryReport~GN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `AllWaresInventoryReport~GN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB eM:
+    - **کامپوننت** `AllWaresInventoryReport~eM` (obj=1250, render=1606)
+      - data: ware, url, filter_warehouses, headers, filters
+      - computed: title
+      - methods: getToFpi, goToFactor, setFilterWithWarehouses
+      - فیلدها (labels): نام کالا | کد کالا | انبار
+      - v-model: ware | filter_warehouses
+      - **کامپوننت** `AllWaresInventoryReport~eM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB oM:
+    - **کامپوننت** `AllWaresInventoryReport~oM` (obj=823, render=1263)
+      - data: filter_warehouses, url, warehouse, filters, headers
+      - computed: title
+      - methods: setFilterWithWarehouses
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+      - **کامپوننت** `AllWaresInventoryReport~oM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### DetailedWareInventoryReport — `inventory/ware/detailed`
+
+- **کامپوننت** `DetailedWareInventoryReport` (obj=1626, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB DN:
+    - **کامپوننت** `DetailedWareInventoryReport~DN` (obj=3870, render=5590)
+      - data: notice_dialog, filter_warehouses, showComplexFees, showWarehouses, url, inventory, filters
+      - computed: title, headers, wares
+      - methods: getWarehousesRemains, getItemClass, setFilterWithWarehouses, getDetailLink, getToFpi
+      - watch: passed_ware, handler
+      - فیلدها (labels): نام کالا | کد کالا | واحد | انبار | نمایش فی مرکب | نمایش انبار
+      - v-model: inventory.ware | filter_warehouses | showComplexFees | showWarehouses | notice_dialog
+      - متون UI: fa-pallet | # | تاریخ | نوع عملیات | شماره | شرح فاکتور | نام حساب | وارده | صادره | مانده | انبار | مقدار | فی | مبلغ |  -  |  توجه!  |  با توجه به ادواری بودن سیستم انبار، جهت مشاهده مبلغ صحیح مانده،روی دکمه مرتب سازی کلیک کنید  |  بستن 
+      - **کامپوننت** `DetailedWareInventoryReport~DN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+        - computed: isArray, filteredFees
+        - متون UI:  - 
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `DetailedWareInventoryReport~DN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB ON:
+    - **کامپوننت** `DetailedWareInventoryReport~ON` (obj=2982, render=1695)
+      - data: filter_warehouses, appliedFilters, url, headers, filters
+      - computed: title
+      - methods: setFilterWithWarehouses, warehouseName, setFilterWithWareLevel, wareLevelName, setFilterWithWareStatus, wareStatusName, setWarehouseAppliedFilter
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `DetailedWareInventoryReport~ON>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `DetailedWareInventoryReport~ON>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB MN:
+    - **کامپوننت** `DetailedWareInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `DetailedWareInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `DetailedWareInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB mM:
+    - **کامپوننت** `DetailedWareInventoryReport~mM` (obj=865, render=2093)
+      - data: url, filters
+      - computed: title, headers
+      - methods: goToFactor, goToSanad
+      - فیلدها (labels): از تاریخ فاکتور | تا تاریخ فاکتور | از تاریخ پرداختی | تا تاریخ پرداختی | فقط حساب‌های دارای مانده
+      - v-model: filters.last_sale__date__gte | filters.last_sale__date__lte | filters.last_receipt__date__gte | filters.last_receipt__date__lte | filters.has_balance
+  - TAB GN:
+    - **کامپوننت** `DetailedWareInventoryReport~GN` (obj=2598, render=2221)
+      - data: filters, filtered_wares, appliedFilters
+      - computed: isService, url, headers, title, levelLabel, statusLabel, wareSelectLabel
+      - methods: setFilterWithWareLevel, setFilterWithWareStatus, wareStatusName, wareLevelName, setWareFilter
+      - فیلدها (labels): از کد  | تا کد 
+      - v-model: false | filters.level | filters.code__gte | filters.code__lte | filtered_wares | filters.status
+        - data: tabs
+        - computed: selectedTab
+        - methods: changeRoute
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `DetailedWareInventoryReport~GN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `DetailedWareInventoryReport~GN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB eM:
+    - **کامپوننت** `DetailedWareInventoryReport~eM` (obj=1250, render=1606)
+      - data: ware, url, filter_warehouses, headers, filters
+      - computed: title
+      - methods: getToFpi, goToFactor, setFilterWithWarehouses
+      - فیلدها (labels): نام کالا | کد کالا | انبار
+      - v-model: ware | filter_warehouses
+      - **کامپوننت** `DetailedWareInventoryReport~eM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB oM:
+    - **کامپوننت** `DetailedWareInventoryReport~oM` (obj=823, render=1263)
+      - data: filter_warehouses, url, warehouse, filters, headers
+      - computed: title
+      - methods: setFilterWithWarehouses
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+      - **کامپوننت** `DetailedWareInventoryReport~oM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### DetailedWarehouseInventoryReport — `inventory/warehouse/detailed`
+
+- **کامپوننت** `DetailedWarehouseInventoryReport` (obj=1626, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB DN:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~DN` (obj=3870, render=5590)
+      - data: notice_dialog, filter_warehouses, showComplexFees, showWarehouses, url, inventory, filters
+      - computed: title, headers, wares
+      - methods: getWarehousesRemains, getItemClass, setFilterWithWarehouses, getDetailLink, getToFpi
+      - watch: passed_ware, handler
+      - فیلدها (labels): نام کالا | کد کالا | واحد | انبار | نمایش فی مرکب | نمایش انبار
+      - v-model: inventory.ware | filter_warehouses | showComplexFees | showWarehouses | notice_dialog
+      - متون UI: fa-pallet | # | تاریخ | نوع عملیات | شماره | شرح فاکتور | نام حساب | وارده | صادره | مانده | انبار | مقدار | فی | مبلغ |  -  |  توجه!  |  با توجه به ادواری بودن سیستم انبار، جهت مشاهده مبلغ صحیح مانده،روی دکمه مرتب سازی کلیک کنید  |  بستن 
+      - **کامپوننت** `DetailedWarehouseInventoryReport~DN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+        - computed: isArray, filteredFees
+        - متون UI:  - 
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `DetailedWarehouseInventoryReport~DN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB ON:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~ON` (obj=2982, render=1695)
+      - data: filter_warehouses, appliedFilters, url, headers, filters
+      - computed: title
+      - methods: setFilterWithWarehouses, warehouseName, setFilterWithWareLevel, wareLevelName, setFilterWithWareStatus, wareStatusName, setWarehouseAppliedFilter
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `DetailedWarehouseInventoryReport~ON>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `DetailedWarehouseInventoryReport~ON>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB MN:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB mM:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~mM` (obj=865, render=2093)
+      - data: url, filters
+      - computed: title, headers
+      - methods: goToFactor, goToSanad
+      - فیلدها (labels): از تاریخ فاکتور | تا تاریخ فاکتور | از تاریخ پرداختی | تا تاریخ پرداختی | فقط حساب‌های دارای مانده
+      - v-model: filters.last_sale__date__gte | filters.last_sale__date__lte | filters.last_receipt__date__gte | filters.last_receipt__date__lte | filters.has_balance
+  - TAB GN:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~GN` (obj=2598, render=2221)
+      - data: filters, filtered_wares, appliedFilters
+      - computed: isService, url, headers, title, levelLabel, statusLabel, wareSelectLabel
+      - methods: setFilterWithWareLevel, setFilterWithWareStatus, wareStatusName, wareLevelName, setWareFilter
+      - فیلدها (labels): از کد  | تا کد 
+      - v-model: false | filters.level | filters.code__gte | filters.code__lte | filtered_wares | filters.status
+        - data: tabs
+        - computed: selectedTab
+        - methods: changeRoute
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `DetailedWarehouseInventoryReport~GN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `DetailedWarehouseInventoryReport~GN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB eM:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~eM` (obj=1250, render=1606)
+      - data: ware, url, filter_warehouses, headers, filters
+      - computed: title
+      - methods: getToFpi, goToFactor, setFilterWithWarehouses
+      - فیلدها (labels): نام کالا | کد کالا | انبار
+      - v-model: ware | filter_warehouses
+      - **کامپوننت** `DetailedWarehouseInventoryReport~eM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB oM:
+    - **کامپوننت** `DetailedWarehouseInventoryReport~oM` (obj=823, render=1263)
+      - data: filter_warehouses, url, warehouse, filters, headers
+      - computed: title
+      - methods: setFilterWithWarehouses
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+      - **کامپوننت** `DetailedWarehouseInventoryReport~oM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### InventoryProfitReport — `inventoryProfitReport`
+
+- **کامپوننت** `InventoryProfitReport` (obj=1275, render=2238)
+  - data: ware, sums, filters, headers
+  - computed: backFromType
+  - methods: getData, getSums, success, init, setDefaultFilters, selectWare
+  - watch: form, type, handler
+  - فیلدها (labels): سطح کالا | از کد کالا | تا کد کالا | وضعیت کالا | انتخاب کالا
+  - v-model: filters.level | filters.ware__code__gte | filters.ware__code__lte | filters.status | filters.id
+  - API: reports/buySaleSum?type=
+  - متون UI:  گزارش سود کالا  |  |  |  گزارش سود خدمات 
+
+
+### WareProfitReport — `wareProfit/:mode`
+
+- **کامپوننت** `WareProfitReport` (obj=1626, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB DN:
+    - **کامپوننت** `WareProfitReport~DN` (obj=3870, render=5590)
+      - data: notice_dialog, filter_warehouses, showComplexFees, showWarehouses, url, inventory, filters
+      - computed: title, headers, wares
+      - methods: getWarehousesRemains, getItemClass, setFilterWithWarehouses, getDetailLink, getToFpi
+      - watch: passed_ware, handler
+      - فیلدها (labels): نام کالا | کد کالا | واحد | انبار | نمایش فی مرکب | نمایش انبار
+      - v-model: inventory.ware | filter_warehouses | showComplexFees | showWarehouses | notice_dialog
+      - متون UI: fa-pallet | # | تاریخ | نوع عملیات | شماره | شرح فاکتور | نام حساب | وارده | صادره | مانده | انبار | مقدار | فی | مبلغ |  -  |  توجه!  |  با توجه به ادواری بودن سیستم انبار، جهت مشاهده مبلغ صحیح مانده،روی دکمه مرتب سازی کلیک کنید  |  بستن 
+      - **کامپوننت** `WareProfitReport~DN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+        - computed: isArray, filteredFees
+        - متون UI:  - 
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `WareProfitReport~DN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB ON:
+    - **کامپوننت** `WareProfitReport~ON` (obj=2982, render=1695)
+      - data: filter_warehouses, appliedFilters, url, headers, filters
+      - computed: title
+      - methods: setFilterWithWarehouses, warehouseName, setFilterWithWareLevel, wareLevelName, setFilterWithWareStatus, wareStatusName, setWarehouseAppliedFilter
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `WareProfitReport~ON>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `WareProfitReport~ON>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB MN:
+    - **کامپوننت** `WareProfitReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `WareProfitReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `WareProfitReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB mM:
+    - **کامپوننت** `WareProfitReport~mM` (obj=865, render=2093)
+      - data: url, filters
+      - computed: title, headers
+      - methods: goToFactor, goToSanad
+      - فیلدها (labels): از تاریخ فاکتور | تا تاریخ فاکتور | از تاریخ پرداختی | تا تاریخ پرداختی | فقط حساب‌های دارای مانده
+      - v-model: filters.last_sale__date__gte | filters.last_sale__date__lte | filters.last_receipt__date__gte | filters.last_receipt__date__lte | filters.has_balance
+  - TAB GN:
+    - **کامپوننت** `WareProfitReport~GN` (obj=2598, render=2221)
+      - data: filters, filtered_wares, appliedFilters
+      - computed: isService, url, headers, title, levelLabel, statusLabel, wareSelectLabel
+      - methods: setFilterWithWareLevel, setFilterWithWareStatus, wareStatusName, wareLevelName, setWareFilter
+      - فیلدها (labels): از کد  | تا کد 
+      - v-model: false | filters.level | filters.code__gte | filters.code__lte | filtered_wares | filters.status
+        - data: tabs
+        - computed: selectedTab
+        - methods: changeRoute
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `WareProfitReport~GN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `WareProfitReport~GN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB eM:
+    - **کامپوننت** `WareProfitReport~eM` (obj=1250, render=1606)
+      - data: ware, url, filter_warehouses, headers, filters
+      - computed: title
+      - methods: getToFpi, goToFactor, setFilterWithWarehouses
+      - فیلدها (labels): نام کالا | کد کالا | انبار
+      - v-model: ware | filter_warehouses
+      - **کامپوننت** `WareProfitReport~eM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB oM:
+    - **کامپوننت** `WareProfitReport~oM` (obj=823, render=1263)
+      - data: filter_warehouses, url, warehouse, filters, headers
+      - computed: title
+      - methods: setFilterWithWarehouses
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+      - **کامپوننت** `WareProfitReport~oM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### SaleChartReport — `saleChartReport`
+
+- **کامپوننت** `SaleChartReport` (obj=88, render=172)
+  - **کامپوننت** `SaleChartReport>BuyChart` (obj=4082, render=713)
+    - data: chartData
+    - computed: chart_id, title
+    - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+    - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+    - متون UI:  مشاهده کامل 
+      - methods: downloadChartAsPng
+      - متون UI:  دریافت PDF  |  دریافت نمودار 
+
+
+### BuyChartReport — `buyChartReport`
+
+- **کامپوننت** `BuyChartReport` (obj=88, render=171)
+  - **کامپوننت** `BuyChartReport>BuyChart` (obj=4082, render=713)
+    - data: chartData
+    - computed: chart_id, title
+    - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+    - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+    - متون UI:  مشاهده کامل 
+      - methods: downloadChartAsPng
+      - متون UI:  دریافت PDF  |  دریافت نمودار 
+
+
+### BuySaleReport — `buySaleReport/:type`
+
+- **کامپوننت** `BuySaleReport` (obj=1626, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB DN:
+    - **کامپوننت** `BuySaleReport~DN` (obj=3870, render=5590)
+      - data: notice_dialog, filter_warehouses, showComplexFees, showWarehouses, url, inventory, filters
+      - computed: title, headers, wares
+      - methods: getWarehousesRemains, getItemClass, setFilterWithWarehouses, getDetailLink, getToFpi
+      - watch: passed_ware, handler
+      - فیلدها (labels): نام کالا | کد کالا | واحد | انبار | نمایش فی مرکب | نمایش انبار
+      - v-model: inventory.ware | filter_warehouses | showComplexFees | showWarehouses | notice_dialog
+      - متون UI: fa-pallet | # | تاریخ | نوع عملیات | شماره | شرح فاکتور | نام حساب | وارده | صادره | مانده | انبار | مقدار | فی | مبلغ |  -  |  توجه!  |  با توجه به ادواری بودن سیستم انبار، جهت مشاهده مبلغ صحیح مانده،روی دکمه مرتب سازی کلیک کنید  |  بستن 
+      - **کامپوننت** `BuySaleReport~DN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+        - computed: isArray, filteredFees
+        - متون UI:  - 
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `BuySaleReport~DN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB ON:
+    - **کامپوننت** `BuySaleReport~ON` (obj=2982, render=1695)
+      - data: filter_warehouses, appliedFilters, url, headers, filters
+      - computed: title
+      - methods: setFilterWithWarehouses, warehouseName, setFilterWithWareLevel, wareLevelName, setFilterWithWareStatus, wareStatusName, setWarehouseAppliedFilter
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `BuySaleReport~ON>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `BuySaleReport~ON>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB MN:
+    - **کامپوننت** `BuySaleReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `BuySaleReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB MN:
+    - **کامپوننت** `BuySaleReport~MN` (obj=3856, render=8200)
+      - data: url, ware, sums, selected_ware, filters, layout
+      - computed: factorUserVisitors, tableHeaders, backFromType, title
+      - methods: getToFpi, handleClear, goToFactor, setWareFilter, getData, getSums, success, init, setLayout, setDefaultFilters, selectWare
+      - watch: form, type, selected_ware, handler, handler
+      - فیلدها (labels): سطح کالا | نوع کالا | از کد کالا | تا کد کالا | انتخاب کالا | انتخاب ویزیتور | از تاریخ | تا تاریخ | از شماره فاکتور | تا شماره فاکتور | وضعیت کالا
+      - v-model: filters.level | filters.ware__is_service | filters.ware__code__gte | filters.ware__code__lte | selected_ware | filters.factor__userVisitor__nickname__icontains | filters.factor__date__gte | filters.factor__date__lte | filters.factor__code__gte | filters.factor__code__lte | filters.status
+      - API: reports/buySaleSum?type=
+      - متون UI:  |  |  موجودی اول دوره  |  کالا  | fa-angle-left | تخفیفات خالص :  |  خدمات  |  جمع کل 
+  - TAB mM:
+    - **کامپوننت** `BuySaleReport~mM` (obj=865, render=2093)
+      - data: url, filters
+      - computed: title, headers
+      - methods: goToFactor, goToSanad
+      - فیلدها (labels): از تاریخ فاکتور | تا تاریخ فاکتور | از تاریخ پرداختی | تا تاریخ پرداختی | فقط حساب‌های دارای مانده
+      - v-model: filters.last_sale__date__gte | filters.last_sale__date__lte | filters.last_receipt__date__gte | filters.last_receipt__date__lte | filters.has_balance
+  - TAB GN:
+    - **کامپوننت** `BuySaleReport~GN` (obj=2598, render=2221)
+      - data: filters, filtered_wares, appliedFilters
+      - computed: isService, url, headers, title, levelLabel, statusLabel, wareSelectLabel
+      - methods: setFilterWithWareLevel, setFilterWithWareStatus, wareStatusName, wareLevelName, setWareFilter
+      - فیلدها (labels): از کد  | تا کد 
+      - v-model: false | filters.level | filters.code__gte | filters.code__lte | filtered_wares | filters.status
+        - data: tabs
+        - computed: selectedTab
+        - methods: changeRoute
+        - methods: openInventory
+        - متون UI: fa-pallet
+      - **کامپوننت** `BuySaleReport~GN>SortInventory` (obj=707, render=1187)
+        - data: errors, errorDialog, errorFilters, errorHeaders
+        - methods: sortInventory, success
+        - v-model: errorDialog
+        - API: wares/sortInventory
+        - متون UI: مرتب سازی کاردکس کالا  |  مرتب سازی با موفقیت انجام شد. لیست کالا های منفی شده 
+      - **کامپوننت** `BuySaleReport~GN>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB eM:
+    - **کامپوننت** `BuySaleReport~eM` (obj=1250, render=1606)
+      - data: ware, url, filter_warehouses, headers, filters
+      - computed: title
+      - methods: getToFpi, goToFactor, setFilterWithWarehouses
+      - فیلدها (labels): نام کالا | کد کالا | انبار
+      - v-model: ware | filter_warehouses
+      - **کامپوننت** `BuySaleReport~eM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+  - TAB oM:
+    - **کامپوننت** `BuySaleReport~oM` (obj=823, render=1263)
+      - data: filter_warehouses, url, warehouse, filters, headers
+      - computed: title
+      - methods: setFilterWithWarehouses
+      - فیلدها (labels): انبار | سطح کالا | وضعیت کالا
+      - v-model: filter_warehouses | filters.level | filters.status
+      - **کامپوننت** `BuySaleReport~oM>WarehouseSelect` (obj=732, render=339)
+        - data: item
+        - computed: items
+        - methods: setItem
+        - watch: value, item
+        - v-model: item
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route

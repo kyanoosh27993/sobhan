@@ -1,0 +1,76 @@
+{
+ "url": "https://app.sobhan.cloud/report/incomeStatement",
+ "title": "صورت سود و زیان کلی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "وضعیت حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "از تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "از تاریخ",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تا تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "تا تاریخ",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "در نظر نگرفتن سند بستن",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "وضعیت حساب",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "گزارش"
+ ],
+ "tabs": [
+  "صورت سود و زیان کلی",
+  "صورت سود و زیان جزئی"
+ ],
+ "tableCols": [
+  "ردیف",
+  "شرح",
+  "مبلغ"
+ ],
+ "cards": [],
+ "messages": []
+}

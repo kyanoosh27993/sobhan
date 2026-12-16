@@ -1,0 +1,163 @@
+{
+ "url": "https://app.sobhan.cloud/panel/imprestSettlement",
+ "title": "تسویه تنخواه",
+ "headings": [],
+ "fields": [
+  {
+   "label": "شماره",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "1405/09/22",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نام تنخواه گردان *",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "file",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "نام تنخواه گردان *",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "clear",
+  "مشاهده مبلغ قابل تسویه",
+  "prepend icon",
+  "attach_file",
+  "delete",
+  "delete_sweep",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "پرداخت تنخواه",
+  "لیست پرداخت تنخواه",
+  "تسویه تنخواه",
+  "لیست تسویه تنخواه",
+  "گردش حساب تنخواه دار"
+ ],
+ "tableCols": [
+  "#",
+  "* تاریخ",
+  "شرح تنخواه",
+  "* نام حساب",
+  "مبلغ خرید و هزینه",
+  "مالیات ارزش افزوده",
+  "جمع کل فاکتور و ارزش افزوده",
+  "کارمزد بانکی",
+  "پیوست"
+ ],
+ "cards": [
+  "تسویه تنخواه"
+ ],
+ "messages": []
+}

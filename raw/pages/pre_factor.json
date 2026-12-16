@@ -1,0 +1,205 @@
+{
+ "url": "https://app.sobhan.cloud/panel/factor/form/true/sale",
+ "title": "پیش فاکتور فروش",
+ "headings": [],
+ "fields": [
+  {
+   "label": "شماره",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تاریخ",
+   "type": "text",
+   "required": true,
+   "value": "1405/09/22",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* مشتری",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ویزیتور",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "فاکتور مالیات دارد",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "سند خودکار",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "شرح",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* مشتری",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ویزیتور",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "clear",
+  "prepend icon",
+  "حذف همه ردیف ها",
+  "تخفیف کلی",
+  "پی نوشت فاکتور",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "ثبت پیش فاکتور فروش",
+  "لیست پیش فاکتور فروش",
+  "ثبت پیش فاکتور خرید",
+  "لیست پیش فاکتور خرید"
+ ],
+ "tableCols": [
+  "#",
+  "* نام کالا",
+  "* واحد",
+  "* انبار",
+  "* تعداد",
+  "* قیمت واحد",
+  "مبلغ کل",
+  "درصد تخفیف",
+  "مبلغ تخفیف",
+  "جمع کل پس از تخفیف",
+  "توضیحات"
+ ],
+ "cards": [
+  "پیش فاکتور فروش"
+ ],
+ "messages": []
+}

@@ -1,0 +1,74 @@
+{
+ "url": "https://app.sobhan.cloud/panel/inventoryClerk",
+ "title": "تعریف انبارگردان",
+ "headings": [],
+ "fields": [
+  {
+   "label": "نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نام خانوادگی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "تعریف انبار",
+  "تعریف انبارگردان"
+ ],
+ "tableCols": [
+  "نام",
+  "نام خانوادگی",
+  "توضیحات"
+ ],
+ "cards": [
+  "تعریف انبارگردان"
+ ],
+ "messages": []
+}

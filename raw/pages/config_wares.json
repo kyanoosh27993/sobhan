@@ -1,0 +1,55 @@
+{
+ "url": "https://app.sobhan.cloud/panel/config/wares",
+ "title": "تنظیمات کالا",
+ "headings": [],
+ "fields": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ویرایش"
+ ],
+ "tabs": [
+  "تنظیمات کالا",
+  "پی نوشت های فاکتور",
+  "پی نوشت های انبار",
+  "تایید کنندگان خروجی"
+ ],
+ "tableCols": [],
+ "cards": [
+  "تنظیمات کالا"
+ ],
+ "messages": []
+}

@@ -1,0 +1,58 @@
+{
+ "url": "https://app.sobhan.cloud/panel/salePriceTypes",
+ "title": "انواع نرخ های فروش",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "تعریف محصولات",
+  "ورود کالا با اکسل",
+  "نمودار درختی کالا",
+  "انواع نرخ های فروش",
+  "مدیریت گروهی کالا ها",
+  "لیست واحد شمارش کالا"
+ ],
+ "tableCols": [
+  "نام"
+ ],
+ "cards": [
+  "انواع نرخ های فروش"
+ ],
+ "messages": []
+}

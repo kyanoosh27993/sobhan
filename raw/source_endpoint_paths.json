@@ -1,0 +1,1026 @@
+{
+ "absence/list": [
+  "app"
+ ],
+ "accounts/0": [
+  "app"
+ ],
+ "accounts/accountTypes": [
+  "app"
+ ],
+ "accounts/accounts": [
+  "app"
+ ],
+ "accounts/cashAndBankReport": [
+  "app"
+ ],
+ "accounts/defaultAccounts": [
+  "app"
+ ],
+ "accounts/floatAccountGroups": [
+  "app"
+ ],
+ "accounts/floatAccounts": [
+  "app"
+ ],
+ "accounts/shareholders": [
+  "app"
+ ],
+ "accounts/tree": [
+  "app"
+ ],
+ "application/json": [
+  "chunk-vendors"
+ ],
+ "application/octet-stream": [
+  "chunk-vendors"
+ ],
+ "application/pdf": [
+  "chunk-vendors"
+ ],
+ "application/x-www-form-urlencoded": [
+  "chunk-vendors"
+ ],
+ "balance/accounts": [
+  "app"
+ ],
+ "balance/review": [
+  "app"
+ ],
+ "buySaleReport/:type": [
+  "app"
+ ],
+ "campaign/campaign": [
+  "app"
+ ],
+ "campaign/endsAtMs": [
+  "app"
+ ],
+ "campaign/fetch": [
+  "app"
+ ],
+ "campaign/isActive": [
+  "app"
+ ],
+ "campaign/now": [
+  "app"
+ ],
+ "campaign/visibilityChanged": [
+  "app"
+ ],
+ "cheques/chequebooks": [
+  "app"
+ ],
+ "cheques/cheques": [
+  "app"
+ ],
+ "cheques/cheques/meta": [
+  "app"
+ ],
+ "cheques/getChequeByPosition": [
+  "app"
+ ],
+ "companies/cancelFinancialYearClosing": [
+  "app"
+ ],
+ "companies/closeAccounts": [
+  "app"
+ ],
+ "companies/closeFinancialYear": [
+  "app"
+ ],
+ "companies/companyUserInvitations": [
+  "app"
+ ],
+ "companies/companyUsers": [
+  "app"
+ ],
+ "companies/config": [
+  "app"
+ ],
+ "companies/financialYears": [
+  "app"
+ ],
+ "companies/list": [
+  "app"
+ ],
+ "companies/moveFinancialYear": [
+  "app"
+ ],
+ "contract/list": [
+  "app"
+ ],
+ "contracting/contract": [
+  "app"
+ ],
+ "contracting/statement": [
+  "app"
+ ],
+ "contracting/supplement": [
+  "app"
+ ],
+ "contracting/tender": [
+  "app"
+ ],
+ "dashtbashi/associations": [
+  "app"
+ ],
+ "dashtbashi/cars": [
+  "app"
+ ],
+ "dashtbashi/drivers": [
+  "app"
+ ],
+ "dashtbashi/drivings": [
+  "app"
+ ],
+ "dashtbashi/export/oilCompanyLadings": [
+  "app"
+ ],
+ "dashtbashi/export/otherDriverPayments": [
+  "app"
+ ],
+ "dashtbashi/ladingBillNumbers/revoke": [
+  "app"
+ ],
+ "dashtbashi/ladingBillSeries": [
+  "app"
+ ],
+ "dashtbashi/ladingBillSeries/byPosition": [
+  "app"
+ ],
+ "dashtbashi/ladings": [
+  "app"
+ ],
+ "dashtbashi/ladings/byPosition": [
+  "app"
+ ],
+ "dashtbashi/oilCompanyLadings": [
+  "app"
+ ],
+ "dashtbashi/oilCompanyLadings/byPosition": [
+  "app"
+ ],
+ "dashtbashi/otherDriverPayments": [
+  "app"
+ ],
+ "dashtbashi/otherDriverPayments/byPosition": [
+  "app"
+ ],
+ "dashtbashi/remittances": [
+  "app"
+ ],
+ "dashtbashi/remittances/byPosition": [
+  "app"
+ ],
+ "dashtbashi/report/ladingBillNumbers": [
+  "app"
+ ],
+ "dashtbashi/report/otherDriverPayments": [
+  "app"
+ ],
+ "dashtbashi/settleDriverImprests": [
+  "app"
+ ],
+ "defaultAccounts/:usage": [
+  "app"
+ ],
+ "defaultTexts/:usage": [
+  "app"
+ ],
+ "distributionRemittance/:id": [
+  "app"
+ ],
+ "distributions/cars": [
+  "chunk-2d0c7325.29781899"
+ ],
+ "distributions/commissionRanges": [
+  "chunk-2d21da16.5b2dde15"
+ ],
+ "distributions/distributions": [
+  "chunk-2d21f2c6.6f48691d"
+ ],
+ "distributions/distributors": [
+  "chunk-2d226005.a4f5b349"
+ ],
+ "distributions/drivers": [
+  "chunk-2d0f0a4d.5f1b5359"
+ ],
+ "distributions/lists/distributions": [
+  "chunk-2d0db243.e2da36be"
+ ],
+ "distributions/paths": [
+  "chunk-2d207d15.2206b1c7"
+ ],
+ "distributions/visitors": [
+  "chunk-2d0b59d9.89e118e9"
+ ],
+ "expenses/:factorType": [
+  "app"
+ ],
+ "factors/adjustments": [
+  "app"
+ ],
+ "factors/byCode": [
+  "app"
+ ],
+ "factors/expenses": [
+  "app"
+ ],
+ "factors/factors": [
+  "app"
+ ],
+ "factors/factors/byPosition": [
+  "app"
+ ],
+ "factors/factorsAggregatedSanads": [
+  "app"
+ ],
+ "factors/factorsAggregatedSanads/byPosition": [
+  "app"
+ ],
+ "factors/firstPeriodInventory": [
+  "app"
+ ],
+ "factors/transfers": [
+  "app"
+ ],
+ "factors/warehouseHandlings": [
+  "app"
+ ],
+ "factors/warehouseHandlings/definite": [
+  "app"
+ ],
+ "home/defaultTexts": [
+  "app"
+ ],
+ "home/options": [
+  "app"
+ ],
+ "home/time": [
+  "app"
+ ],
+ "image/jpeg": [
+  "chunk-vendors"
+ ],
+ "image/png": [
+  "app",
+  "chunk-vendors"
+ ],
+ "image/webp": [
+  "chunk-vendors"
+ ],
+ "imprest/balance": [
+  "app"
+ ],
+ "imprest/ledger": [
+  "app"
+ ],
+ "imprests/imprestSettlement": [
+  "app"
+ ],
+ "imprests/imprestSettlement/all": [
+  "app"
+ ],
+ "info/workshop": [
+  "app"
+ ],
+ "inventory/ware/all": [
+  "app"
+ ],
+ "inventory/ware/detailed": [
+  "app"
+ ],
+ "inventory/warehouse/all": [
+  "app"
+ ],
+ "inventory/warehouse/detailed": [
+  "app"
+ ],
+ "jYYYY/jMM": [
+  "chunk-vendors"
+ ],
+ "jYYYY/jMM/jDD": [
+  "app",
+  "chunk-vendors"
+ ],
+ "lists/Services/salePrices": [
+  "app"
+ ],
+ "lists/adjustments/:type": [
+  "app"
+ ],
+ "lists/cheques/:type/:isPaid": [
+  "app"
+ ],
+ "lists/distributions": [
+  "app"
+ ],
+ "lists/factors/:type/:isPreFactor": [
+  "app"
+ ],
+ "lists/factors/aggregatedSanads/:type": [
+  "app"
+ ],
+ "lists/imprestSettlements": [
+  "app"
+ ],
+ "lists/salePrices": [
+  "app"
+ ],
+ "lists/sanadItems": [
+  "app"
+ ],
+ "lists/transactions/:type": [
+  "app"
+ ],
+ "lists/transfers": [
+  "app"
+ ],
+ "lists/warehouseHandling": [
+  "app"
+ ],
+ "lodging/check-ins": [
+  "app"
+ ],
+ "lodging/check-outs": [
+  "app"
+ ],
+ "lodging/lodgings": [
+  "app"
+ ],
+ "lodging/reservation": [
+  "app"
+ ],
+ "lodging/rooms": [
+  "app"
+ ],
+ "media/1.jpg": [
+  "app"
+ ],
+ "media/contract.jpg": [
+  "app"
+ ],
+ "mm/dd/yyyy": [
+  "chunk-vendors"
+ ],
+ "moadian/config": [
+  "app"
+ ],
+ "moadian/factorDetail/:id": [
+  "app"
+ ],
+ "moadian/factors": [
+  "app"
+ ],
+ "moadian/submit": [
+  "app"
+ ],
+ "n/a": [
+  "app"
+ ],
+ "notificationForm/:type": [
+  "app"
+ ],
+ "notificationForm/reminder": [
+  "app"
+ ],
+ "package/upgrade": [
+  "app"
+ ],
+ "panel/checkIn": [
+  "app"
+ ],
+ "panel/checkOut": [
+  "app"
+ ],
+ "paths/:level": [
+  "app"
+ ],
+ "payList/edit": [
+  "app"
+ ],
+ "payroll/absence": [
+  "app"
+ ],
+ "payroll/absence/all": [
+  "app"
+ ],
+ "payroll/absence/request": [
+  "app"
+ ],
+ "payroll/adjustment": [
+  "app"
+ ],
+ "payroll/adjustment/all": [
+  "app"
+ ],
+ "payroll/bankReport": [
+  "app"
+ ],
+ "payroll/contract": [
+  "app"
+ ],
+ "payroll/contract/all": [
+  "app"
+ ],
+ "payroll/contract/confidentiality": [
+  "app"
+ ],
+ "payroll/contract/form": [
+  "app"
+ ],
+ "payroll/contract/row": [
+  "app"
+ ],
+ "payroll/contract/work": [
+  "app"
+ ],
+ "payroll/contractRows/all": [
+  "app"
+ ],
+ "payroll/deduction": [
+  "app"
+ ],
+ "payroll/deduction/all": [
+  "app"
+ ],
+ "payroll/diskette/person": [
+  "app"
+ ],
+ "payroll/hrTemplate/all": [
+  "app"
+ ],
+ "payroll/hrletter": [
+  "app"
+ ],
+ "payroll/hrletter/all": [
+  "app"
+ ],
+ "payroll/hrletterList/all": [
+  "app"
+ ],
+ "payroll/insuranceCardex": [
+  "app"
+ ],
+ "payroll/listOfPay/all": [
+  "app"
+ ],
+ "payroll/listOfPay/report": [
+  "app"
+ ],
+ "payroll/listOfPay/simple": [
+  "app"
+ ],
+ "payroll/listOfPay/summaryReport": [
+  "app"
+ ],
+ "payroll/listOfPayItem/less": [
+  "app"
+ ],
+ "payroll/listOfPayLess/all": [
+  "app"
+ ],
+ "payroll/loan": [
+  "app"
+ ],
+ "payroll/loan/all": [
+  "app"
+ ],
+ "payroll/loan/item": [
+  "app"
+ ],
+ "payroll/minDayPayment": [
+  "app"
+ ],
+ "payroll/minDayPayment/all": [
+  "app"
+ ],
+ "payroll/mission": [
+  "app"
+ ],
+ "payroll/mission/all": [
+  "app"
+ ],
+ "payroll/mission/request": [
+  "app"
+ ],
+ "payroll/month/tax": [
+  "app"
+ ],
+ "payroll/pay/all": [
+  "app"
+ ],
+ "payroll/payForm": [
+  "app"
+ ],
+ "payroll/payroll": [
+  "app"
+ ],
+ "payroll/payslip": [
+  "app"
+ ],
+ "payroll/person/insurance/report": [
+  "app"
+ ],
+ "payroll/personTax/report": [
+  "app"
+ ],
+ "payroll/personnel": [
+  "app"
+ ],
+ "payroll/personnel/all": [
+  "app"
+ ],
+ "payroll/personnel/family": [
+  "app"
+ ],
+ "payroll/personnel/family/all": [
+  "app"
+ ],
+ "payroll/personnelBalanceDetailExport": [
+  "app"
+ ],
+ "payroll/rowCardex": [
+  "app"
+ ],
+ "payroll/rowInsurance": [
+  "app"
+ ],
+ "payroll/settlement/all": [
+  "app"
+ ],
+ "payroll/settlementForm": [
+  "app"
+ ],
+ "payroll/tax": [
+  "app"
+ ],
+ "payroll/tax/all": [
+  "app"
+ ],
+ "payroll/tax/cardex": [
+  "app"
+ ],
+ "payroll/tax/report": [
+  "app"
+ ],
+ "payroll/total/insurance/report": [
+  "app"
+ ],
+ "payroll/workshop": [
+  "app"
+ ],
+ "payroll/workshop/all": [
+  "app"
+ ],
+ "payroll/workshop/personnel": [
+  "app"
+ ],
+ "payroll/workshop/personnel/absence": [
+  "app"
+ ],
+ "payroll/workshop/personnel/all": [
+  "app"
+ ],
+ "payroll/workshopPersonnelListOfPayItemsReport": [
+  "app"
+ ],
+ "reports/BuySaleChart": [
+  "app"
+ ],
+ "reports/accounts": [
+  "app"
+ ],
+ "reports/balance": [
+  "app"
+ ],
+ "reports/buySale": [
+  "app"
+ ],
+ "reports/buySaleChartReport/buy": [
+  "app"
+ ],
+ "reports/buySaleChartReport/sale": [
+  "app"
+ ],
+ "reports/clearBuySaleReportChart": [
+  "app"
+ ],
+ "reports/contract/all": [
+  "app"
+ ],
+ "reports/costAndBenefitChartReport": [
+  "app"
+ ],
+ "reports/costsChartReportApi": [
+  "app"
+ ],
+ "reports/distributionReceivables": [
+  "app"
+ ],
+ "reports/exportVerifiers": [
+  "app"
+ ],
+ "reports/imprestChartApi": [
+  "app"
+ ],
+ "reports/inventory/ware": [
+  "app"
+ ],
+ "reports/inventory/ware/all": [
+  "app"
+ ],
+ "reports/inventory/warehouse": [
+  "app"
+ ],
+ "reports/inventory/warehouse/all": [
+  "app"
+ ],
+ "reports/lists/accounts": [
+  "app"
+ ],
+ "reports/lists/adjustments": [
+  "app"
+ ],
+ "reports/lists/chequebookCheques": [
+  "app"
+ ],
+ "reports/lists/chequebooks": [
+  "app"
+ ],
+ "reports/lists/cheques": [
+  "app"
+ ],
+ "reports/lists/companyUsers": [
+  "app"
+ ],
+ "reports/lists/distributions": [
+  "chunk-2d21f2c6.6f48691d"
+ ],
+ "reports/lists/exportVerifiers": [
+  "app"
+ ],
+ "reports/lists/factors": [
+  "app",
+  "chunk-23815938.e3fcd5d0",
+  "chunk-2d21f2c6.6f48691d"
+ ],
+ "reports/lists/factorsAggregatedSanad": [
+  "app"
+ ],
+ "reports/lists/factorsAggregatedSanads": [
+  "app"
+ ],
+ "reports/lists/floatAccountGroups": [
+  "app"
+ ],
+ "reports/lists/floatAccounts": [
+  "app"
+ ],
+ "reports/lists/imprestSettlements": [
+  "app"
+ ],
+ "reports/lists/inventoryClerk": [
+  "app"
+ ],
+ "reports/lists/reminderNotification": [
+  "app"
+ ],
+ "reports/lists/salePriceChanges": [
+  "app"
+ ],
+ "reports/lists/salePriceTypes": [
+  "app"
+ ],
+ "reports/lists/salePrices": [
+  "app"
+ ],
+ "reports/lists/sanads": [
+  "app"
+ ],
+ "reports/lists/sanads/empty": [
+  "app"
+ ],
+ "reports/lists/sanads/unbalanced": [
+  "app"
+ ],
+ "reports/lists/sendNotification": [
+  "app"
+ ],
+ "reports/lists/sstransactions": [
+  "app"
+ ],
+ "reports/lists/transactions": [
+  "app"
+ ],
+ "reports/lists/transfers": [
+  "app"
+ ],
+ "reports/lists/userNotification": [
+  "app"
+ ],
+ "reports/lists/wareSalePriceChanges": [
+  "app"
+ ],
+ "reports/lists/warehouse": [
+  "app"
+ ],
+ "reports/lists/warehouseHandlings": [
+  "app"
+ ],
+ "reports/lists/wares": [
+  "app"
+ ],
+ "reports/marginProfitChartReport": [
+  "app"
+ ],
+ "reports/mostBalanceAccounts": [
+  "app"
+ ],
+ "reports/newBalanceSheet": [
+  "app"
+ ],
+ "reports/newBalanceSheet/html": [
+  "app"
+ ],
+ "reports/newBalanceSheet/pdf": [
+  "app"
+ ],
+ "reports/newBalanceSheet/xlsx": [
+  "app"
+ ],
+ "reports/newIncomeStatement": [
+  "app"
+ ],
+ "reports/newIncomeStatement/html": [
+  "app"
+ ],
+ "reports/newIncomeStatement/pdf": [
+  "app"
+ ],
+ "reports/newIncomeStatement/xlsx": [
+  "app"
+ ],
+ "reports/sanadItems": [
+  "app"
+ ],
+ "reports/sanadsChartReport": [
+  "app"
+ ],
+ "reports/serviceProfitRepor": [
+  "app"
+ ],
+ "reports/statement/all": [
+  "app"
+ ],
+ "reports/supplement/all": [
+  "app"
+ ],
+ "reports/tender/all": [
+  "app"
+ ],
+ "reports/wareProfitReport": [
+  "app"
+ ],
+ "reports/warehouseRemainChartReport": [
+  "app"
+ ],
+ "sanad/form": [
+  "app"
+ ],
+ "sanads/byCode": [
+  "app"
+ ],
+ "sanads/openingBalance": [
+  "app"
+ ],
+ "sanads/reorder": [
+  "app"
+ ],
+ "services/:level": [
+  "app"
+ ],
+ "statement/list": [
+  "app"
+ ],
+ "store/config": [
+  "app"
+ ],
+ "store/create": [
+  "app"
+ ],
+ "store/reset-password": [
+  "app"
+ ],
+ "store/store": [
+  "app"
+ ],
+ "store/synchronize-products": [
+  "app"
+ ],
+ "store/woocommerce-products": [
+  "app"
+ ],
+ "subscriptionFactorDetail/:id": [
+  "app"
+ ],
+ "subscriptionFactorDetail/:id/official-invoice": [
+  "app"
+ ],
+ "subscriptionFactorForm/:id": [
+  "app"
+ ],
+ "subscriptions/buyExtensions": [
+  "app"
+ ],
+ "subscriptions/createCompany": [
+  "app"
+ ],
+ "subscriptions/extensions": [
+  "app"
+ ],
+ "subscriptions/factor": [
+  "app"
+ ],
+ "subscriptions/factors": [
+  "app"
+ ],
+ "subscriptions/shoppingCard": [
+  "app"
+ ],
+ "subscriptions/shoppingCard/pay": [
+  "app"
+ ],
+ "subscriptions/transactions": [
+  "app"
+ ],
+ "subscriptions/userTurnover": [
+  "app"
+ ],
+ "subscriptions/userTurnover/all": [
+  "app"
+ ],
+ "subscriptions/verifyDiscountCode": [
+  "app"
+ ],
+ "supplement/list": [
+  "app"
+ ],
+ "support/new": [
+  "app"
+ ],
+ "tender/list": [
+  "app"
+ ],
+ "text/css": [
+  "app",
+  "chunk-vendors"
+ ],
+ "text/event-stream": [
+  "chunk-vendors"
+ ],
+ "text/html": [
+  "chunk-2d237522.89fac8f4",
+  "chunk-vendors"
+ ],
+ "text/javascript": [
+  "chunk-vendors"
+ ],
+ "text/plain": [
+  "chunk-vendors"
+ ],
+ "text/xml": [
+  "chunk-25b913da.3b3f2282",
+  "chunk-vendors"
+ ],
+ "transactions/bankingOperations": [
+  "app"
+ ],
+ "transactions/byCode": [
+  "app"
+ ],
+ "transactions/factors": [
+  "app"
+ ],
+ "transactions/quickFactorTransaction": [
+  "app"
+ ],
+ "users/changePassword": [
+  "app"
+ ],
+ "users/changePasswordByVerificationCode": [
+  "app"
+ ],
+ "users/changePhoneByVerificationCode": [
+  "app"
+ ],
+ "users/checkReferralCode": [
+  "app"
+ ],
+ "users/checkVerificationCode": [
+  "app"
+ ],
+ "users/checkVerificationForRegister": [
+  "app"
+ ],
+ "users/cities": [
+  "app"
+ ],
+ "users/create": [
+  "app"
+ ],
+ "users/init": [
+  "app"
+ ],
+ "users/invitations": [
+  "app"
+ ],
+ "users/invitations/changeStatus": [
+  "app"
+ ],
+ "users/notifications": [
+  "app"
+ ],
+ "users/notifications/changeStatus": [
+  "app"
+ ],
+ "users/permissions/list": [
+  "app"
+ ],
+ "users/reminderNotification": [
+  "app"
+ ],
+ "users/roles/create": [
+  "app"
+ ],
+ "users/roles/create/default": [
+  "app"
+ ],
+ "users/roles/list": [
+  "app"
+ ],
+ "users/secretKey": [
+  "app"
+ ],
+ "users/sendNotification": [
+  "app"
+ ],
+ "users/sendVerificationCode": [
+  "app"
+ ],
+ "users/sendVerificationCodeForRegister": [
+  "app"
+ ],
+ "users/setActiveCompany": [
+  "app"
+ ],
+ "users/setActiveFinancialYear": [
+  "app"
+ ],
+ "visitors/:level": [
+  "app"
+ ],
+ "wareProfit/:mode": [
+  "app"
+ ],
+ "wares/:level": [
+  "app"
+ ],
+ "wares/changeSalePrices": [
+  "app"
+ ],
+ "wares/import": [
+  "app"
+ ],
+ "wares/inventory_clerk": [
+  "app"
+ ],
+ "wares/lastBuyPrice": [
+  "app"
+ ],
+ "wares/salePriceTypes": [
+  "app"
+ ],
+ "wares/sortInventory": [
+  "app"
+ ],
+ "wares/tree": [
+  "app"
+ ],
+ "wares/units": [
+  "app"
+ ],
+ "wares/warehouses": [
+  "app"
+ ],
+ "wares/wares": [
+  "app"
+ ],
+ "wares/wares/bulkDelete": [
+  "app"
+ ],
+ "wares/wares/import": [
+  "app"
+ ]
+}

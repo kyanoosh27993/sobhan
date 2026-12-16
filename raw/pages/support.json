@@ -1,0 +1,44 @@
+{
+ "url": "https://app.sobhan.cloud/panel/support",
+ "title": "مرکز پشتیبانی",
+ "labels": [],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "add ثبت تیکت جدید",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت تیکت جدید",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "تیکت‌های من",
+  "سؤالات متداول"
+ ],
+ "alerts": [
+  "headset_mic کارشناس‌های پشتیبانی در دسترس هستند و به‌زودی پاسخ می‌دهند."
+ ],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

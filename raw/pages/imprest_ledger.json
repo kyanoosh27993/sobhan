@@ -1,0 +1,58 @@
+{
+ "url": "https://app.sobhan.cloud/panel/imprest/ledger",
+ "title": "گردش حساب تنخواه دار",
+ "headings": [],
+ "fields": [
+  {
+   "label": "تنخواه دار",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "از تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تا تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "تنخواه دار",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی"
+ ],
+ "tabs": [
+  "پرداخت تنخواه",
+  "لیست پرداخت تنخواه",
+  "تسویه تنخواه",
+  "لیست تسویه تنخواه",
+  "گردش حساب تنخواه دار"
+ ],
+ "tableCols": [],
+ "cards": [
+  "گردش حساب تنخواه دار"
+ ],
+ "messages": []
+}

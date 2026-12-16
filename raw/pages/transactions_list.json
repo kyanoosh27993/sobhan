@@ -1,0 +1,99 @@
+{
+ "url": "https://app.sobhan.cloud/report/lists/transactions/receive",
+ "title": "لیست دریافت ها",
+ "headings": [],
+ "fields": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ثبت دریافت",
+  "لیست دریافت",
+  "ثبت پرداخت",
+  "لیست پرداخت",
+  "ثبت پرداخت بین بانکی",
+  "لیست پرداخت بین بانکی"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "شماره",
+  "دریافت از",
+  "تاریخ",
+  "شرح",
+  "مبلغ مجموع",
+  "قطعی شده",
+  "جزئیات"
+ ],
+ "cards": [
+  "لیست دریافت ها"
+ ],
+ "messages": []
+}

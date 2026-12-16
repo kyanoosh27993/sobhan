@@ -1,0 +1,453 @@
+{
+ "packages": [
+  {
+   "codename": "ONE",
+   "title": "رایگان",
+   "explanation": "با این پکیج حسابداری کسب و کار کوچک خودت رو انجام بده",
+   "prices": {
+    "yearly": {
+     "final_price": 0,
+     "original_price": 0,
+     "discount_percentage": 0
+    },
+    "monthly": {
+     "final_price": 0,
+     "original_price": 0,
+     "discount_percentage": 0
+    },
+    "permanent": {
+     "final_price": 0,
+     "original_price": 0,
+     "discount_percentage": 0
+    },
+    "six_monthly": {
+     "final_price": 0,
+     "original_price": 0,
+     "discount_percentage": 0
+    }
+   },
+   "features": [
+    "پشتیبانی دائمی و رایگان",
+    "ثبت حداکثر ۵۰ سند حسابداری در ماه",
+    "تعریف نامحدود کاربر",
+    "تعریف نامحدود مشتری",
+    "تعریف نامحدود کالا و خدمات",
+    "تعریف نامحدود انبار",
+    "فاکتور خرید و فروش",
+    "ثبت خودکار سند فاکتور",
+    "ثبت دریافت و پرداخت",
+    "تعریف بارکد برای هر کالا",
+    "گزارش کاردکس کالا",
+    "گزارش ترازنامه",
+    "امکان ثبت یادآور"
+   ],
+   "highlight": false
+  },
+  {
+   "codename": "TWO",
+   "title": "پایه",
+   "explanation": "با این پکیج به کسب و کارت نظم بده و پیشرفت کن",
+   "prices": {
+    "yearly": {
+     "final_price": 50340000,
+     "original_price": 100680000,
+     "discount_percentage": 50
+    },
+    "monthly": {
+     "final_price": 6712000,
+     "original_price": 8390000,
+     "discount_percentage": 20
+    },
+    "permanent": {
+     "final_price": 250000000,
+     "original_price": 500000000,
+     "discount_percentage": 50
+    },
+    "six_monthly": {
+     "final_price": 32721000,
+     "original_price": 50340000,
+     "discount_percentage": 35
+    }
+   },
+   "features": [
+    "پشتیبانی دائمی و رایگان",
+    "ثبت حداکثر ۳۵۰ سند حسابداری در ماه",
+    "ثبت پیش فاکتور و تبدیل آن به فاکتور",
+    "داشبورد بازرگانی و خزانه داری",
+    "گزارش فروش",
+    "کاردکس انبار",
+    "انتقال بین انبار",
+    "مدیریت سطح دسترسی کاربران",
+    "مدیریت چک‌ها",
+    "مدیریت تنخواه",
+    "دفتر روزنامه"
+   ],
+   "highlight": false
+  },
+  {
+   "codename": "THREE",
+   "title": "هوشمند",
+   "explanation": "با این پکیج کسب و کار خودت رو به یک کسب و کار حرفه ای تبدیل کن",
+   "prices": {
+    "yearly": {
+     "final_price": 71940000,
+     "original_price": 143880000,
+     "discount_percentage": 50
+    },
+    "monthly": {
+     "final_price": 9592000,
+     "original_price": 11990000,
+     "discount_percentage": 20
+    },
+    "permanent": {
+     "final_price": 350000000,
+     "original_price": 700000000,
+     "discount_percentage": 50
+    },
+    "six_monthly": {
+     "final_price": 46761000,
+     "original_price": 71940000,
+     "discount_percentage": 35
+    }
+   },
+   "features": [
+    "پشتیبانی دائمی و رایگان",
+    "ثبت حداکثر ۱۱۰۰ سند حسابداری در ماه",
+    "تمامی امکانات دریافت‌ و پرداخت",
+    "ساخت و ورود کالا با اکسل",
+    "تغییر گروهی قیمت کالا",
+    "ثبت و رسید و حواله انبار",
+    "ثبت سند دستی",
+    "داشبورد حسابداری",
+    "گزارش خرید",
+    "تراز و صورت حساب تفضیلی",
+    "سود و زیان کلی",
+    "سامانه مودیان",
+    "رابط برنامه نویسی API",
+    "حقوق و دستمزد"
+   ],
+   "highlight": true
+  },
+  {
+   "codename": "FOUR",
+   "title": "قدرتمند",
+   "explanation": "با این پکیج انتهای حسابداری و نظم و دقت رو در کسب و کارت تجربه کن",
+   "prices": {
+    "yearly": {
+     "final_price": 110340000,
+     "original_price": 220680000,
+     "discount_percentage": 50
+    },
+    "monthly": {
+     "final_price": 14712000,
+     "original_price": 18390000,
+     "discount_percentage": 20
+    },
+    "permanent": {
+     "final_price": 550000000,
+     "original_price": 1100000000,
+     "discount_percentage": 50
+    },
+    "six_monthly": {
+     "final_price": 71721000,
+     "original_price": 110340000,
+     "discount_percentage": 35
+    }
+   },
+   "features": [
+    "پشتیبانی دائمی و رایگان",
+    "ثبت نامحدود سند حسابداری",
+    "حسابداری هشت سطحی",
+    "امکان قفل کردن اسناد",
+    "تمامی داشبوردهای پیشرفته",
+    "تمامی گزارش‌های پیشرفته",
+    "انتخاب و نگهداری انبار به روش ادواری و دائمی",
+    "ارزیابی موجودی کالا به روش فایفو",
+    "تعریف انواع نرخ‌های فروش",
+    "انبارگردانی",
+    "سود و زیان جزئی",
+    "محدود سازی دسترسی کاربران به داده‌های ایجاد شده توسط خود کاربر"
+   ],
+   "highlight": false
+  }
+ ],
+ "extensions_purchasable": [
+  {
+   "codename": "PAYROLL",
+   "title": "حقوق و دستمزد",
+   "explanation": "ماژول حقوق و دستمزد برای مدیریت پرسنل و محاسبه حقوق",
+   "prices": {
+    "yearly": {
+     "final_price": 42840000,
+     "original_price": 50400000,
+     "discount_percentage": 15
+    },
+    "monthly": {
+     "final_price": 4200000,
+     "original_price": 4200000,
+     "discount_percentage": 0
+    },
+    "permanent": {
+     "final_price": 230000000,
+     "original_price": 230000000,
+     "discount_percentage": 0
+    },
+    "six_monthly": {
+     "final_price": 22680000,
+     "original_price": 25200000,
+     "discount_percentage": 10
+    }
+   },
+   "features": [
+    "ارسال لیست بیمه",
+    "ارسال لیست مالیات",
+    "قرارداد پرسنل",
+    "حکم کارگزینی",
+    "محاسبه دستمزد",
+    "وام و مساعده",
+    "مدیریت کارکرد کارمندان"
+   ]
+  }
+ ],
+ "campaign": {
+  "active": true,
+  "installment_summary": {
+   "featured_package": {
+    "codename": "THREE",
+    "title": "هوشمند"
+   },
+   "featured_cycle": "yearly",
+   "from_installment_amount": 31653600,
+   "down_payment": 0,
+   "installment_count": 4,
+   "has_interest_free_plan": true,
+   "interest_free_installment_count": 6,
+   "max_installment_count": 6,
+   "max_installment_cycle": "permanent",
+   "min_down_payment_percentage": 0,
+   "installment_cycles": [
+    "six_monthly",
+    "yearly",
+    "permanent"
+   ]
+  },
+  "max_discount_by_cycle": {
+   "monthly": 20,
+   "six_monthly": 35,
+   "yearly": 50,
+   "permanent": 50
+  },
+  "id": 2,
+  "ends_at": "2026-12-21T23:59:00+03:30",
+  "show_countdown": true,
+  "banner": {
+   "text": "جشنواره روز حسابدار سبحان | ۵۰٪ تخفیف نقدی سالانه و دائمی تا ۳۰ آذر",
+   "text_mobile": "جشنواره روز حسابدار | تا ۵۰٪ تخفیف نقدی",
+   "cta": "مشاهده قیمت‌ها",
+   "cta_mobile": "مشاهده",
+   "link": "/panel/package/upgrade?billing_cycle=yearly"
+  },
+  "hero": {
+   "badge": "تا ۳۰ آذر",
+   "headline": "جشنواره روز حسابدار سبحان",
+   "subtitle": "۵۰٪ تخفیف نقدی خرید سالانه و دائمی · خرید اقساطی بدون پیش‌پرداخت"
+  },
+  "home_slide": {
+   "image": "/media/subscription/Campaign/1796656776.180618-Persian_annual_plan_discount_banner.png",
+   "link": "/panel/package/upgrade?billing_cycle=yearly"
+  },
+  "popup": {
+   "key": "campaign-2",
+   "badge": "ویژه روز حسابدار · تا ۳۰ آذر",
+   "highlight": "۵۰٪",
+   "title": "جشنواره روز حسابدار سبحان",
+   "subtitle": "تخفیف ویژه بسته‌های سالانه و دائمی",
+   "offer_title": "بسته هوشمند",
+   "offer_text": "با خرید بسته هوشمند، افزونه انبارگردانی هدیه بگیرید!!!",
+   "offer_note": "خرید اقساطی بدون پیش‌پرداخت",
+   "cta": "مشاهده تعرفه‌های جشنواره",
+   "link": "/panel/package/upgrade?billing_cycle=yearly"
+  },
+  "server_now": "2026-12-15T17:26:37+03:30"
+ },
+ "purchase_options": {
+  "state": {
+   "kind": "trial",
+   "package": "FOUR",
+   "paid_cycle": null,
+   "remaining_days": null,
+   "blocking": null,
+   "blocking_message": ""
+  },
+  "options": {
+   "ONE": {
+    "monthly": {
+     "action": null,
+     "allowed": false,
+     "reason": "بسته رایگان قابل خرید نیست.",
+     "reason_code": "package_not_purchasable",
+     "price": 0,
+     "credit": 0,
+     "cash_price": 0,
+     "cash_price_with_vat": 0
+    },
+    "six_monthly": {
+     "action": null,
+     "allowed": false,
+     "reason": "بسته رایگان قابل خرید نیست.",
+     "reason_code": "package_not_purchasable",
+     "price": 0,
+     "credit": 0,
+     "cash_price": 0,
+     "cash_price_with_vat": 0
+    },
+    "yearly": {
+     "action": null,
+     "allowed": false,
+     "reason": "بسته رایگان قابل خرید نیست.",
+     "reason_code": "package_not_purchasable",
+     "price": 0,
+     "credit": 0,
+     "cash_price": 0,
+     "cash_price_with_vat": 0
+    },
+    "permanent": {
+     "action": null,
+     "allowed": false,
+     "reason": "بسته رایگان قابل خرید نیست.",
+     "reason_code": "package_not_purchasable",
+     "price": 0,
+     "credit": 0,
+     "cash_price": 0,
+     "cash_price_with_vat": 0
+    }
+   },
+   "TWO": {
+    "monthly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 6712000,
+     "credit": 0,
+     "cash_price": 6712000,
+     "cash_price_with_vat": 7383200
+    },
+    "six_monthly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 32721000,
+     "credit": 0,
+     "cash_price": 32721000,
+     "cash_price_with_vat": 35993100
+    },
+    "yearly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 50340000,
+     "credit": 0,
+     "cash_price": 50340000,
+     "cash_price_with_vat": 55374000
+    },
+    "permanent": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 250000000,
+     "credit": 0,
+     "cash_price": 250000000,
+     "cash_price_with_vat": 275000000
+    }
+   },
+   "THREE": {
+    "monthly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 9592000,
+     "credit": 0,
+     "cash_price": 9592000,
+     "cash_price_with_vat": 10551200
+    },
+    "six_monthly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 46761000,
+     "credit": 0,
+     "cash_price": 46761000,
+     "cash_price_with_vat": 51437100
+    },
+    "yearly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 71940000,
+     "credit": 0,
+     "cash_price": 71940000,
+     "cash_price_with_vat": 79134000
+    },
+    "permanent": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 350000000,
+     "credit": 0,
+     "cash_price": 350000000,
+     "cash_price_with_vat": 385000000
+    }
+   },
+   "FOUR": {
+    "monthly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 14712000,
+     "credit": 0,
+     "cash_price": 14712000,
+     "cash_price_with_vat": 16183200
+    },
+    "six_monthly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 71721000,
+     "credit": 0,
+     "cash_price": 71721000,
+     "cash_price_with_vat": 78893100
+    },
+    "yearly": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 110340000,
+     "credit": 0,
+     "cash_price": 110340000,
+     "cash_price_with_vat": 121374000
+    },
+    "permanent": {
+     "action": "switch",
+     "allowed": true,
+     "reason": "",
+     "reason_code": "",
+     "price": 550000000,
+     "credit": 0,
+     "cash_price": 550000000,
+     "cash_price_with_vat": 605000000
+    }
+   }
+  }
+ }
+}

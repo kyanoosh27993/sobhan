@@ -1,0 +1,57 @@
+{
+ "url": "https://app.sobhan.cloud/panel/wallet",
+ "title": "کیف پول",
+ "headings": [],
+ "fields": [
+  {
+   "label": "مبلغ افزایش",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "افزایش موجودی",
+  "ثبت درخواست برداشت",
+  "لیست درخواست‌های برداشت",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [],
+ "tableCols": [
+  "عملیات",
+  "مبلغ",
+  "تاریخ",
+  "وضعیت تراکنش",
+  "کد پیگیری"
+ ],
+ "cards": [
+  "کیف پول",
+  "موجودی فعلی"
+ ],
+ "messages": []
+}

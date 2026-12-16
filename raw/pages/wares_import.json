@@ -1,0 +1,68 @@
+{
+ "url": "https://app.sobhan.cloud/panel/wares/import",
+ "title": "ابر مالی سبحـان",
+ "headings": [],
+ "fields": [
+  {
+   "label": "دسته بندی کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "انبار",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "فایل",
+   "type": "file",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "دسته بندی کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "انبار",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "دانلود قالب",
+  "attach_file",
+  "ثبت"
+ ],
+ "tabs": [
+  "تعریف محصولات",
+  "ورود کالا با اکسل",
+  "نمودار درختی کالا",
+  "انواع نرخ های فروش",
+  "مدیریت گروهی کالا ها",
+  "لیست واحد شمارش کالا"
+ ],
+ "tableCols": [],
+ "cards": [
+  "وارد کردن کالا ها توسط فایل اکسل دانلود قالب"
+ ],
+ "messages": []
+}

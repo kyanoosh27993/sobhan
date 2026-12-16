@@ -1,0 +1,148 @@
+{
+ "url": "https://app.sobhan.cloud/report/lists/cheques/c/false",
+ "title": "لیست چک های دریافتنی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "وضعیت چک",
+   "type": "text",
+   "required": false,
+   "value": "همه چک ها",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "وضعیت چک",
+   "value": "همه چک ها",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ثبت چک دریافتنی",
+  "لیست چک های دریافتنی",
+  "ثبت چک پرداختنی",
+  "لیست چک های پرداختنی",
+  "تعریف دسته چک"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "دریافت از",
+  "شماره چک",
+  "تاریخ ثبت",
+  "تاریخ سررسید",
+  "مبلغ",
+  "شرح",
+  "وضعیت",
+  "نام بانک",
+  "جزئیات"
+ ],
+ "cards": [
+  "لیست چک های دریافتنی ​ وضعیت چک arrow_drop_down"
+ ],
+ "messages": []
+}

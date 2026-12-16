@@ -1,0 +1,2831 @@
+# 25. داشبورد و ماژول‌های جانبی
+
+**داشبورد (Panel)**: کارت‌ها و نمودارها: BuyChart/SellChart/CashAndBank/IncomeChart/PayChart/ReceivedChequeChart/GoodChart/CostTable/LastAccounts/LastDocuments/FactorsTable/SanadListTabs...
+
+**داشتباشی (هتل/اقامتگاه)**: rooms (اتاق‌ها)، reservation/reservationsList (رزرو)، guests (مهمان‌ها)، checkIn/checkOut — با ماژول LODGING.
+
+**توزیع/حمل**: Distributors، Drivers، DashtbashiCars/Drivers، Drivings،OilCompanyLading...
+
+
+---
+
+
+### Panel — `/panel`
+
+- **کامپوننت** `Panel` (obj=2654, render=277)
+  - data: notificationDialog, notification, shownNotificationIds, notificationShowTimeout, notificationsStopped, notificationsReady, notificationCheckInterval, notificationRequestInFlight, dialog
+  - methods: refreshSubscription, showWizard, showNextNotification, startNotificationCheck, getUserNotification, success, error, onSetup
+  - API: users/currentUserNotification/
+  - **کامپوننت** `Panel>NotificationDialog` (obj=1307, render=1793)
+    - data: pendingStatusIds
+    - methods: changeStatus, error, success, onDialogInput, closeDetailDialog
+    - API: users/notifications/changeStatus
+    - متون UI: ساخته شده در | توسط | در کسب و کار | fa-check-double |  خوانده شد 
+
+
+### Home — `home`
+
+- **کامپوننت** `Home` (obj=1133, render=0)
+  - data: dialog, chart_dialog
+  - computed: campaignSlide
+  - methods: routeClick, closeAccounts, success, logout
+  - API: companies/closeAccounts
+  - **کامپوننت** `Home>SurveyStage2Card` (obj=490, render=1349)
+    - data: dialog, hidden
+    - computed: visible
+    - methods: close, dismiss, success
+    - v-model: dialog
+    - API: users/survey/dismiss/
+    - متون UI: fa-clipboard-list | چند سؤال کوتاه درباره‌ی کسب‌وکارتان |  کمتر از یک دقیقه؛ کمک می‌کند سبحان را بهتر برای شما آماده کنیم.  | پاسخ می‌دهم | fa-times
+    - **کامپوننت** `Home>SurveyStage2Card>SurveySteps` (obj=2423, render=1940)
+      - data: loading, questions, index, answers, skipped, advancing
+      - computed: current, isLast
+      - methods: toFa, start, selection, isSelected, isDisabled, save, success, choose, continueMultiple, forward, back, skipRest
+      - API: users/survey/questions/ | users/survey/answers/
+      - متون UI: برای اینکه سبحان را متناسب با کسب‌وکار شما آماده کنیم | fa-arrow-right |  قبلی  | رد شدن | fa-check |  ادامه 
+  - **کامپوننت** `Home>FactorsTable` (obj=2117, render=7850)
+    - data: saleFactors, preSaleFactors, backFromSaleFactors, buyFactors, preBuyFactors, backFromBuyFactors
+    - computed: headers, list_limit
+    - methods: getSaleFactors, success, getPreSaleFactors, success, getBackFromSaleFactors, success, getBuyFactors, success, getPreBuyFactors, success, getBackFromBuyFactors, success, to
+    - API: reports/lists/factors?limit=
+    - متون UI:  لیست فاکتور ها  |  مشاهده کامل  |  ثبت فاکتور جدید  |  فروش | پیش فاکتور فروش |  برگشت از فروش |  خرید | پیش فاکتور خرید |  برگشت از خرید |  شماره  |  تاریخ  |  مشتری  | ` شرح  |  مبلغ  |  شرح  |  فروشنده 
+  - **کامپوننت** `Home>BuyAndSellChart` (obj=2088, render=402)
+    - data: sums, chartData
+    - methods: getData, getChart
+    - API: reports/BuySaleChart
+    - متون UI:  خرید و فروش خالص ماهانه 
+      - methods: downloadChartAsPng
+      - متون UI:  دریافت PDF  |  دریافت نمودار 
+  - **کامپوننت** `Home>CashAndBank` (obj=573, render=2745)
+    - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+    - computed: sum
+    - methods: getData, success
+    - API: accounts/cashAndBankReport
+    - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+      - data: today, year, month, month_name
+    - **کامپوننت** `Home>BasicInformation>ActiveUsers` (obj=231, render=1297)
+      - data: users
+      - API: companies/companyUsers/
+      - متون UI:  کاربر های  | فعال |  مشاهده کامل  |  نام  |  نام خانوادگی  |  نام کاربری 
+    - **کامپوننت** `Home>BasicInformation>LastReminders` (obj=278, render=1343)
+      - data: reminders
+      - API: users/reminderNotification/?limit=5&offset=0&search=
+      - متون UI:  آخرین یادآور ها  |  مشاهده کامل  |  عنوان  |  توضیحات  |  تاریخ  |  ساعت 
+    - **کامپوننت** `Home>BasicInformation>ReceivedNotifications` (obj=1378, render=2098)
+      - data: notifications, pendingStatusIds
+      - methods: changeStatus, error, success, getData, success
+      - API: users/notifications/changeStatus | users/notifications?limit=5&offset=0&search=
+      - متون UI:  آخرین اعلان های  | دریافتی |  مشاهده کامل  |  عنوان  |  توضیحات  |  تاریخ و ساعت  |  وضعیت  | fa-check-double |  علامت به عنوان خوانده شده  |  خوانده شده 
+    - **کامپوننت** `Home>BasicInformation>PostedNotifications` (obj=333, render=1292)
+      - data: notifications
+      - methods: getData, success
+      - API: users/sendNotification/?limit=5&offset=0&search=
+      - متون UI:  آخرین اعلان های  | ارسالی |  مشاهده کامل  |  عنوان  |  توضیحات  |  تاریخ و ساعت 
+  - **کامپوننت** `Home>LastAccounts` (obj=87, render=5467)
+    - data: openTab
+    - v-model: openTab
+    - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - **کامپوننت** `Home>LastDocuments` (obj=367, render=2778)
+    - data: sanads
+    - methods: getData, success, to
+    - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+    - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+  - **کامپوننت** `Home>ReceivedChequeChart` (obj=1477, render=751)
+    - data: chartData, chartResult
+    - computed: title, titleSize
+    - methods: getChartFromApi, success, getData, getChart
+    - API: reports/chequesChartApi?is_paid=false
+      - methods: downloadChartAsPng
+      - متون UI:  دریافت PDF  |  دریافت نمودار 
+    - data: today, year, month, month_name
+    - **کامپوننت** `Home>SCalendar>ReceivedNotifications` (obj=1378, render=2098)
+      - data: notifications, pendingStatusIds
+      - methods: changeStatus, error, success, getData, success
+      - API: users/notifications/changeStatus | users/notifications?limit=5&offset=0&search=
+      - متون UI:  آخرین اعلان های  | دریافتی |  مشاهده کامل  |  عنوان  |  توضیحات  |  تاریخ و ساعت  |  وضعیت  | fa-check-double |  علامت به عنوان خوانده شده  |  خوانده شده 
+    - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال
+    - data: chartData
+    - متون UI: پرداخت  |  دریافت نمودار  | 2,560 | نرخ تبدیل :  | 60%
+    - data: chartData
+    - متون UI: درآمد  |  دریافت نمودار  | 5,630 | درآمد روزانه :  | 2,432 ريال
+  - **کامپوننت** `Home>ChequeTable` (obj=2001, render=8385)
+    - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+    - computed: list_limit, headers
+    - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+    - API: reports/lists/cheques?limit=
+    - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+    - data: chartData
+    - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - methods: downloadChartAsPng
+      - متون UI:  دریافت PDF  |  دریافت نمودار 
+    - data: chartData
+    - متون UI:  نمودار فروش  |  دریافت نمودار 
+  - **کامپوننت** `Home>BuyChart` (obj=4082, render=713)
+    - data: chartData
+    - computed: chart_id, title
+    - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+    - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+    - متون UI:  مشاهده کامل 
+      - methods: downloadChartAsPng
+      - متون UI:  دریافت PDF  |  دریافت نمودار 
+  - **کامپوننت** `Home>CostAndBenefit` (obj=1372, render=353)
+    - data: chartData
+    - methods: getChartFromApi, success, setData, setChart
+    - API: reports/costAndBenefitChartReport
+    - متون UI:  نمودار سود و زیان ویژه 
+      - methods: downloadChartAsPng
+      - متون UI:  دریافت PDF  |  دریافت نمودار 
+    - data: lineWidth, labelSize, radius, padding, lineCap, gradient, value, gradientDirection, fill, type, autoLineWidth
+    - computed: headers
+    - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+    - computed: headers
+    - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - data: lineWidth, labelSize, radius, padding, lineCap, gradient, value, gradientDirection, fill, type, autoLineWidth
+      - computed: headers
+  - **کامپوننت** `Home>SanadListTabs` (obj=1372, render=8158)
+    - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+    - computed: openTab
+    - methods: getData, success, to
+    - v-model: tab
+    - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+    - methods: logout
+    - متون UI: خروج از حساب کاربری | far fa-building |  کسب و کار فعال:  | کسب و کار فعال ندارید | $DotsVertical | fas fa-power-off |  مدیریت تمام کسب و کارها  | fas fa-business-time |  سال مالی فعال:  | سال مالی فعال ندارید |  سال مالی فعال  | شروع | پایان | fa-business-time |  مدیریت تمام سال‌های مالی  |  اعلان های خوانده نشده:  |  مشاهده همه اعلان ها 
+    - **کامپوننت** `Home>UserProfileCard>ReceivedNotifications` (obj=1378, render=2098)
+      - data: notifications, pendingStatusIds
+      - methods: changeStatus, error, success, getData, success
+      - API: users/notifications/changeStatus | users/notifications?limit=5&offset=0&search=
+      - متون UI:  آخرین اعلان های  | دریافتی |  مشاهده کامل  |  عنوان  |  توضیحات  |  تاریخ و ساعت  |  وضعیت  | fa-check-double |  علامت به عنوان خوانده شده  |  خوانده شده 
+  - **کامپوننت** `Home>AppToolbar` (obj=1737, render=142)
+    - data: menuItems
+    - permissions: get.wareInventoryReport | create.sanad | create.ware | create.paymentTransaction | create.receiveTransaction | get.account | create.saleFactor | create.buyFactor
+      - methods: handleClick
+
+
+### DashboardTabs — `dashboard`
+
+- **کامپوننت** `DashboardTabs` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `DashboardTabs~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `DashboardTabs~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `DashboardTabs~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `DashboardTabs~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `DashboardTabs~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `DashboardTabs~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `DashboardTabs~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `DashboardTabs~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `DashboardTabs~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `DashboardTabs~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `DashboardTabs~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `DashboardTabs~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `DashboardTabs~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `DashboardTabs~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `DashboardTabs~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `DashboardTabs~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `DashboardTabs~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `DashboardTabs~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `DashboardTabs~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `DashboardTabs~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `DashboardTabs~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `DashboardTabs~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `DashboardTabs~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `DashboardTabs~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `DashboardTabs~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `DashboardTabs~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `DashboardTabs~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `DashboardTabs~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `DashboardTabs~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `DashboardTabs~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `DashboardTabs~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `DashboardTabs~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `DashboardTabs~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `DashboardTabs~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `DashboardTabs~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `DashboardTabs~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `DashboardTabs~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `DashboardTabs~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `DashboardTabs~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `DashboardTabs~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `DashboardTabs~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### AccountingHome — `accounting`
+
+- **کامپوننت** `AccountingHome` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `AccountingHome~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `AccountingHome~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `AccountingHome~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `AccountingHome~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `AccountingHome~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `AccountingHome~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `AccountingHome~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `AccountingHome~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `AccountingHome~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `AccountingHome~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `AccountingHome~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `AccountingHome~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `AccountingHome~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `AccountingHome~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `AccountingHome~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `AccountingHome~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `AccountingHome~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `AccountingHome~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `AccountingHome~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `AccountingHome~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `AccountingHome~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `AccountingHome~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `AccountingHome~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `AccountingHome~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `AccountingHome~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `AccountingHome~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `AccountingHome~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `AccountingHome~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `AccountingHome~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `AccountingHome~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `AccountingHome~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `AccountingHome~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `AccountingHome~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `AccountingHome~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `AccountingHome~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `AccountingHome~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `AccountingHome~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `AccountingHome~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `AccountingHome~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `AccountingHome~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `AccountingHome~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### CommerceHome — `commerce`
+
+- **کامپوننت** `CommerceHome` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `CommerceHome~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `CommerceHome~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `CommerceHome~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `CommerceHome~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `CommerceHome~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `CommerceHome~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `CommerceHome~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `CommerceHome~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `CommerceHome~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `CommerceHome~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `CommerceHome~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `CommerceHome~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `CommerceHome~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `CommerceHome~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `CommerceHome~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `CommerceHome~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `CommerceHome~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `CommerceHome~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `CommerceHome~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `CommerceHome~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `CommerceHome~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `CommerceHome~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `CommerceHome~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `CommerceHome~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `CommerceHome~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `CommerceHome~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `CommerceHome~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `CommerceHome~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `CommerceHome~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `CommerceHome~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `CommerceHome~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `CommerceHome~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `CommerceHome~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `CommerceHome~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `CommerceHome~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `CommerceHome~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `CommerceHome~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `CommerceHome~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `CommerceHome~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `CommerceHome~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `CommerceHome~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### TreasuryHome — `treasury`
+
+- **کامپوننت** `TreasuryHome` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `TreasuryHome~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `TreasuryHome~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `TreasuryHome~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `TreasuryHome~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `TreasuryHome~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `TreasuryHome~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `TreasuryHome~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `TreasuryHome~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `TreasuryHome~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `TreasuryHome~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `TreasuryHome~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `TreasuryHome~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `TreasuryHome~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `TreasuryHome~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `TreasuryHome~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `TreasuryHome~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `TreasuryHome~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `TreasuryHome~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `TreasuryHome~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `TreasuryHome~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `TreasuryHome~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `TreasuryHome~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `TreasuryHome~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `TreasuryHome~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `TreasuryHome~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `TreasuryHome~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `TreasuryHome~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `TreasuryHome~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `TreasuryHome~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `TreasuryHome~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `TreasuryHome~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `TreasuryHome~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `TreasuryHome~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `TreasuryHome~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `TreasuryHome~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `TreasuryHome~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `TreasuryHome~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `TreasuryHome~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `TreasuryHome~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `TreasuryHome~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `TreasuryHome~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### WareHouseHome — `warehouseHome`
+
+- **کامپوننت** `WareHouseHome` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `WareHouseHome~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `WareHouseHome~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `WareHouseHome~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `WareHouseHome~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `WareHouseHome~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `WareHouseHome~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `WareHouseHome~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `WareHouseHome~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `WareHouseHome~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `WareHouseHome~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `WareHouseHome~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `WareHouseHome~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `WareHouseHome~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `WareHouseHome~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `WareHouseHome~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `WareHouseHome~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `WareHouseHome~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `WareHouseHome~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `WareHouseHome~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `WareHouseHome~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `WareHouseHome~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `WareHouseHome~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `WareHouseHome~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `WareHouseHome~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `WareHouseHome~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `WareHouseHome~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `WareHouseHome~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `WareHouseHome~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `WareHouseHome~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `WareHouseHome~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `WareHouseHome~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `WareHouseHome~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `WareHouseHome~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `WareHouseHome~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `WareHouseHome~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `WareHouseHome~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `WareHouseHome~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `WareHouseHome~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `WareHouseHome~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `WareHouseHome~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `WareHouseHome~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### PayrollHome — `payrollHome`
+
+- **کامپوننت** `PayrollHome` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `PayrollHome~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `PayrollHome~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `PayrollHome~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `PayrollHome~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `PayrollHome~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `PayrollHome~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `PayrollHome~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `PayrollHome~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `PayrollHome~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `PayrollHome~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `PayrollHome~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `PayrollHome~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `PayrollHome~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `PayrollHome~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `PayrollHome~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `PayrollHome~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `PayrollHome~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `PayrollHome~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `PayrollHome~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `PayrollHome~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `PayrollHome~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `PayrollHome~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `PayrollHome~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `PayrollHome~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `PayrollHome~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `PayrollHome~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `PayrollHome~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `PayrollHome~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `PayrollHome~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `PayrollHome~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `PayrollHome~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `PayrollHome~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `PayrollHome~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `PayrollHome~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `PayrollHome~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `PayrollHome~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `PayrollHome~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `PayrollHome~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `PayrollHome~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `PayrollHome~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `PayrollHome~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### ReportHome — `reportHome`
+
+- **کامپوننت** `ReportHome` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `ReportHome~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `ReportHome~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `ReportHome~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `ReportHome~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `ReportHome~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `ReportHome~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `ReportHome~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `ReportHome~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `ReportHome~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `ReportHome~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `ReportHome~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `ReportHome~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `ReportHome~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `ReportHome~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `ReportHome~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `ReportHome~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `ReportHome~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `ReportHome~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `ReportHome~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `ReportHome~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `ReportHome~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `ReportHome~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `ReportHome~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `ReportHome~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `ReportHome~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `ReportHome~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `ReportHome~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `ReportHome~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `ReportHome~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `ReportHome~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `ReportHome~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `ReportHome~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `ReportHome~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `ReportHome~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `ReportHome~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `ReportHome~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `ReportHome~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `ReportHome~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `ReportHome~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `ReportHome~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `ReportHome~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### BasicInformation — `basicInformation`
+
+- **کامپوننت** `BasicInformation` (obj=674, render=122)
+  - data: activeTab, tabs
+  - TAB sD:
+    - **کامپوننت** `BasicInformation~sD` (obj=286, render=552)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `BasicInformation~sD>AccountsWithDifferences` (obj=517, render=1296)
+        - data: accounts
+        - methods: getData, success, getSubAccountLedgerQuery, to
+        - API: reports/balance?cols_count=2&level=3&show_differences=true
+        - متون UI:  حساب های  | خلاف ماهیت |  ردیف  |  نام حساب  |  کد حساب  |  مانده بدهکار  |  مانده بستانکار  |  مشاهده گردش حساب 
+      - **کامپوننت** `BasicInformation~sD>LastAccountsTabs` (obj=1401, render=6268)
+        - data: openTab, groups, kols, moeins, tafsilis, floatGroups, floats
+        - methods: checkAndGet, getAccounts, success, getFloatAccounts, success, getFloatAccountGroups, success, createNewAccount, to, toFloatAccount
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  نمایش درخت حساب ها  |  ثبت حساب جدید  | گروه | کل | معین | تفضیلی | گروه شناور | شناور |  ردیف  |  کد حساب  |  نام حساب  |  نوع حساب  |  نام گروه حساب شناور  |  توضیحات  |  نام حساب شناور 
+      - **کامپوننت** `BasicInformation~sD>SanadListTabs` (obj=1372, render=8158)
+        - data: sanads, tab, defined_sanads, un_defined_sanads, blank_sanads, un_balance_sanads
+        - computed: openTab
+        - methods: getData, success, to
+        - v-model: tab
+        - متون UI:  لیست اسـناد |  مشاهده کامل  |  ثبت سند جدید  | قطعی | غیر قطعی | خالی | نامتوازن |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  مشاهده  | متوازن | نا متوازن |  جزییات سند  |  قطعی  | fa-check | fa-times
+      - **کامپوننت** `BasicInformation~sD>LastDocuments` (obj=367, render=2778)
+        - data: sanads
+        - methods: getData, success, to
+        - API: reports/currentDaySanadsReport?limit=5&offset=0&search=
+        - متون UI:  لیست اسناد  | روز جاری |  مشاهده تمام اسناد  |  ثبت سند جدید  |  شماره عطف  |  تاریخ  |  شرح سند  |  بدهکار  |  بستانکار  |  وضعیت  |  قطعی  |  مشاهده  | خالی | متوازن | نا متوازن | fa-check | fa-times |  جزییات سند 
+        - data: chartData
+        - متون UI:  حساب های دارای گردش  |  دریافت نمودار 
+      - **کامپوننت** `BasicInformation~sD>DocumentsChart` (obj=1324, render=1142)
+        - data: chartResult, chartData
+        - computed: titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/sanadsChartReport
+        - متون UI:  نمودار اسناد  |  مشاهده کامل اسناد  |  تعداد اسناد 
+      - **کامپوننت** `BasicInformation~sD>LastAccounts` (obj=87, render=5467)
+        - data: openTab
+        - v-model: openTab
+        - متون UI:  آخرین حساب های تعریف شده  |  مشاهده کامل  | کل | معین | تفضیلی | شناور |  کد حساب  |  نام حساب  |  نوع  | 21312 | مرشدی | sorooshMorshedi | 67867  | رضایی | Ali2022Rezaee | 378658 | مسکن آقایی | 4380  | تنخواه
+  - TAB qV:
+    - **کامپوننت** `BasicInformation~qV` (obj=335, render=606)
+      - data: dialog
+      - computed: title
+      - methods: tesst
+      - v-model: false
+      - **کامپوننت** `BasicInformation~qV>CashAndBank` (obj=573, render=2745)
+        - data: bankRemain, posRemain, panelRemain, boxRemain, imprestRemain, accounts
+        - computed: sum
+        - methods: getData, success
+        - API: accounts/cashAndBankReport
+        - متون UI:  موجودی بانک :  |  ریال  | موجودی کارتخوان | ريال | موجودی درگاه | موجودی صندوق | موجودی تنخواه | مجموع : 
+        - متون UI:  موجودی بانک  |  955,000,032 ریال  | موجودی نقدی 188,000 ريال | بانک | شماره حساب | موجودی | مسکن | 234234234 | 1020,000,000 | ملی | 423424234 | 820,000,000 | پست بانک | 78978443 | 750,000,000
+      - **کامپوننت** `BasicInformation~qV>ImprestChart` (obj=1945, render=321)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/imprestChartApi
+        - متون UI:  نمودار تنخواه 
+      - **کامپوننت** `BasicInformation~qV>HighestBalanceAmountTable` (obj=550, render=1571)
+        - data: openTab, received, paid
+        - computed: items
+        - methods: getSubAccountLedgerQuery, getData, success
+        - v-model: openTab
+        - API: reports/mostBalanceAccounts
+        - متون UI:  بیشترین مانده حساب اشخاص  | خریداران | تامین کننده و فروشندگان |  ردیف  |  نام حساب  |  کد حساب  |  مانده  |  گردش حساب 
+      - **کامپوننت** `BasicInformation~qV>PaidChequeChart` (obj=1468, render=743)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=true
+      - **کامپوننت** `BasicInformation~qV>ReceivedChequeChart` (obj=1477, render=751)
+        - data: chartData, chartResult
+        - computed: title, titleSize
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/chequesChartApi?is_paid=false
+      - **کامپوننت** `BasicInformation~qV>ChequeTable` (obj=2001, render=8385)
+        - data: cheque_type, receivedCheques, paidCheques, backFromReceivedCheques, backFromPaidCheques, inFlowCheques
+        - computed: list_limit, headers
+        - methods: getReceivedCheques, success, getPaidCheques, success, getBackFromReceivedCheques, success, getBackFromPaidCheques, success, getInFlowCheques, success, to
+        - API: reports/lists/cheques?limit=
+        - متون UI:  لیست چـک ها  |  مشاهده کامل  |  ثبت چک جدید  | دریافتنی | پرداختنی | برگشتی دریافتنی | برگشتی پرداختنی | در جریان وصول |  ردیف  |  دریافت از  |  تاریخ سررسید  |  شماره چک  |  مبلغ  |  وضعیت  |  بانک  |  شرح  | پاس نشده |  پرداخت به  |  سریال چک  |  شماره سری  |  در وجه 
+  - TAB SD:
+    - **کامپوننت** `BasicInformation~SD` (obj=262, render=859)
+      - computed: title
+      - v-model: false
+        - data: chartData
+        - متون UI: درصد حاشیه سود  |  درصد حاشیه سود  |  هشت کالا برتر
+      - **کامپوننت** `BasicInformation~SD>RecursiveGoodChart` (obj=1789, render=429)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/BackFromBuySaleSumByWare?type=
+        - متون UI:  ده کالای برتر  | بر مبنای برگشت از فروش
+      - **کامپوننت** `BasicInformation~SD>BuyAndSellChart` (obj=2088, render=402)
+        - data: sums, chartData
+        - methods: getData, getChart
+        - API: reports/BuySaleChart
+        - متون UI:  خرید و فروش خالص ماهانه 
+      - **کامپوننت** `BasicInformation~SD>TopGoodChart` (obj=2205, render=403)
+        - data: chartData
+        - computed: chart_id, title, type
+        - methods: setChartStyle, setSaleChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/BuySaleSumByWare?type=
+        - متون UI: ده کالای برتر
+        - data: chartData
+        - متون UI: سود گروه کالا  |  سود گروه کالا  | پنج کالا برتر
+      - **کامپوننت** `BasicInformation~SD>BuyChart` (obj=4082, render=713)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setSaleChartColors, getSummaryChartFromApi, success, getChartFromApi, success, getSummaryData, getData, getChart
+        - API: reports/buySaleSum?type= | reports/BuySaleSumByMonth?type=
+        - متون UI:  مشاهده کامل 
+  - TAB $P:
+    - **کامپوننت** `BasicInformation~$P` (obj=301, render=1007)
+      - computed: title
+      - v-model: false
+      - **کامپوننت** `BasicInformation~$P>OrderPointTable` (obj=508, render=1034)
+        - data: orderPointWares
+        - computed: title
+        - methods: getDataFromApi, success
+        - API: reports/waresOrderPointReportView/
+        - متون UI:  پنج کالای آخر  |  نام کالا  |  نقطه سفارش  |  موجودی فعلی 
+      - **کامپوننت** `BasicInformation~$P>TotalAdjustmentGoodsChart` (obj=1694, render=704)
+        - data: chartResult, chartData
+        - computed: chartId, adjustment_type_display
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/totalAdjustmentWaresChartView/
+        - متون UI: بیشترین کالای تعدیلی
+      - **کامپوننت** `BasicInformation~$P>AmountInventory` (obj=1376, render=356)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/warehouseRemainChartReport
+        - متون UI:  موجودی ريالی انبار 
+      - **کامپوننت** `BasicInformation~$P>TotalBuyAndSellOfMonthChart` (obj=1723, render=502)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/clearBuySaleReportChart
+        - متون UI:  تعداد  |  خرید |  و  |  فروش |  خالص ماهانه 
+      - **کامپوننت** `BasicInformation~$P>TotalSellOfMonthChart` (obj=1477, render=424)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/sale
+        - متون UI:  نمودار تعداد  |  فروش |  و برگشتی 
+      - **کامپوننت** `BasicInformation~$P>TotalBuyOfMonthChart` (obj=1474, render=419)
+        - data: chartResult, chartData
+        - methods: getChartFromApi, success, getData, getChart
+        - API: reports/buySaleChartReport/buy
+        - متون UI:  نمودار تعداد  |  خرید |  و برگشتی 
+  - TAB FD:
+    - **کامپوننت** `BasicInformation~FD` (obj=1166, render=4083)
+      - data: workshop, workshop_name, search_workshop, workshops
+      - methods: GetWorkshopName, success
+      - فیلدها (labels): کارگاه
+      - v-model: search_workshop
+      - API: payroll/workshop/ | payroll/workshop/default/
+      - متون UI:  حقوق و دستمزد  |  کارگاه پیشفرض :  |  ثبت کارگاه  |  ثبت پرسنل  |  ثبت ردیف پیمان  |  ثبت خانواده پرسنل  |  انتساب پرسنل به کارگاه |  ثبت قرارداد  |  ثبت حکم کارگزینی  |  ثبت لیست حقوق  | mdi-alert-circle-outline |  شما هنوز حقوق و دستمزد خود را فعال نکرده‌اید. 
+      - **کامپوننت** `BasicInformation~FD>PersonnelLeaveRemainChart` (obj=3488, render=1470)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leaveRemain/chart?workshop=
+        - متون UI:  مانده مرخصی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `BasicInformation~FD>RealWorkTimeChart` (obj=3133, render=1472)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  کارکرد واقعی پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `BasicInformation~FD>PersonnelPaymentChart` (obj=3398, render=1804)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/total/chart?workshop=
+        - متون UI:  حقوق و پرداختی پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+      - **کامپوننت** `BasicInformation~FD>PersonnelChildBenefitIncluded` (obj=1492, render=3246)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/childBenefitIncludedPersonnel/?limit=
+        - متون UI:  پرسنل مشمول  | حق اولاد |  مشاهده کامل  |  ثبت خانواده پرسنل جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  مجموع سوابق بیمه ای به ماه  |  تعداد فرزندان مشمول  |  مشاهده  | ماه |  مشاهده پرسنل 
+      - **کامپوننت** `BasicInformation~FD>PersonnelSanavatIncluded` (obj=1488, render=4027)
+        - data: personnel, workshops, workshop
+        - computed: workshopDisplay
+        - methods: getPersonnel, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/sanavatIncludedPersonnelApi/?limit=
+        - متون UI:  پرسنل مشمول  | پایه سنوات |  مشاهده کامل  |  ثبت حکم کارگزینی جدید  |  ردیف  |  نام و نام خانوادگی  |  کد ملی  |  کارگاه  |  سابقه بیمه  |  وضعییت  | fa-times |  قرارداد فعال ندارد  |  حکم کارگزینی فعال ندارد  |  پایه سنوات در حکم کارگزینی ثبت نشده  | fa-check |  پایه سنوات در حکم کارگزینی ثبت شده 
+      - **کامپوننت** `BasicInformation~FD>PersonnelOverTimeChart` (obj=3997, render=1461)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/overTime/chart?workshop=
+        - متون UI:  اضافه کاری و کسر کار پرسنل  |  نمودار کامل  |  مشاهده جزییات 
+      - **کامپوننت** `BasicInformation~FD>PersonnelLeavesChart` (obj=4228, render=1782)
+        - data: workshop, workshop_name, search_workshop, workshops, personnel, chartData
+        - computed: titleSize
+        - methods: workshopDisplay, getChartFromApi, success, getData, getChart
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/workshop/personnel/leave/chart?workshop=
+        - متون UI:  مرخصی و کارکرد پرسنل  |  نمودار کامل  |  مشاهده جزییات  |  ثبت مرخصی یا غیبت جدید 
+      - **کامپوننت** `BasicInformation~FD>ExpiredContractTable` (obj=1320, render=2819)
+        - data: contracts, workshops
+        - computed: workshopDisplay
+        - methods: getContracts, success
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/expiredContract/?limit=
+        - متون UI:  قرارداد های درحال  | انقضا |  مشاهده کامل  |  ثبت قرارداد جدید  |  شماره قرارداد  |  پرسنل  |  کارگاه  |  پایان قرارداد  |  مشاهده  |  جزییات قرارداد 
+      - **کامپوننت** `BasicInformation~FD>MonthPaymentChart` (obj=3701, render=1769)
+        - data: months, workshop, workshops, payrollChartData
+        - computed: titleSize
+        - methods: getChartData, success, workshopDisplay, updateChart, getData
+        - watch: defaultWorkshop
+        - فیلدها (labels):   کارگاه
+        - v-model: main | workshop
+        - API: payroll/workshop/ | payroll/workshop/default/ | payroll/payrollChartApi/
+        - متون UI:  حقوق و دستمزد  |  نمودار کامل  |  مشاهده جزییات  |  ثبت لیست حقوق جدید 
+  - TAB dV:
+      - computed: title
+      - **کامپوننت** `BasicInformation~dV>CostChart` (obj=1752, render=335)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costsChartReportApi
+        - متون UI:  نمودار هزینه ها 
+      - **کامپوننت** `BasicInformation~dV>MonthProfitMarginChart` (obj=1352, render=501)
+        - data: loading, chartData
+        - methods: getData, getChart
+        - API: reports/marginProfitChartReport
+        - متون UI:  نسبت گردش دارایی (  | بهره وری |  ) 
+      - **کامپوننت** `BasicInformation~dV>ProfitMarginCard` (obj=500, render=787)
+        - data: result, loading
+        - computed: title
+        - methods: getDataFromApi, success, error
+        - API: reports/pureProfitCardReport/
+      - **کامپوننت** `BasicInformation~dV>NetInterestMarginChart` (obj=2258, render=540)
+        - data: chartData
+        - computed: chart_id, title
+        - methods: setChartStyle, setGrossChartColors, getChartFromApi, success, setData, setChart
+        - API: reports/pureProfitByMonthChartReport/
+        - متون UI:  حاشیه سود  |  ماهانه 
+        - data: worshopId, appendSlash, hasList, no_edit_dialog, hasIdProp, show_setting, hasLock, error_dialog, error_message, isDefinable, myClass, ss, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, chart_dialog
+        - computed: headers
+        - متون UI:  نمودار هزینه ها  |  عنوان حساب کل | مبلغ کل | نمودار | عنوان | مبلغ
+      - **کامپوننت** `BasicInformation~dV>CostAndBenefit` (obj=1372, render=353)
+        - data: chartData
+        - methods: getChartFromApi, success, setData, setChart
+        - API: reports/costAndBenefitChartReport
+        - متون UI:  نمودار سود و زیان ویژه 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### Options — `options`
+
+- **کامپوننت** `Options` (obj=337, render=857)
+  - data: item, baseUrl, cols
+  - computed: title, items
+  - methods: getData
+  - فیلدها (labels): نام | مقدار
+  - v-model: item.name | item.value
+
+
+### Wizard — `settingUps`
+
+- **کامپوننت** `Wizard` (obj=458, render=13008)
+  - data: step, bankDialog, personDialog, wareDialog, serviceDialog, warehouseDialog, accountantDialog, shownAccountantDialog
+  - methods: closeDialog
+  - v-model: step | bankDialog | personDialog | wareDialog | serviceDialog | warehouseDialog | accountantDialog
+  - متون UI: شروع | اشخاص و خزانه | کالا و خدمات | انبار | فاکتور | پایان | به خانواده بزرگ سبحان خوش آمدید |  با  |  سبحان میزبان  |  کسب و کار است!  | کد معرف شما:  | ما همه چیز را آماده کردیم تا راحت‌تر بتوانید کسب‌وکارتان را مدیریت کنید. | پشتیبانی در سبحان رایگان است | برای اطلاعات بیشتر با ما تماس بگیرید: |  0900-104-0752  | fa-phone-alt |  بزن بریم!  | fa-arrow-left | ثبت مشتری یا فروشنده | ثبت حساب خزانه | مرحله قبل | مرحله بعد | ثبت یک کالا | ثبت یک خدمت | ثبت یک انبار جدید
+    - متون UI: ویدیوی آموزشی
+  - **کامپوننت** `Wizard>Warehouses` (obj=735, render=1521)
+    - data: inventoryClerks, item, baseUrl, permissionBasename, cols
+    - computed: title, items
+    - methods: getData, getInventoryClerk, success
+    - فیلدها (labels):  * نام | توضیحات | انبارگردان ها
+    - v-model: item.name | item.explanation | item.inventory_clerk
+    - API: wares/inventory_clerk/
+  - **کامپوننت** `Wizard>Wares` (obj=4528, render=16652)
+    - data: activeAlignment, item, config, baseUrl, permissionBasename, rowKey, pricesDialog, MOADIAN_SEND_TYPES, rules, send_exclusive
+    - computed: moadianProductDescriptionError, pricesDialogWidth, title, isWare, parentItems, items, parents, defaultPricingType, cols, textFilterKeys
+    - methods: moadianProductDescriptionLength, submitWare, getConfigs, success, error, setDefaults, getWareTitle, getRowTemplate, getData, unitDisplay, setItem, success, getSerialized, getItemTemplate, exclusiveIdKeyPress
+    - watch: config
+    - فیلدها (labels):  *  | کد |  * نام | ایران کد | واحد کالا | * واحد کالا | قیمت کالا | نحوه ارسال به مودیان  | نام عمومی  | نوع | شناسه عمومی  | نرخ مالیات ارزش افزوده | نام در سامانه مودیان | شناسه در سامانه مودیان | موجودی کالای منفی |  * نوع قیمت گذاری |  * انبار پیشفرض | بارکد | حداقل فروش | حداکثر فروش | توضیحات | حداقل موجودی | حداکثر موجودی | فعال
+    - v-model: item.parent | item.code | item.name | item.iran_code | rows[0].unit | rows[0].prices[salePriceType.id] | rows[0].prices[salePriceTypes[0].id] | send_exclusive | isWare && isEditing | item.base_ware | item.base_ware_title | item.base_ware_type | item.base_ware_code | item.base_ware_value_added_tax | !send_exclusive | item.exclusive_name | item.exclusive_id | item.value_added_tax | item.moadian_product_description | item.check_inventory | item.pricingType | item.warehouse | item.barcode | item.minSale | item.maxSale | item.explanation | item.minInventory | item.maxInventory | item.is_active | pricesDialog | row.unit | row.conversion_factor | row.prices[salePriceType.id] | rows
+    - API: companies/config | wares/wares/
+    - متون UI:  * واحد و قیمت فروش  |  اضاف کردن چندین واحد و قیمت فروش  |  اطلاعات مربوط به سامانه مودیان  |  شرح شناسه کالا یا خدمت  |  واحد و قیمت فروش  |  واحد کالا از کوچک به بزرگ ثبت شود | ردیف | واحد |  ضریب تبدیل  | واحد پایه | (پیشفرض) | تایید 
+    - **کامپوننت** `Wizard>Wares>CleaveBaseWare` (obj=990, render=0)
+      - data: descriptionLimit, entries, isLoading, model, search
+      - computed: title, fields, items
+      - watch: search, success, model
+      - API: wares/baseWareSearch/
+  - **کامپوننت** `Wizard>Accounts` (obj=7535, render=22440)
+    - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+    - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+    - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+    - watch: parent
+    - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+    - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+    - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+      - data: formattedAmount, rules
+      - computed: listeners
+      - methods: reverseString, setAmount, getAmount, change
+      - watch: value
+
+
+### Initialize — `initialize`
+
+- **کامپوننت** `Initialize` (obj=890, render=529)
+  - data: step, isCreatingCompany
+  - methods: surveyFinished, createCompany, success, error
+  - v-model: step
+  - API: subscriptions/createCompany
+  - **کامپوننت** `Initialize>SurveySteps` (obj=2423, render=1940)
+    - data: loading, questions, index, answers, skipped, advancing
+    - computed: current, isLast
+    - methods: toFa, start, selection, isSelected, isDisabled, save, success, choose, continueMultiple, forward, back, skipRest
+    - API: users/survey/questions/ | users/survey/answers/
+    - متون UI: برای اینکه سبحان را متناسب با کسب‌وکار شما آماده کنیم | fa-arrow-right |  قبلی  | رد شدن | fa-check |  ادامه 
+  - **کامپوننت** `Initialize>Packages` (obj=156, render=552)
+    - data: billingCycle
+    - methods: selectPackage
+    - v-model: billingCycle
+    - متون UI: لیست قیمت سبحان | بر اساس نیاز خود بهترین بسته را انتخاب کنید.
+      - data: plans
+    - **کامپوننت** `Initialize>Packages>Packages` (obj=2087, render=5922)
+      - data: viewMode, selectedPackage, PKG_ICONS, FEATURE_GROUPS, PKG_FOR, PKG_PARENT, payrollFeatures, billingCycleLabels
+      - computed: processedPackages
+      - methods: hasDoubleDoc, isDisabled, selectPackage
+      - watch: value
+      - v-model: false
+      - متون UI: fa-th-large |  مقایسه بسته‌ها  | fa-table |  جدول مقایسه کامل  | fa-fire |  محبوب‌ترین  | fa-gift |  هدیه: ۲× اسناد ماهانه  | تومان | رایگان | fa-shield-alt |  پایین تر از بسته فعلی  | fa-layer-group | fa-check-circle | ت |  رایگان  | بسته فعلی |  ۲× هدیه کمپین  | —
+  - **کامپوننت** `Initialize>Extensions` (obj=190, render=917)
+    - data: billingCycle, selectedExtensions
+    - methods: selectExtensions
+    - v-model: selectedExtensions
+    - متون UI: افزونه های سبحان | در این بخش، می‌توانید افزونه‌های مورد نیاز خود را انتخاب کنید. | مرحله بعد | به افزونه ای نیاز ندارم
+      - متون UI:  مرحله قبل  | fa-arrow-left
+      - computed: processedExtensions
+      - methods: isDisabled, isSelected, toggleExtension
+      - متون UI: تومان /  | ماهانه | شش ماهه | سالانه | دائمی |  رایگان  |  ۷ روز رایگان استفاده کنید!!!  | fa-check
+  - **کامپوننت** `Initialize>CreateCompany` (obj=2292, render=7032)
+    - data: companyData, showAccountantDialog, showDaemiWarningDialog, acceptedDaemiWarning, invitations, warehouseSystems
+    - computed: currentYear, isDaemi, hasDaemiSystem, invitationCount
+    - methods: confirmDaemiSystem, cancelDaemiSystem, setDefaults, viewInvitations, getInvitations, success, continueToNextStep, createCompany, selectAccountant
+    - watch: handler
+    - فیلدها (labels): نام کسب و کار | نام سال مالی | سیستم انبار | شروع سال مالی | پایان سال مالی
+    - v-model: companyData.name | companyData.financialYear.name | companyData.financialYear.warehouse_system | companyData.financialYear.start | companyData.financialYear.end | showDaemiWarningDialog | showAccountantDialog
+    - API: users/invitations
+    - متون UI: تعریف کسب و کار |  لیست دعوت‌ها  | fa-user-plus | اطلاعات کسب و کار و سال مالی خود را تعریف کنید. |  ابرمالی سبحان امکان نگهداری موجودی کلا به روش ادواری و دائمی را دارد  |  در روش دائمی شما میتوانید بهای تمام شده کالا فروش رفته را به صورت لحظه ای مشاهده کنید  |  اما در روش ادواری تنها در پایان دوره مالی با بستن سال مالی بصورت خودکار محاسبه میشود  |  سیستم انبار تنها در زمان ایجاد کسب‌وکار قابل انتخاب است و پس از آن امکان تغییر آن وجود ندارد  | شروع به کار با سبحان | توجه: |  شماره تماس پشتیبانی: ۰۹۰۰۱۰۴۰۷۵۲  |  هشدار انتخاب سیستم انبار دائمی  |  سیستم انبار دائمی برای کسب‌وکارهایی مناسب است که با فرآیندهای انبارداری و حسابداری موجودی کالا آشنایی کافی دارند.  |  در این روش، موجودی کالا و بهای تمام‌شده به‌صورت لحظه‌ای محاسبه می‌شود و عملیات مالی و انباری به یکدیگر وابسته هستند.  |  در صورت استفاده نادرست ممکن است با موارد زیر مواجه شوید:  | مغایرت موجودی کالا | منفی شدن موجودی انبار | اختلال در بهای تمام‌شده کالا | مشکل در ویرایش یا حذف فاکتورهای قدیمی | تغییر در محاسبات مالی با ویرایش اسناد گذشته |  پس از ایجاد کسب‌وکار، امکان تغییر سیستم انبار از دائمی به ادواری یا بالعکس وجود ندارد.  |  بازگشت به ادواری  |  متوجه شدم و ادامه می‌دهم  |  حسابداری بلدی یا حسابدار داری؟  |  اگه نه، خیالت راحت! 
+      - متون UI:  مرحله قبل  | fa-arrow-left
+
+
+### SubscriptionFactorForm — `subscriptionFactorForm/:id`
+
+- **کامپوننت** `SubscriptionFactorForm` (obj=2050, render=2930)
+  - data: baseUrl, appendSlash, hasList, paymentDialog
+  - computed: title, headers, sum
+  - methods: getItem, success, getRemain, setItem, removeRow, success, pay, success, success
+  - فیلدها (labels): پرداخت از کیف پول
+  - v-model: paymentDialog | item.pay_from_wallet | item.discount_code
+  - API: subscriptions/shoppingCard | subscriptions/transactions | subscriptions/shoppingCard/pay
+  - متون UI: وضعیت:  |  پرداخت شده | پرداخت نشده | تاریخ پایان اشتراک:  | ادامه  | روش پرداخت | موجودی کیف پول شما: |  ریال  | مبلغ فاکتور | تخفیف | اعمال | مبلغ باقیمانده: | پرداخت
+
+
+### dashboardMizban — `dashboardMizban`
+
+- **کامپوننت** `dashboardMizban` (obj=1333, render=1381)
+  - data: searchQuery, baseUrl, permissionBasename, show_empty_rooms, reservedRooms, menuItems
+  - computed: title, lodgingExist, filteredCards
+  - methods: getReservedRooms, success
+  - فیلدها (labels): شماره اتاق | نمایش اتاق های خالی
+  - v-model: searchQuery | show_empty_rooms
+  - API: lodging/reservedRooms/
+    - data: reveal
+    - computed: reservation
+    - methods: reserveRoom, checkOutRoom
+    - متون UI: نام مهمان: | تاریخ ورود: | تاریخ خروج: | مبلغ قابل پرداخت: | مبلغ پرداخت شده: | fa-check | این اتاق خالی است |  جزئیات اتاق  | خروج مهمان | نوع اتاق: | ظرفیت اتاق: | طبقه : | قیمت اتاق برای هر شب: | بستن | رزرو اتاق
+  - **کامپوننت** `dashboardMizban>CreateMizban` (obj=440, render=1548)
+    - data: baseUrl, permissionBasename
+    - computed: createUrl
+    - methods: getSerialized, storeItem, success
+    - فیلدها (labels): نام هتل | ادرس | توضیحات
+    - v-model: item.name | item.address | item.description
+    - متون UI: شما هنوز میزبان خود را فعال نکردید |  ثبت 
+    - methods: handleClick
+
+
+### rooms — `rooms`
+
+- **کامپوننت** `rooms` (obj=884, render=2383)
+  - data: item, baseUrl, permissionBasename, rules, cols
+  - computed: title, items, createUrl, updateUrl, deleteUrl
+  - methods: getData, getSerialized
+  - فیلدها (labels): نام اتاق *  | نوع اتاق | طبقه | ظرفیت اتاق | قیمت اتاق برای هر شب | توضیحات
+  - v-model: item.name | item.room_type | item.floor | item.capacity | item.price_per_night | item.explanation
+
+
+### reservation — `reservation`
+
+- **کامپوننت** `reservation` (obj=878, render=1417)
+  - data: item, baseUrl, permissionBasename, rules, cols
+  - computed: title, items, createUrl, updateUrl, deleteUrl
+  - methods: getItemTemplate, getData, getSerialized
+  - فیلدها (labels): نام رزرواسیون *  | توضیحات | فعال
+  - v-model: item.name | item.description | item.is_active
+
+
+### reservationsList — `reservationsList`
+
+- **کامپوننت** `reservationsList` (obj=1740, render=2157)
+  - data: filters, item, receiversDialog, receiversDatatableFilters, receiversDatatableHeaders, url, permissionBasename, citizenship, headers, optionsViewReservation
+  - computed: title, items, additional_guests
+  - methods: redirectToPage, openReceiversDialog
+  - v-model: receiversDialog
+  - متون UI:  مشاهده  |  مشاهده ورود  |  مشاهده خروج  | fa fa-users |  مهمان ها  | مهمان ها
+
+
+### guests — `guests`
+
+- **کامپوننت** `guests` (obj=664, render=725)
+  - data: filters, url, permissionBasename, citizenship, headers
+  - computed: title, items
+  - methods: getData
+  - فیلدها (labels):  نوع مهمان
+  - v-model: filters.citizenship
+
+
+### Distributors — `distributors`
+
+- **کامپوننت** `Distributors` (obj=500, render=0)
+  - data: item, baseUrl, permissionBasename, appendSlash, cols
+  - computed: items, receiveTypes
+  - methods: getData
+
+
+### DistributionsList — `lists/distributions`
+
+- **کامپوننت** `DistributionsList` (obj=725, render=0)
+  - data: url, filters
+  - computed: headers
+  - methods: to
+
+
+### DistributionForm — `distribution/:id?`
+
+- **کامپوننت** `DistributionForm` (obj=1681, render=0)
+  - data: baseUrl, permissionBasename, appendSlash, hasList, hasIdProp, filters, factors, factor, isFullDelivery, PathLevels, VisitorLevels
+  - computed: headers, selectedFactorsHeaders
+  - methods: getItemTemplate, getItemByPosition, success, getData, setItem, getSerialized
+    - data: isIntersecting
+    - methods: onObserve
+
+
+### DistributionRemittance — `distributionRemittance/:id`
+
+- **کامپوننت** `DistributionRemittance` (obj=515, render=0)
+  - data: item, filters
+  - computed: headers, items
+  - methods: getData, success
+  - API: distributions/distributions/
+
+
+### Drivers — `drivers`
+
+- **کامپوننت** `Drivers` (obj=305, render=0)
+  - data: item, baseUrl, permissionBasename, appendSlash, cols
+  - computed: items
+  - methods: getData
+
+
+### Cars — `cars`
+
+- **کامپوننت** `Cars` (obj=989, render=0)
+  - data: baseUrl, permissionBasename, appendSlash, carNumber, cols
+  - computed: items
+  - methods: clearForm, getData, setItem, getSerialized
+
+
+### Paths — `paths/:level`
+
+- **کامپوننت** `Paths` (obj=1166, render=0)
+  - data: item, baseUrl, appendSlash, cols
+  - computed: title, permissionBasename, parentTitle, items, parentItems, pathVisitors, visitorsTitle
+  - methods: getData, getTitle, getItemTemplate, getParents
+
+
+### Drivings — `drivings`
+
+- **کامپوننت** `Drivings` (obj=380, render=2388)
+  - data: item, baseUrl, appendSlash, cols
+  - computed: items
+  - methods: getData, getSerialized
+  - فیلدها (labels): * ماشین | * راننده | هزینه موبایل | حقوق ثابت | درصد پورسانت | پاداش | عائله | توضیحات
+  - v-model: item.car | item.driver | item.mobile_cost | item.fixed_salary | item.commission | item.reward | item.family | item.explanation
+
+
+### DashtbashiCars — `dashtbashiCars`
+
+- **کامپوننت** `DashtbashiCars` (obj=802, render=7543)
+  - data: baseUrl, permissionBasename, appendSlash, contractTypes, cols
+  - computed: items
+  - methods: getItemTemplate, getData, getSerialized
+  - فیلدها (labels): * نوع پیمان | شماره کارت هوشمند |  * مالک | نام مالک | کد ملی مالک | VIN | نوع | سیستم | تیپ | ظرفیت | سوخت | رنگ | موتور | شاسی | اتاق | شماره مسلسل | توضیحات
+  - v-model: item.car_number[0] | item.car_number[1] | item.car_number[2] | item.car_number[3] | item.contract_type | item.smart_card_number | item.owner | item.owner_name | item.owner_melli_code | item.vin | item.car_type | item.system | item.model | item.capacity | item.fuel | item.color | item.engine | item.chassis | item.room | item.serial_number | item.explanation
+  - متون UI: * شماره ماشین | ​ | ایران
+
+
+### DashtbashiDrivers — `dashtbashiDrivers`
+
+- **کامپوننت** `DashtbashiDrivers` (obj=378, render=3716)
+  - data: item, baseUrl, permissionBasename, appendSlash, cols
+  - computed: items
+  - methods: getData, getSerialized
+  - فیلدها (labels):  * نام | شماره شناسنامه | کد ملی | تاریخ تولد | نام پدر | تلفن همراه | تلفن ثابت | شماره گواهینامه | شماره کارت سلامت | شماره کارت بانکی | شماره حساب بانکی | شماره شبا | نام بانک | توضیحات
+  - v-model: item.name | item.shenasname_number | item.melli_code | item.date_of_birth | item.father_name | item.phone | item.landline_phone | item.driving_licence_number | item.health_card_number | item.bank_card_number | item.bank_account_number | item.iban | item.bank_name | item.explanation
+
+
+### OilCompanyLading — `oilCompanyLading/:id?`
+
+- **کامپوننت** `OilCompanyLading` (obj=3397, render=6530)
+  - data: hasList, hasIdProp, baseUrl, appendSlash, permissionBasename
+  - computed: rowsTaxPrice, rowsComplicationPrice
+  - methods: getItemTemplate, getData, getRowTemplate, taxPrice, complicationPrice, rowSum, netPrice, companyCommission, carIncome, getItemByPosition, success, setItem, deleteRow, getSerialized
+  - watch: handler
+  - فیلدها (labels): عطف | ماه | تاریخ ثبت | تاریخ سیاهه | خروجی | حمل کننده | توضیحات | کاربر
+  - v-model: item.local_id | item.month | item.date | item.list_date | item.export_date | item.driving | item.explanation | item.created_by.name | row.date | row.bill_number | row.origin | row.destination | row.weight | row.gross_price | row.insurance_price | row.tax_percent | row.complication_percent
+  - API: dashtbashi/oilCompanyLadings/byPosition
+  - متون UI: # | تاریخ بارگیری | شماره بارنامه | مبدا | مقصد | وزن | مبلغ ناخالص | حق بیمه تامین اجتماعی | درصد مالیات بر ارزش افزوده | مبلغ مالیات بر ارزش افزوده | درصد عوارض بر ارزش افزوده | مبلغ عوارض بر ارزش افزوده | مبلغ کل با ارزش افزوده | مبلغ خالص | کمیسیون شرکت | درآمد ماشین | delete | مجموع: | delete_sweep
+    - data: formattedAmount
+    - computed: listeners
+    - methods: setAmount, getAmount, change
+    - watch: value
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+
+
+### OilCompanyLadingsList — `OilCompanyLadingsList/:detailed?`
+
+- **کامپوننت** `OilCompanyLadingsList` (obj=1394, render=1544)
+  - data: filters
+  - computed: url, headers
+  - فیلدها (labels): ماه | ماشین | راننده
+  - v-model: filters.month | filters.driving__car | filters.driving__driver
+  - متون UI: لیست بارگیری های شرکت نفت
+
+
+### OtherDriverPayment — `otherDriverPayment/:id?`
+
+- **کامپوننت** `OtherDriverPayment` (obj=6067, render=3615)
+  - data: baseUrl, appendSlash, permissionBasename, hasList, hasIdProp, paymentDialog, payment, performClearForm, ladingHeaders, ladings, selectedLadings, imprestHeaders, imprests, selectedImprests
+  - computed: tipsSum, carIncomesSum, ladingsSum, cargoDebtsSum, imprestsSum, payableValue
+  - methods: getPayableAmount, getRemainAmount, getLadingDifference, getImprestSettledValue, getImprestNotSettledValue, getData, openPaymentDialog, getDrivingData, getDrivingLadings, success, validate, settleDriverImprests, success, getDriverNotSettledImprests, success, success, getItemTemplate, getRowTemplate, getItemByPosition, success, setItem, deleteRow, getSerialized, clearForm
+  - فیلدها (labels): شماره | حمل کننده | تاریخ | کاربر | توضیحات
+  - v-model: item.code | item.driving | item.date | item.created_by.name | item.explanation | selectedLadings | paymentDialog
+  - API: dashtbashi/ladings/ | dashtbashi/settleDriverImprests | reports/lists/transactions | dashtbashi/otherDriverPayments/byPosition
+  - متون UI:  مشاهده دریافت  | بارگیری ها | مبلغ قابل پرداخت
+  - **کامپوننت** `OtherDriverPayment>TransactionForm` (obj=11201, render=0)
+    - data: baseUrl, appendSlash, isDefinable, hasList, hasIdProp, hasLock, accountWatched, factorsDialog, submitChequeDialog, item, rows, itemsToDelete, chequeRowIndex, chequeType, factors, factorTypes, mobileNewRowDialog, mobileDeleteRowDialog, mobileDeleteAllRowDialog, mobileRow, mobileRowIndex, mobileNewRowDialogTitle
+    - computed: isLoanPay, hasChequeInRows, inputTableHeight, loanAccount, accountsType, title, permissionBasename, isReceive, isPayment, isImprest, isBankTransfer, isGuarantee, accountLabel, rowAccountLabel, itemPaymentMethods, itemAccounts, isPaymentsValid
+    - methods: partnerAccountFilter, getItemByCode, success, rowAccountFilter, getAccountSelectItemsType, goToFactor, validatePaidValues, selectNotPaidFactor, getNotPaidFactors, success, getItemByPosition, success, setAccount, defineItem, success, validate, getSerialized, isChequeType, hasCheque, openSubmitChequeDialog, addCheque, clearForm, getItemTemplate, splitValue, getRowTemplate, setItem, explanationPlaceHolder
+    - watch: handler
+    - API: transactions/byCode | transactions/factors
+
+
+### OtherDriverPaymentsList — `otherDriverPaymentsList`
+
+- **کامپوننت** `OtherDriverPaymentsList` (obj=307, render=513)
+  - data: filters, headers
+  - متون UI: لیست پرداخت رانندگان متفرقه
+
+
+### WorkshopInfo — `info/workshop`
+
+- **کامپوننت** `WorkshopInfo` (obj=4621, render=0)
+  - data: MONTHS, year, report_url, report_filter, months, months_string, show_contract_row, show_personnel, workshop, personnel, closeMenu, contractRows, workshopId, permissionBasename, appendSlash, hasList, hasIdProp, hasLock, myClass, factors, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, years, type, TYPES
+  - computed: headers, getAllMonth, getSomeMonth, icon
+  - methods: closeMenuChange, to, addContractRow, absenceReport, setting, unConfirm, toggle, reportSaveAbsence, reportAbsence, reportEydi, goToContractRow, goToPersonnel, reportHagheSanavat
+  - API: payroll/workshop/ | payroll/workshop/workshop_personnel/ | payroll/workshop/contract/row/
+
+
+### AllWorkshopList — `allWorkshopList`
+
+- **کامپوننت** `AllWorkshopList` (obj=712, render=0)
+  - data: url, filters
+  - computed: title, headers
+  - methods: to, toWorkshop
+
+
+### Associations — `associations`
+
+- **کامپوننت** `Associations` (obj=378, render=1099)
+  - data: item, baseUrl, permissionBasename, appendSlash, cols
+  - computed: items
+  - methods: getData
+  - فیلدها (labels): نام | مبلغ | توضیحات
+  - v-model: item.name | item.price | item.explanation
+
+
+### HRLetter — `hrLetter`
+
+- **کامپوننت** `HRLetter` (obj=7854, render=0)
+  - data: PAY_TYPES, NATURE_TYPES, HRLETTER_TYPES, HOUSE_TYPE, CAR_TYPE, printUrl, isWorkshopConfirmed, baseUrl, permissionBasename, appendSlash, hasList, hasIdProp, editDialog, saveContract, error_dialog, show_custom, error_message, worker, contract_code, listShow, personnel_nationality, employer, unemployed, hr_template, hasLock, show_list_with_id, first, filter, isDefinable, createOne, myClass, templates, sanavat_msg, template, contract, contracts, gender, insurance_month, PathLevels, cp_temp, edit_temp, sure_active_dialog, VisitorLevels, paymentDialog, payment, workshops, workshopPersonnels, workshop, personnel, performClearForm
+  - computed: title, isPersonMarried
+  - methods: NumbersOnly, to, unConfirm, verifyHRL, success, error, UnVerifyHRL, success, error, getPersonnel, success, success, getContracts, success, UnActiveHR, success, error, ActiveHR, success, error, setNerkhs, IscreateOne, submitAndActive, reloadPage, personMarital, deleteHr, success, clearHr, getTemplates, success
+  - API: payroll/companyWorkshop/ | payroll/hrletter/ | payroll/workshop/personnel/contract/ | payroll/workshop/workshop_personnel/ | payroll/workshop/default/ | payroll/contract/ | payroll/hrletter/verify/ | payroll/hrletter/unverify/ | payroll/workshop/ | payroll/hrletter/unactive/ | payroll/hrletter/active/ | payroll/hrletter/templates/
+  - **کامپوننت** `HRLetter>SummaryHRLetterList` (obj=3397, render=6530)
+    - data: hasList, hasIdProp, baseUrl, appendSlash, permissionBasename
+    - computed: rowsTaxPrice, rowsComplicationPrice
+    - methods: getItemTemplate, getData, getRowTemplate, taxPrice, complicationPrice, rowSum, netPrice, companyCommission, carIncome, getItemByPosition, success, setItem, deleteRow, getSerialized
+    - watch: handler
+    - فیلدها (labels): عطف | ماه | تاریخ ثبت | تاریخ سیاهه | خروجی | حمل کننده | توضیحات | کاربر
+    - v-model: item.local_id | item.month | item.date | item.list_date | item.export_date | item.driving | item.explanation | item.created_by.name | row.date | row.bill_number | row.origin | row.destination | row.weight | row.gross_price | row.insurance_price | row.tax_percent | row.complication_percent
+    - API: dashtbashi/oilCompanyLadings/byPosition
+    - متون UI: # | تاریخ بارگیری | شماره بارنامه | مبدا | مقصد | وزن | مبلغ ناخالص | حق بیمه تامین اجتماعی | درصد مالیات بر ارزش افزوده | مبلغ مالیات بر ارزش افزوده | درصد عوارض بر ارزش افزوده | مبلغ عوارض بر ارزش افزوده | مبلغ کل با ارزش افزوده | مبلغ خالص | کمیسیون شرکت | درآمد ماشین | delete | مجموع: | delete_sweep
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value
+      - data: core, now, date, selectedDates, hoveredItem, visible, directionClass, directionClassDate, directionClassTime, classFastCounter, steps, step, shortCodes, time, timeData, minDate, maxDate, output, updateNowInterval, locales, localeData, windowWidth, popoverPlace
+      - computed: vm, id, currentStep, selectedDate, formattedDate, month, monthDays, years, months, prevMonthDisabled, nextMonthDisabled, canGoToday, altFormatted, selfFormat, selfInputFormat, outputValue, selfDisplayFormat, displayValue, isDisableTime, timeAttributes, canSubmit, weekDays, lang, isPopover, isDataArray
+      - methods: nextStep, goStep, checkScroll, fastUpdateCounter, nextMonth, prevMonth, selectDay, selectYear, selectMonth, setTime, wheelSetTime, submit, updateDates, goToday, setType, setView, setDirection, setMinMax, getMoment, focus, hasStep, setOutput, wrapperClick, applyDevFn, checkDisable, getHighlights, isLower, isMore, clearValue, setLocale, setTimezone, convertToLocaleNumber, onWindowResize, onWindowClick, setPlacement
+      - watch: handler, handler, selectedDate, date, handler, visible, show, handler, handler
+      - data: interval, timeout, intervalDelay
+      - methods: click, down, up, intervalFn
+    - data: isIntersecting
+    - methods: onObserve
+
+
+### HRLetterDetail — `:id`
+
+- **کامپوننت** `HRLetterDetail` (obj=7854, render=0)
+  - data: PAY_TYPES, NATURE_TYPES, HRLETTER_TYPES, HOUSE_TYPE, CAR_TYPE, printUrl, isWorkshopConfirmed, baseUrl, permissionBasename, appendSlash, hasList, hasIdProp, editDialog, saveContract, error_dialog, show_custom, error_message, worker, contract_code, listShow, personnel_nationality, employer, unemployed, hr_template, hasLock, show_list_with_id, first, filter, isDefinable, createOne, myClass, templates, sanavat_msg, template, contract, contracts, gender, insurance_month, PathLevels, cp_temp, edit_temp, sure_active_dialog, VisitorLevels, paymentDialog, payment, workshops, workshopPersonnels, workshop, personnel, performClearForm
+  - computed: title, isPersonMarried
+  - methods: NumbersOnly, to, unConfirm, verifyHRL, success, error, UnVerifyHRL, success, error, getPersonnel, success, success, getContracts, success, UnActiveHR, success, error, ActiveHR, success, error, setNerkhs, IscreateOne, submitAndActive, reloadPage, personMarital, deleteHr, success, clearHr, getTemplates, success
+  - API: payroll/companyWorkshop/ | payroll/hrletter/ | payroll/workshop/personnel/contract/ | payroll/workshop/workshop_personnel/ | payroll/workshop/default/ | payroll/contract/ | payroll/hrletter/verify/ | payroll/hrletter/unverify/ | payroll/workshop/ | payroll/hrletter/unactive/ | payroll/hrletter/active/ | payroll/hrletter/templates/
+  - **کامپوننت** `HRLetterDetail>SummaryHRLetterList` (obj=3397, render=6530)
+    - data: hasList, hasIdProp, baseUrl, appendSlash, permissionBasename
+    - computed: rowsTaxPrice, rowsComplicationPrice
+    - methods: getItemTemplate, getData, getRowTemplate, taxPrice, complicationPrice, rowSum, netPrice, companyCommission, carIncome, getItemByPosition, success, setItem, deleteRow, getSerialized
+    - watch: handler
+    - فیلدها (labels): عطف | ماه | تاریخ ثبت | تاریخ سیاهه | خروجی | حمل کننده | توضیحات | کاربر
+    - v-model: item.local_id | item.month | item.date | item.list_date | item.export_date | item.driving | item.explanation | item.created_by.name | row.date | row.bill_number | row.origin | row.destination | row.weight | row.gross_price | row.insurance_price | row.tax_percent | row.complication_percent
+    - API: dashtbashi/oilCompanyLadings/byPosition
+    - متون UI: # | تاریخ بارگیری | شماره بارنامه | مبدا | مقصد | وزن | مبلغ ناخالص | حق بیمه تامین اجتماعی | درصد مالیات بر ارزش افزوده | مبلغ مالیات بر ارزش افزوده | درصد عوارض بر ارزش افزوده | مبلغ عوارض بر ارزش افزوده | مبلغ کل با ارزش افزوده | مبلغ خالص | کمیسیون شرکت | درآمد ماشین | delete | مجموع: | delete_sweep
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value
+      - data: core, now, date, selectedDates, hoveredItem, visible, directionClass, directionClassDate, directionClassTime, classFastCounter, steps, step, shortCodes, time, timeData, minDate, maxDate, output, updateNowInterval, locales, localeData, windowWidth, popoverPlace
+      - computed: vm, id, currentStep, selectedDate, formattedDate, month, monthDays, years, months, prevMonthDisabled, nextMonthDisabled, canGoToday, altFormatted, selfFormat, selfInputFormat, outputValue, selfDisplayFormat, displayValue, isDisableTime, timeAttributes, canSubmit, weekDays, lang, isPopover, isDataArray
+      - methods: nextStep, goStep, checkScroll, fastUpdateCounter, nextMonth, prevMonth, selectDay, selectYear, selectMonth, setTime, wheelSetTime, submit, updateDates, goToday, setType, setView, setDirection, setMinMax, getMoment, focus, hasStep, setOutput, wrapperClick, applyDevFn, checkDisable, getHighlights, isLower, isMore, clearValue, setLocale, setTimezone, convertToLocaleNumber, onWindowResize, onWindowClick, setPlacement
+      - watch: handler, handler, selectedDate, date, handler, visible, show, handler, handler
+      - data: interval, timeout, intervalDelay
+      - methods: click, down, up, intervalFn
+    - data: isIntersecting
+    - methods: onObserve
+
+
+### HRLetterList — `hrLetterList`
+
+- **کامپوننت** `HRLetterList` (obj=2430, render=0)
+  - data: url, filters, workshops, personnel, filter_workshops, filter_personnel, active_dialog, active_id
+  - computed: title, headers
+  - methods: activeHrLetter, success, activeDialog, setFilterWithWorkshop, setFilterWithPersonnel, to
+  - API: payroll/companyWorkshop/ | payroll/companyPersonnel/ | payroll/hrletter/active/
+      - data: core, now, date, selectedDates, hoveredItem, visible, directionClass, directionClassDate, directionClassTime, classFastCounter, steps, step, shortCodes, time, timeData, minDate, maxDate, output, updateNowInterval, locales, localeData, windowWidth, popoverPlace
+      - computed: vm, id, currentStep, selectedDate, formattedDate, month, monthDays, years, months, prevMonthDisabled, nextMonthDisabled, canGoToday, altFormatted, selfFormat, selfInputFormat, outputValue, selfDisplayFormat, displayValue, isDisableTime, timeAttributes, canSubmit, weekDays, lang, isPopover, isDataArray
+      - methods: nextStep, goStep, checkScroll, fastUpdateCounter, nextMonth, prevMonth, selectDay, selectYear, selectMonth, setTime, wheelSetTime, submit, updateDates, goToday, setType, setView, setDirection, setMinMax, getMoment, focus, hasStep, setOutput, wrapperClick, applyDevFn, checkDisable, getHighlights, isLower, isMore, clearValue, setLocale, setTimezone, convertToLocaleNumber, onWindowResize, onWindowClick, setPlacement
+      - watch: handler, handler, selectedDate, date, handler, visible, show, handler, handler
+      - data: interval, timeout, intervalDelay
+      - methods: click, down, up, intervalFn
+
+
+### HRTemplate — `HRTemplate`
+
+- **کامپوننت** `HRTemplate` (obj=2317, render=0)
+  - data: NATURE_TYPES, HRLETTER_TYPES, MASKAN_TYPE, OTOMOBIL_TYPE, printUrl, isWorkshopConfirmed, baseUrl, permissionBasename, appendSlash, hasList, hasIdProp, error_dialog, error_message, hasLock, first, isDefinable, myClass, templates, sanavat_msg, template, contract, contracts, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, rules
+  - computed: title
+  - methods: NumbersOnly, to, unConfirm, verifyHRL, success, error, UnVerifyHRL, success, error
+  - API: payroll/hrletter/verify/ | payroll/hrletter/unverify/
+  - **کامپوننت** `HRTemplate>TemplateTabs` (obj=3397, render=6530)
+    - data: hasList, hasIdProp, baseUrl, appendSlash, permissionBasename
+    - computed: rowsTaxPrice, rowsComplicationPrice
+    - methods: getItemTemplate, getData, getRowTemplate, taxPrice, complicationPrice, rowSum, netPrice, companyCommission, carIncome, getItemByPosition, success, setItem, deleteRow, getSerialized
+    - watch: handler
+    - فیلدها (labels): عطف | ماه | تاریخ ثبت | تاریخ سیاهه | خروجی | حمل کننده | توضیحات | کاربر
+    - v-model: item.local_id | item.month | item.date | item.list_date | item.export_date | item.driving | item.explanation | item.created_by.name | row.date | row.bill_number | row.origin | row.destination | row.weight | row.gross_price | row.insurance_price | row.tax_percent | row.complication_percent
+    - API: dashtbashi/oilCompanyLadings/byPosition
+    - متون UI: # | تاریخ بارگیری | شماره بارنامه | مبدا | مقصد | وزن | مبلغ ناخالص | حق بیمه تامین اجتماعی | درصد مالیات بر ارزش افزوده | مبلغ مالیات بر ارزش افزوده | درصد عوارض بر ارزش افزوده | مبلغ عوارض بر ارزش افزوده | مبلغ کل با ارزش افزوده | مبلغ خالص | کمیسیون شرکت | درآمد ماشین | delete | مجموع: | delete_sweep
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value
+
+
+### HRTemplateDetail — `:id`
+
+- **کامپوننت** `HRTemplateDetail` (obj=2317, render=0)
+  - data: NATURE_TYPES, HRLETTER_TYPES, MASKAN_TYPE, OTOMOBIL_TYPE, printUrl, isWorkshopConfirmed, baseUrl, permissionBasename, appendSlash, hasList, hasIdProp, error_dialog, error_message, hasLock, first, isDefinable, myClass, templates, sanavat_msg, template, contract, contracts, PathLevels, VisitorLevels, paymentDialog, payment, performClearForm, rules
+  - computed: title
+  - methods: NumbersOnly, to, unConfirm, verifyHRL, success, error, UnVerifyHRL, success, error
+  - API: payroll/hrletter/verify/ | payroll/hrletter/unverify/
+  - **کامپوننت** `HRTemplateDetail>TemplateTabs` (obj=3397, render=6530)
+    - data: hasList, hasIdProp, baseUrl, appendSlash, permissionBasename
+    - computed: rowsTaxPrice, rowsComplicationPrice
+    - methods: getItemTemplate, getData, getRowTemplate, taxPrice, complicationPrice, rowSum, netPrice, companyCommission, carIncome, getItemByPosition, success, setItem, deleteRow, getSerialized
+    - watch: handler
+    - فیلدها (labels): عطف | ماه | تاریخ ثبت | تاریخ سیاهه | خروجی | حمل کننده | توضیحات | کاربر
+    - v-model: item.local_id | item.month | item.date | item.list_date | item.export_date | item.driving | item.explanation | item.created_by.name | row.date | row.bill_number | row.origin | row.destination | row.weight | row.gross_price | row.insurance_price | row.tax_percent | row.complication_percent
+    - API: dashtbashi/oilCompanyLadings/byPosition
+    - متون UI: # | تاریخ بارگیری | شماره بارنامه | مبدا | مقصد | وزن | مبلغ ناخالص | حق بیمه تامین اجتماعی | درصد مالیات بر ارزش افزوده | مبلغ مالیات بر ارزش افزوده | درصد عوارض بر ارزش افزوده | مبلغ عوارض بر ارزش افزوده | مبلغ کل با ارزش افزوده | مبلغ خالص | کمیسیون شرکت | درآمد ماشین | delete | مجموع: | delete_sweep
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value

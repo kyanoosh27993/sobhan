@@ -1,0 +1,65 @@
+{
+ "url": "https://app.sobhan.cloud/report/newBalanceSheet",
+ "title": "ترازنامه کلی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "وضعیت حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "از تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "از تاریخ",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "تا تاریخ",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "تا تاریخ",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "در نظر نگرفتن سند بستن",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "وضعیت حساب",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "گزارش"
+ ],
+ "tabs": [],
+ "tableCols": [
+  "دارایی ها",
+  "حقوق مالکانه و بدهی ها"
+ ],
+ "cards": [
+  "​ وضعیت حساب حساب های دارای گردش arrow_drop_down ​ ​ در نظر نگرفتن سند بستن گزارش"
+ ],
+ "messages": []
+}

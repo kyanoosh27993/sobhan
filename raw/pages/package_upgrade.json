@@ -1,0 +1,120 @@
+{
+ "url": "https://app.sobhan.cloud/panel/package/upgrade",
+ "title": "ابر مالی سبحان",
+ "labels": [],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ماهانه ⁨۲۰⁩٪ تخفیف",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "شش‌ماهه ⁨۳۵⁩٪ تخفیف قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "سالانه ⁨۵۰⁩٪ تخفیف قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دائمی ⁨۵۰⁩٪ تخفیف قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید نقدی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید نقدی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید نقدی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید نقدی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید نقدی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید قسطی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خرید نقدی",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "ماهانه ⁨۲۰⁩٪ تخفیف",
+  "شش‌ماهه ⁨۳۵⁩٪ تخفیف قسطی",
+  "سالانه ⁨۵۰⁩٪ تخفیف قسطی",
+  "دائمی ⁨۵۰⁩٪ تخفیف قسطی"
+ ],
+ "alerts": [],
+ "tableCols": [
+  "امکانات",
+  "رایگانرایگان",
+  "پایه۱۰٬۰۶۸٬۰۰۰⁨۵۰⁩٪ تخفیف ۵٬۰۳۴٬۰۰۰ تومان یا ماهانه ۲٬۲۱۴٬۹۶",
+  "هوشمند۱۴٬۳۸۸٬۰۰۰⁨۵۰⁩٪ تخفیف ۷٬۱۹۴٬۰۰۰ تومان یا ماهانه ۳٬۱۶۵٬",
+  "قدرتمند۲۲٬۰۶۸٬۰۰۰⁨۵۰⁩٪ تخفیف ۱۱٬۰۳۴٬۰۰۰ تومان یا ماهانه ۴٬۸۵"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

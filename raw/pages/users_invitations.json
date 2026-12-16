@@ -1,0 +1,118 @@
+{
+ "url": "https://app.sobhan.cloud/panel/userInvitations",
+ "title": "ثبت دعوت نامه",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* شماره موبایل",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* کد تایید",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نام و نام خانوادگی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نام نمایشی جهت خروجی ها",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "سال های مالی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نقش ها",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "سال های مالی",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نقش ها",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "کاربران",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "کاربران",
+  "نقش ها",
+  "دعوت نامه ها",
+  "دعوت نامه",
+  "لیست دعوت ها"
+ ],
+ "tableCols": [
+  "نام و نام خانوادگی",
+  "کد ملی",
+  "کد تایید",
+  "وضعیت"
+ ],
+ "cards": [
+  "ثبت دعوت نامه کاربران"
+ ],
+ "messages": []
+}

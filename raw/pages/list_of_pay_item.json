@@ -1,0 +1,31 @@
+{
+ "url": "https://app.sobhan.cloud/panel/listOfPayItem",
+ "title": "ابر مالی سبحان",
+ "labels": [],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [],
+ "alerts": [
+  "مورد وجود ندارد"
+ ],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

@@ -1,0 +1,60 @@
+{
+ "url": "https://app.sobhan.cloud/panel/Services/tree",
+ "title": "ماهیت خدمت",
+ "headings": [],
+ "fields": [
+  {
+   "label": "جستجو",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "کد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "باز کردن تمام درخت حساب",
+  "ماهیت خدمت",
+  "گروه خدمت",
+  "دسته بندی خدمت",
+  "خدمت",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "تعریف خدمات",
+  "نمودار درختی خدمات",
+  "انواع نرخ های فروش",
+  "تغییر گروهی قیمت خدمات ها",
+  "لیست واحد شمارش کالا"
+ ],
+ "tableCols": [],
+ "cards": [
+  "نمودار درختی کالا | نمودار درختی خدمات",
+  "تعریف > ماهیت خدمت ماهیت خدمت گروه خدمت دسته بندی خدمت خدمت"
+ ],
+ "messages": []
+}

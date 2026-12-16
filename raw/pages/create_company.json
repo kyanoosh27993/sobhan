@@ -1,0 +1,98 @@
+{
+ "url": "https://app.sobhan.cloud/panel/createNewCompany",
+ "title": "ابر مالی سبحان",
+ "labels": [
+  {
+   "label": "نام کسب و کار",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "نام سال مالی",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "1405",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "سیستم انبار",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  },
+  {
+   "label": "شروع سال مالی",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "1405/01/01",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "پایان سال مالی",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "1405/12/29",
+   "disabled": false,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "clear",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "شروع به کار با سبحان",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "ایجاد کسب و کار جدید",
+  "کسب و کار ها",
+  "سال های مالی"
+ ],
+ "alerts": [
+  "info سیستم انبار تنها در زمان ایجاد کسب‌وکار قابل انتخاب است و پس از آن امکان تغییر آن وجود ندارد",
+  "info سال مالی، دوره‌ای ۱۲ ماهه است که کسب‌وکارها برای ثبت، بررسی و تهیه گزارش‌های مالی از آن استفاده می‌کنند. این دوره می‌تواند مطابق سال تقویمی یا بر",
+  "warningتوجه: استفاده از سیستم انبار دائمی در حال حاضر به‌صورت پیش‌فرض فعال نیست. در صورت نیاز به استفاده از این قابلیت، لطفاً با تیم پشتیبانی تماس بگی"
+ ],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

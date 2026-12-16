@@ -1,0 +1,40 @@
+{
+ "url": "https://app.sobhan.cloud/panel/personnelFamily",
+ "title": "ثبت خانواده پرسنل",
+ "headings": [],
+ "fields": [
+  {
+   "label": "پرسنل",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "پرسنل",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت"
+ ],
+ "tabs": [
+  "ثبت پرسنل",
+  "لیست پرسنل",
+  "ثبت خانواده پرسنل",
+  "لیست خانواده پرسنل"
+ ],
+ "tableCols": [],
+ "cards": [
+  "ثبت خانواده پرسنل"
+ ],
+ "messages": []
+}

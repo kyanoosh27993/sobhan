@@ -1,0 +1,189 @@
+{
+ "url": "https://app.sobhan.cloud/panel/floatAccountGroups/false",
+ "title": "تعریف سرفصل حساب > تفصیلی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* معین",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نوع",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حساب شناور یک",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حساب شناور دو",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حساب شناور سه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حساب شناور چهار",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "سقف بدهکاری",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "سقف بستانکاری",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حساب فعال",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* معین",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نوع",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "حساب شناور یک",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "حساب شناور دو",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "حساب شناور سه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "حساب شناور چهار",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "گروه",
+  "کل",
+  "معین",
+  "تفصیلی",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "تعریف سرفصل حساب",
+  "تعریف حساب اشخاص و جاری شرکا",
+  "تعریف حساب های خزانه",
+  "تعریف حساب شناور",
+  "نمودار درختی حساب ها"
+ ],
+ "tableCols": [
+  "کد حساب",
+  "نام حساب",
+  "نوع"
+ ],
+ "cards": [
+  "تعریف سرفصل حساب > تفصیلی گروه کل معین تفصیلی"
+ ],
+ "messages": []
+}

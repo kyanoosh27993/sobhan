@@ -1,0 +1,272 @@
+{
+ "url": "https://app.sobhan.cloud/panel/services/3",
+ "title": "خدمت",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* دسته بندی خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "کد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ایران کد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "واحد کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ عادی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ عمده",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ همکار",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نحوه ارسال به مودیان",
+   "type": "text",
+   "required": false,
+   "value": "انتخاب از لیست کالا های سامانه مودیان",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نام خدمت در سامانه مودیان",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نوع خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "شناسه خدمت در سامانه مودیان",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "نرخ مالیات ارزش افزوده خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "شرح شناسه کالا یا خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "موجودی کالای منفی",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حداقل فروش",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حداکثر فروش",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "فعال",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* دسته بندی خدمت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "واحد کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نحوه ارسال به مودیان",
+   "value": "انتخاب از لیست کالا های سامانه مودیان",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نام خدمت در سامانه مودیان",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نوع خدمت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "شناسه خدمت در سامانه مودیان",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نرخ مالیات ارزش افزوده خدمت",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ماهیت خدمت",
+  "گروه خدمت",
+  "دسته بندی خدمت",
+  "خدمت",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "تعریف خدمات",
+  "نمودار درختی خدمات",
+  "انواع نرخ های فروش",
+  "تغییر گروهی قیمت خدمات ها",
+  "لیست واحد شمارش کالا"
+ ],
+ "tableCols": [
+  "کد",
+  "نام",
+  "قیمت",
+  "فعال"
+ ],
+ "cards": [
+  "تعریف > خدمت ماهیت خدمت گروه خدمت دسته بندی خدمت خدمت",
+  "* واحد و قیمت فروش",
+  "اطلاعات مربوط به سامانه مودیان"
+ ],
+ "messages": [
+  "اختیاری؛ این شرح همراه با ردیف کالا یا خدمت در صورتحساب مودیان ارسال می‌شود."
+ ]
+}

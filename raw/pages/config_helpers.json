@@ -1,0 +1,40 @@
+{
+ "url": "https://app.sobhan.cloud/panel/config/helpers",
+ "title": "تنظیمات سیستمی",
+ "headings": [],
+ "fields": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ویرایش"
+ ],
+ "tabs": [
+  "تنظیمات سیستمی",
+  "یادآور",
+  "ارسال اعلان",
+  "اعلان های دریافتی"
+ ],
+ "tableCols": [],
+ "cards": [
+  "تنظیمات سیستمی"
+ ],
+ "messages": []
+}

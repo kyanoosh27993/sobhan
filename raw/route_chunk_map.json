@@ -1,0 +1,1322 @@
+{
+ "Options": {
+  "path": "options",
+  "chunk": null,
+  "compVar": "X_"
+ },
+ "DashtbashiCars": {
+  "path": "dashtbashiCars",
+  "chunk": null,
+  "compVar": "sf"
+ },
+ "DashtbashiDrivers": {
+  "path": "dashtbashiDrivers",
+  "chunk": null,
+  "compVar": "df"
+ },
+ "Drivings": {
+  "path": "drivings",
+  "chunk": null,
+  "compVar": "_f"
+ },
+ "Associations": {
+  "path": "associations",
+  "chunk": null,
+  "compVar": "wf"
+ },
+ "RevokeLadingBillNumber": {
+  "path": "revokeLadingBillNumber",
+  "chunk": null,
+  "compVar": "Rf"
+ },
+ "LadingBillSeries": {
+  "path": "ladingBillSeries/:id?",
+  "chunk": null,
+  "compVar": "$f"
+ },
+ "Remittance": {
+  "path": "remittance/:id?",
+  "chunk": null,
+  "compVar": "qf"
+ },
+ "Lading": {
+  "path": "Lading/:id?",
+  "chunk": null,
+  "compVar": "zf"
+ },
+ "OilCompanyLading": {
+  "path": "oilCompanyLading/:id?",
+  "chunk": null,
+  "compVar": "Jf"
+ },
+ "OtherDriverPayment": {
+  "path": "otherDriverPayment/:id?",
+  "chunk": null,
+  "compVar": "ib"
+ },
+ "OtherDriverPaymentReport": {
+  "path": "OtherDriverPaymentReport",
+  "chunk": null,
+  "compVar": "ub"
+ },
+ "RemittancesList": {
+  "path": "remittancesList",
+  "chunk": null,
+  "compVar": "fb"
+ },
+ "LadingBillSeriesList": {
+  "path": "ladingBillSeriesList",
+  "chunk": null,
+  "compVar": "kb"
+ },
+ "LadingsList": {
+  "path": "ladingsList",
+  "chunk": null,
+  "compVar": "Ab"
+ },
+ "OilCompanyLadingsList": {
+  "path": "OilCompanyLadingsList/:detailed?",
+  "chunk": null,
+  "compVar": "Nb"
+ },
+ "LadingNumberReport": {
+  "path": "ladingNumberReport",
+  "chunk": null,
+  "compVar": "Ib"
+ },
+ "LadingsReportForContractor": {
+  "path": "ladingReportForContractor",
+  "chunk": null,
+  "compVar": "Hb"
+ },
+ "LadingsReportForDriver": {
+  "path": "ladingReportForDriver",
+  "chunk": null,
+  "compVar": "Zb"
+ },
+ "TransportationCommissionReport": {
+  "path": "transportationCommissionReport",
+  "chunk": null,
+  "compVar": "ig"
+ },
+ "OtherDriverPaymentsList": {
+  "path": "otherDriverPaymentsList",
+  "chunk": null,
+  "compVar": "ug"
+ },
+ "Visitors": {
+  "path": "visitors/:level",
+  "chunk": null,
+  "compVar": "pg"
+ },
+ "CommissionRanges": {
+  "path": "commissionRanges",
+  "chunk": null,
+  "compVar": "vg"
+ },
+ "Paths": {
+  "path": "paths/:level",
+  "chunk": null,
+  "compVar": "hg"
+ },
+ "Drivers": {
+  "path": "drivers",
+  "chunk": null,
+  "compVar": "_g"
+ },
+ "Distributors": {
+  "path": "distributors",
+  "chunk": null,
+  "compVar": "fg"
+ },
+ "Cars": {
+  "path": "cars",
+  "chunk": null,
+  "compVar": "bg"
+ },
+ "DistributionForm": {
+  "path": "distribution/:id?",
+  "chunk": null,
+  "compVar": "gg"
+ },
+ "DistributionRemittance": {
+  "path": "distributionRemittance/:id",
+  "chunk": null,
+  "compVar": "xg"
+ },
+ "DistributionsList": {
+  "path": "lists/distributions",
+  "chunk": null,
+  "compVar": "yg"
+ },
+ "Tender": {
+  "path": "tender",
+  "chunk": null,
+  "compVar": "Qg"
+ },
+ "TenderDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Pg"
+ },
+ "Contract": {
+  "path": "contract",
+  "chunk": null,
+  "compVar": "Jg"
+ },
+ "ContractDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Fg"
+ },
+ "ContractAllDetails": {
+  "path": "contract/details/:id?",
+  "chunk": null,
+  "compVar": "Xg"
+ },
+ "Statement": {
+  "path": "statement",
+  "chunk": null,
+  "compVar": "Zg"
+ },
+ "StatementDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Rg"
+ },
+ "Supplement": {
+  "path": "supplement",
+  "chunk": null,
+  "compVar": "ex"
+ },
+ "SupplementDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Og"
+ },
+ "TenderList": {
+  "path": "tender/list",
+  "chunk": null,
+  "compVar": "kg"
+ },
+ "ContractList": {
+  "path": "contract/list",
+  "chunk": null,
+  "compVar": "Cg"
+ },
+ "StatementList": {
+  "path": "statement/list",
+  "chunk": null,
+  "compVar": "Vg"
+ },
+ "SupplementList": {
+  "path": "supplement/list",
+  "chunk": null,
+  "compVar": "Ig"
+ },
+ "Workshop": {
+  "path": "workshop",
+  "chunk": null,
+  "compVar": "cS"
+ },
+ "WorkshopDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Fx"
+ },
+ "AllWorkshopList": {
+  "path": "allWorkshopList",
+  "chunk": null,
+  "compVar": "ax"
+ },
+ "WorkshopSetting": {
+  "path": "setting",
+  "chunk": null,
+  "compVar": "uS"
+ },
+ "WorkshopSettingDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Rx"
+ },
+ "Setting": {
+  "path": "workshopSetting",
+  "chunk": null,
+  "compVar": "Ix"
+ },
+ "SettingDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Ix"
+ },
+ "Personnel": {
+  "path": "personnel",
+  "chunk": null,
+  "compVar": "mS"
+ },
+ "PersonnelDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Ox"
+ },
+ "PersonnelList": {
+  "path": "personnelList",
+  "chunk": null,
+  "compVar": "cx"
+ },
+ "ImportPersonnel": {
+  "path": "importPersonnel",
+  "chunk": null,
+  "compVar": "lS"
+ },
+ "TaxRow": {
+  "path": "tax_row",
+  "chunk": null,
+  "compVar": "yS"
+ },
+ "TaxRowDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Ny"
+ },
+ "TaxRowList": {
+  "path": "tax_row/list",
+  "chunk": null,
+  "compVar": "qy"
+ },
+ "ContractRow": {
+  "path": "contractRow",
+  "chunk": null,
+  "compVar": "hS"
+ },
+ "ContractRowDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "jx"
+ },
+ "ContractRowList": {
+  "path": "contractRowList",
+  "chunk": null,
+  "compVar": "Cx"
+ },
+ "PersonnelFamily": {
+  "path": "personnelFamily",
+  "chunk": null,
+  "compVar": "pS"
+ },
+ "PersonnelFamilyDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Lx"
+ },
+ "PersonnelFamilyList": {
+  "path": "personnelFamilyList",
+  "chunk": null,
+  "compVar": "Ex"
+ },
+ "WorkshopContract": {
+  "path": "workshopContract",
+  "chunk": null,
+  "compVar": "_S"
+ },
+ "WorkshopContractDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Bx"
+ },
+ "WorkshopContractList": {
+  "path": "workshopContractList",
+  "chunk": null,
+  "compVar": "dx"
+ },
+ "WorkshopPersonnel": {
+  "path": "workshopPersonnel",
+  "chunk": null,
+  "compVar": "vS"
+ },
+ "WorkshopPersonnelDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "qx"
+ },
+ "WorkshopPersonnelList": {
+  "path": "workshopPersonnelList",
+  "chunk": null,
+  "compVar": "fx"
+ },
+ "Absence": {
+  "path": "absence",
+  "chunk": null,
+  "compVar": "fS"
+ },
+ "AbsenceDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Nx"
+ },
+ "AbsenceList": {
+  "path": "absence/list",
+  "chunk": null,
+  "compVar": "Vx"
+ },
+ "HRLetter": {
+  "path": "hrLetter",
+  "chunk": null,
+  "compVar": "bS"
+ },
+ "HRLetterDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Mx"
+ },
+ "HRLetterList": {
+  "path": "hrLetterList",
+  "chunk": null,
+  "compVar": "Px"
+ },
+ "Mission": {
+  "path": "mission",
+  "chunk": null,
+  "compVar": "gS"
+ },
+ "MissionDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Ux"
+ },
+ "MissionList": {
+  "path": "missionList",
+  "chunk": null,
+  "compVar": "Kx"
+ },
+ "Payment": {
+  "path": "payment",
+  "chunk": null,
+  "compVar": "xS"
+ },
+ "PaymentDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "Xx"
+ },
+ "PaymentList": {
+  "path": "ListOfPay",
+  "chunk": null,
+  "compVar": "wy"
+ },
+ "ListOfPayItem": {
+  "path": "listOfPayItem",
+  "chunk": null,
+  "compVar": "By"
+ },
+ "ListOfPayDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "By"
+ },
+ "WorkshopInfo": {
+  "path": "info/workshop",
+  "chunk": null,
+  "compVar": "dS"
+ },
+ "Loan": {
+  "path": "loan",
+  "chunk": null,
+  "compVar": "wS"
+ },
+ "LoanDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "My"
+ },
+ "LoanList": {
+  "path": "loanList",
+  "chunk": null,
+  "compVar": "ay"
+ },
+ "Deduction": {
+  "path": "deduction",
+  "chunk": null,
+  "compVar": "kS"
+ },
+ "DeductionDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "sw"
+ },
+ "DeductionList": {
+  "path": "deductionList",
+  "chunk": null,
+  "compVar": "Gy"
+ },
+ "ListOfPayItemForm": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "TS"
+ },
+ "Payslip": {
+  "path": "Payslip",
+  "chunk": null,
+  "compVar": "ly"
+ },
+ "PayslipDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "ly"
+ },
+ "payForm": {
+  "path": "pay",
+  "chunk": null,
+  "compVar": "CS"
+ },
+ "pay": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "uw"
+ },
+ "Adjustment": {
+  "path": "adjustment",
+  "chunk": null,
+  "compVar": "ES"
+ },
+ "AdjustmentDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "aw"
+ },
+ "AdjustmentList": {
+  "path": "adjustmentList",
+  "chunk": null,
+  "compVar": "tw"
+ },
+ "ContractRowAdjustment": {
+  "path": "ContractRowAdjustment",
+  "chunk": null,
+  "compVar": "Dw"
+ },
+ "HRTemplate": {
+  "path": "HRTemplate",
+  "chunk": null,
+  "compVar": "cy"
+ },
+ "HRTemplateDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "cy"
+ },
+ "TemplateList": {
+  "path": "HRTemplateList",
+  "chunk": null,
+  "compVar": "_y"
+ },
+ "PayListEdit": {
+  "path": "payList/edit",
+  "chunk": null,
+  "compVar": "ky"
+ },
+ "DeductionTemplate": {
+  "path": "deductionTemplate",
+  "chunk": null,
+  "compVar": "dw"
+ },
+ "DeductionTemplateDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "dw"
+ },
+ "ReportList": {
+  "path": "reportList",
+  "chunk": null,
+  "compVar": "kw"
+ },
+ "ReportListDetail": {
+  "path": ":id",
+  "chunk": null,
+  "compVar": "kw"
+ },
+ "DeductionTemplateList": {
+  "path": "deductionTemplateList",
+  "chunk": null,
+  "compVar": "ew"
+ },
+ "PayList": {
+  "path": "payList",
+  "chunk": null,
+  "compVar": "fw"
+ },
+ "AbsenceReport": {
+  "path": "absenceReport",
+  "chunk": null,
+  "compVar": "Mw"
+ },
+ "SaveLeavesReport": {
+  "path": "saveLeavesReport",
+  "chunk": null,
+  "compVar": "Gw"
+ },
+ "BonusReport": {
+  "path": "bonusReport",
+  "chunk": null,
+  "compVar": "ek"
+ },
+ "SeverancePayReport": {
+  "path": "severancePayReport",
+  "chunk": null,
+  "compVar": "ok"
+ },
+ "PersonnelReport": {
+  "path": "personnelReport",
+  "chunk": null,
+  "compVar": "Xk"
+ },
+ "MinDayPayment": {
+  "path": "minDayPayment",
+  "chunk": null,
+  "compVar": "aC"
+ },
+ "PersonnelInfoList": {
+  "path": "personnelInfoList",
+  "chunk": null,
+  "compVar": "lC"
+ },
+ "AddPersonnelData": {
+  "path": "addPersonnelData",
+  "chunk": null,
+  "compVar": "vC"
+ },
+ "ListOfPaySummaryReport": {
+  "path": "listOfPaySummaryReport",
+  "chunk": null,
+  "compVar": "xC"
+ },
+ "PersonnelPaymentList": {
+  "path": "personnelPaymentList",
+  "chunk": null,
+  "compVar": "TC"
+ },
+ "PersonnelChildBenefitIncluded": {
+  "path": "personnelChildBenefitIncluded",
+  "chunk": null,
+  "compVar": "PC"
+ },
+ "ExpiredContractTable": {
+  "path": "expiredContractReport",
+  "chunk": null,
+  "compVar": "LC"
+ },
+ "PersonnelSanavatIncluded": {
+  "path": "personnelSanavatIncluded",
+  "chunk": null,
+  "compVar": "WC"
+ },
+ "PersonPaymentBigChart": {
+  "path": "personnelPaymentChart",
+  "chunk": null,
+  "compVar": "aE"
+ },
+ "PayrollBigChart": {
+  "path": "payrollBigChart",
+  "chunk": null,
+  "compVar": "xE"
+ },
+ "PersonnelOverallLeavesReport": {
+  "path": "personnelOverallLeavesReport",
+  "chunk": null,
+  "compVar": "TE"
+ },
+ "LeaveOrAbsenceChart": {
+  "path": "leaveOrAbsenceChart",
+  "chunk": null,
+  "compVar": "PE"
+ },
+ "PersonnelOverTimeReport": {
+  "path": "personnelOverTimeReport",
+  "chunk": null,
+  "compVar": "LE"
+ },
+ "OvertimeChart": {
+  "path": "overtimeChart",
+  "chunk": null,
+  "compVar": "WE"
+ },
+ "PersonnelOvertimeReportForm": {
+  "path": "personnelOvertimeReportForm",
+  "chunk": null,
+  "compVar": "XE"
+ },
+ "PersonnelRealWorkTimeChart": {
+  "path": "realWorkTimeChart",
+  "chunk": null,
+  "compVar": "lT"
+ },
+ "PersonnelRealWorkTimeReport": {
+  "path": "personnelRealWorkTimeReport",
+  "chunk": null,
+  "compVar": "vT"
+ },
+ "ListOfPayDetailReport": {
+  "path": "listOfPayDetailReport",
+  "chunk": null,
+  "compVar": "xT"
+ },
+ "PersonnelOperationTabs": {
+  "path": "personnelOperation",
+  "chunk": null,
+  "compVar": "TT"
+ },
+ "PayrollReportTabs": {
+  "path": "payrollReportTabs",
+  "chunk": null,
+  "compVar": "LT"
+ },
+ "EndOfSessionBenefitTabs": {
+  "path": "endOfSessionBenefitTabs",
+  "chunk": null,
+  "compVar": "WT"
+ },
+ "LeaveRemainChart": {
+  "path": "leaveRemainChart",
+  "chunk": null,
+  "compVar": "aS"
+ },
+ "WorkshopPersonnelListOfPayItemsReport": {
+  "path": "workshopPersonnelListOfPayItemsReport",
+  "chunk": null,
+  "compVar": "RT"
+ },
+ "MoadianConfig": {
+  "path": "moadian/config",
+  "chunk": null,
+  "compVar": "AS"
+ },
+ "MoadianFactorsList": {
+  "path": "moadian/factors",
+  "chunk": null,
+  "compVar": "AS"
+ },
+ "MoadianSubmitFactors": {
+  "path": "moadian/submit",
+  "chunk": null,
+  "compVar": "AS"
+ },
+ "MoadianFactorDetail": {
+  "path": "moadian/factorDetail/:id",
+  "chunk": null,
+  "compVar": "$S"
+ },
+ "InstallmentCompletion": {
+  "path": "/i/:token",
+  "chunk": null,
+  "compVar": "US"
+ },
+ "dashboardMizban": {
+  "path": "dashboardMizban",
+  "chunk": null,
+  "compVar": "L$"
+ },
+ "checkIn": {
+  "path": "checkIn/:id?",
+  "chunk": null,
+  "compVar": "W$"
+ },
+ "checkOut": {
+  "path": "checkOut/:id?",
+  "chunk": null,
+  "compVar": "X$"
+ },
+ "rooms": {
+  "path": "rooms",
+  "chunk": null,
+  "compVar": "aA"
+ },
+ "guests": {
+  "path": "guests",
+  "chunk": null,
+  "compVar": "lA"
+ },
+ "reservationsList": {
+  "path": "reservationsList",
+  "chunk": null,
+  "compVar": "vA"
+ },
+ "reservation": {
+  "path": "reservation",
+  "chunk": null,
+  "compVar": "xA"
+ },
+ "SupportCenter": {
+  "path": "support",
+  "chunk": null,
+  "compVar": "function"
+ },
+ "SupportNewTicket": {
+  "path": "support/new",
+  "chunk": null,
+  "compVar": "function"
+ },
+ "SupportTicket": {
+  "path": "support/:number(\\\\d+)",
+  "chunk": null,
+  "compVar": "function"
+ },
+ "Panel": {
+  "path": "/panel",
+  "chunk": null,
+  "compVar": "Ja"
+ },
+ "Profile": {
+  "path": "profile",
+  "chunk": null,
+  "compVar": "As"
+ },
+ "Home": {
+  "path": "home",
+  "chunk": null,
+  "compVar": "hr"
+ },
+ "NotificationForm": {
+  "path": "notificationForm/:type",
+  "chunk": null,
+  "compVar": "wO"
+ },
+ "NotificationsList": {
+  "path": "notificationsList",
+  "chunk": null,
+  "compVar": "wO"
+ },
+ "Users": {
+  "path": "users/:id?",
+  "chunk": null,
+  "compVar": "jR"
+ },
+ "UserInvitations": {
+  "path": "userInvitations",
+  "chunk": null,
+  "compVar": "jR"
+ },
+ "Roles": {
+  "path": "roles",
+  "chunk": null,
+  "compVar": "jR"
+ },
+ "Cities": {
+  "path": "cities",
+  "chunk": null,
+  "compVar": "wr"
+ },
+ "Companies": {
+  "path": "companies",
+  "chunk": null,
+  "compVar": "tI"
+ },
+ "FinancialYears": {
+  "path": "financialYears",
+  "chunk": null,
+  "compVar": "tI"
+ },
+ "AccountsTree": {
+  "path": "accounts/tree",
+  "chunk": null,
+  "compVar": "sF"
+ },
+ "Accounts": {
+  "path": "accounts/:level/:accountType?",
+  "chunk": null,
+  "compVar": "sF"
+ },
+ "FloatAccountGroups": {
+  "path": "floatAccountGroups/:is_cost_center?",
+  "chunk": null,
+  "compVar": "sF"
+ },
+ "FloatAccounts": {
+  "path": "floatAccounts/:isGroup/:is_cost_center?",
+  "chunk": null,
+  "compVar": "sF"
+ },
+ "WaresTree": {
+  "path": "wares/tree",
+  "chunk": null,
+  "compVar": "HF"
+ },
+ "ServicesTree": {
+  "path": "Services/tree",
+  "chunk": null,
+  "compVar": "ZF"
+ },
+ "ImportWares": {
+  "path": "wares/import",
+  "chunk": null,
+  "compVar": "HF"
+ },
+ "Wares": {
+  "path": "wares/:level",
+  "chunk": null,
+  "compVar": "HF"
+ },
+ "Services": {
+  "path": "services/:level",
+  "chunk": null,
+  "compVar": "ZF"
+ },
+ "Warehouses": {
+  "path": "warehouses",
+  "chunk": null,
+  "compVar": "LO"
+ },
+ "InventoryClerk": {
+  "path": "inventoryClerk",
+  "chunk": null,
+  "compVar": "LO"
+ },
+ "Units": {
+  "path": "Services/units",
+  "chunk": null,
+  "compVar": "ZF"
+ },
+ "SalePriceTypes": {
+  "path": "Services/salePriceTypes",
+  "chunk": null,
+  "compVar": "ZF"
+ },
+ "DefaultAccounts": {
+  "path": "defaultAccounts/:usage",
+  "chunk": null,
+  "compVar": "$I"
+ },
+ "defaultAccountsWoocommerce": {
+  "path": "defaultAccountsWoocommerce",
+  "chunk": null,
+  "compVar": "XO"
+ },
+ "Transaction": {
+  "path": "transaction",
+  "chunk": null,
+  "compVar": "Ml"
+ },
+ "BankingOperations": {
+  "path": "bankingOperations",
+  "chunk": null,
+  "compVar": "$I"
+ },
+ "TransactionForm": {
+  "path": ":type/:id?",
+  "chunk": null,
+  "compVar": "Ul"
+ },
+ "ImprestSettlementForm": {
+  "path": "imprestSettlement/:id?",
+  "chunk": null,
+  "compVar": null
+ },
+ "ImprestLedger": {
+  "path": "imprest/ledger",
+  "chunk": null,
+  "compVar": "qp"
+ },
+ "ImprestBalance": {
+  "path": "imprest/balance",
+  "chunk": null,
+  "compVar": "tv"
+ },
+ "Sanad": {
+  "path": "sanad",
+  "chunk": null,
+  "compVar": "$r"
+ },
+ "SanadForm": {
+  "path": "form/:id?",
+  "chunk": null,
+  "compVar": null
+ },
+ "Factor": {
+  "path": "factor",
+  "chunk": null,
+  "compVar": "Kl"
+ },
+ "FactorForm": {
+  "path": "form/:isPreFactor/:type/:id?",
+  "chunk": null,
+  "compVar": "Kc"
+ },
+ "FactorExpenses": {
+  "path": "expenses/:factorType",
+  "chunk": null,
+  "compVar": null
+ },
+ "FactorsAggregatedSanadForm": {
+  "path": "aggregatedSanadForm/:type/:id?",
+  "chunk": null,
+  "compVar": null
+ },
+ "TransferForm": {
+  "path": "transfer/form/:id?",
+  "chunk": null,
+  "compVar": "pd"
+ },
+ "AdjustmentForm": {
+  "path": "adjustment/form/:type/:id?",
+  "chunk": null,
+  "compVar": "Ed"
+ },
+ "WarehouseHandlingForm": {
+  "path": "warehouseHandling/form/:id?",
+  "chunk": null,
+  "compVar": "jd"
+ },
+ "Cheque": {
+  "path": "cheque",
+  "chunk": null,
+  "compVar": "Qd"
+ },
+ "ChequeDetail": {
+  "path": ":id/detail",
+  "chunk": null,
+  "compVar": "uu"
+ },
+ "ChequeForm": {
+  "path": "form/:type/:isPaid/:id?",
+  "chunk": null,
+  "compVar": "mu"
+ },
+ "ChequebookForm": {
+  "path": "chequebooks/:id?",
+  "chunk": null,
+  "compVar": "Yd"
+ },
+ "ExportVerifiers": {
+  "path": "exportVerifiers",
+  "chunk": null,
+  "compVar": "aO"
+ },
+ "Closing": {
+  "path": "closing",
+  "chunk": null,
+  "compVar": "nm"
+ },
+ "OpeningBalance": {
+  "path": "opening-balance",
+  "chunk": null,
+  "compVar": "xp"
+ },
+ "DefaultTexts": {
+  "path": "defaultTexts/:usage",
+  "chunk": null,
+  "compVar": "aO"
+ },
+ "BasicInformation": {
+  "path": "basicInformation",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "AccountingHome": {
+  "path": "accounting",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "TreasuryHome": {
+  "path": "treasury",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "CommerceHome": {
+  "path": "commerce",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "WareHouseHome": {
+  "path": "warehouseHome",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "ReportHome": {
+  "path": "reportHome",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "PayrollHome": {
+  "path": "payrollHome",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "CreateNewCompany": {
+  "path": "createNewCompany",
+  "chunk": null,
+  "compVar": "tI"
+ },
+ "UserUpgrade": {
+  "path": "package/upgrade",
+  "chunk": null,
+  "compVar": "rL"
+ },
+ "UserPackage": {
+  "path": "package",
+  "chunk": null,
+  "compVar": "Yh"
+ },
+ "Initialize": {
+  "path": "initialize",
+  "chunk": null,
+  "compVar": "W_"
+ },
+ "SubscriptionFactorForm": {
+  "path": "subscriptionFactorForm/:id",
+  "chunk": null,
+  "compVar": "lv"
+ },
+ "SubscriptionFactorDetail": {
+  "path": "subscriptionFactorDetail/:id",
+  "chunk": null,
+  "compVar": "Bv"
+ },
+ "OfficialInvoiceInformation": {
+  "path": "subscriptionFactorDetail/:id/official-invoice",
+  "chunk": null,
+  "compVar": "function"
+ },
+ "SubscriptionFactorsList": {
+  "path": "subscriptionFactorsList",
+  "chunk": null,
+  "compVar": "vv"
+ },
+ "UserTurnover": {
+  "path": "userTurnover",
+  "chunk": null,
+  "compVar": "xv"
+ },
+ "Wallet": {
+  "path": "wallet",
+  "chunk": null,
+  "compVar": "Pv"
+ },
+ "TransactionFailed": {
+  "path": "transactionFailed",
+  "chunk": null,
+  "compVar": "OS"
+ },
+ "Installments": {
+  "path": "installments",
+  "chunk": null,
+  "compVar": "function"
+ },
+ "Wizard": {
+  "path": "settingUps",
+  "chunk": null,
+  "compVar": "p$"
+ },
+ "ConfigForm": {
+  "path": "config/:module?",
+  "chunk": null,
+  "compVar": null
+ },
+ "StoreConfig": {
+  "path": "store/config",
+  "chunk": null,
+  "compVar": "XO"
+ },
+ "WoocommerceProductImport": {
+  "path": "woocommerce-product-import",
+  "chunk": null,
+  "compVar": "XO"
+ },
+ "DashboardTabs": {
+  "path": "dashboard",
+  "chunk": null,
+  "compVar": "PP"
+ },
+ "Reports": {
+  "path": "/report",
+  "chunk": null,
+  "compVar": "Ja"
+ },
+ "TransfersList": {
+  "path": "lists/transfers",
+  "chunk": null,
+  "compVar": "WL"
+ },
+ "SanadsList": {
+  "path": "lists/sanads/:type?",
+  "chunk": null,
+  "compVar": "PL"
+ },
+ "SanadItemsList": {
+  "path": "lists/sanadItems",
+  "chunk": null,
+  "compVar": "LL"
+ },
+ "FactorsAggregatedSanadsList": {
+  "path": "lists/factors/aggregatedSanads/:type",
+  "chunk": null,
+  "compVar": "TL"
+ },
+ "FactorsList": {
+  "path": "lists/factors/:type/:isPreFactor",
+  "chunk": null,
+  "compVar": "xL"
+ },
+ "TransactionsList": {
+  "path": "lists/transactions/:type",
+  "chunk": null,
+  "compVar": "zg"
+ },
+ "ImprestSettlementsList": {
+  "path": "lists/imprestSettlements",
+  "chunk": null,
+  "compVar": "vL"
+ },
+ "ChequesList": {
+  "path": "lists/cheques/:type/:isPaid",
+  "chunk": null,
+  "compVar": "YL"
+ },
+ "AdjustmentsList": {
+  "path": "lists/adjustments/:type",
+  "chunk": null,
+  "compVar": "QL"
+ },
+ "WarehouseHandlingList": {
+  "path": "lists/warehouseHandling",
+  "chunk": null,
+  "compVar": "sB"
+ },
+ "SalePricesList": {
+  "path": "lists/Services/salePrices",
+  "chunk": null,
+  "compVar": "ZF"
+ },
+ "AccountsCoding": {
+  "path": "accountsCoding",
+  "chunk": null,
+  "compVar": "Rq"
+ },
+ "AccountsBalanceReport": {
+  "path": "balance/accounts",
+  "chunk": null,
+  "compVar": "_N"
+ },
+ "AccountReviewBalance": {
+  "path": "balance/review",
+  "chunk": null,
+  "compVar": "_N"
+ },
+ "FloatAccountsBalanceReportByGroup": {
+  "path": "balance/floatAccountsByGroup/:is_cost_center?",
+  "chunk": null,
+  "compVar": "_N"
+ },
+ "FloatAccountsBalanceReport": {
+  "path": "balance/floatAccounts/:is_cost_center?",
+  "chunk": null,
+  "compVar": "cB"
+ },
+ "LedgerReport": {
+  "path": "ledger/:level?",
+  "chunk": null,
+  "compVar": "Rq"
+ },
+ "BillReport": {
+  "path": "bill/:accountId?",
+  "chunk": null,
+  "compVar": "Rq"
+ },
+ "DetailedWareInventoryReport": {
+  "path": "inventory/ware/detailed",
+  "chunk": null,
+  "compVar": "_M"
+ },
+ "DetailedWarehouseInventoryReport": {
+  "path": "inventory/warehouse/detailed",
+  "chunk": null,
+  "compVar": "_M"
+ },
+ "AllWaresInventoryReport": {
+  "path": "inventory/ware/all",
+  "chunk": null,
+  "compVar": "_M"
+ },
+ "AllWarehousesInventoryReport": {
+  "path": "inventory/warehouse/all",
+  "chunk": null,
+  "compVar": "_M"
+ },
+ "JournalReport": {
+  "path": "journal",
+  "chunk": null,
+  "compVar": "Rq"
+ },
+ "IncomeStatementReport": {
+  "path": "incomeStatement/:detailed?",
+  "chunk": null,
+  "compVar": "qu"
+ },
+ "BalanceSheetReport": {
+  "path": "balanceSheet/:detailed?",
+  "chunk": null,
+  "compVar": "Ju"
+ },
+ "BuySaleReport": {
+  "path": "buySaleReport/:type",
+  "chunk": null,
+  "compVar": "_M"
+ },
+ "DistributionClaimsReport": {
+  "path": "distributionClaimsReport",
+  "chunk": null,
+  "compVar": "_M"
+ },
+ "InventoryProfitReport": {
+  "path": "inventoryProfitReport",
+  "chunk": null,
+  "compVar": "hB"
+ },
+ "SanadListTabs": {
+  "path": "lastSanadList",
+  "chunk": null,
+  "compVar": "Fo"
+ },
+ "LastChequeTabs": {
+  "path": "lastChequesList",
+  "chunk": null,
+  "compVar": "Qn"
+ },
+ "LastFactorTabs": {
+  "path": "lastFactorsList",
+  "chunk": null,
+  "compVar": "Yo"
+ },
+ "personReport": {
+  "path": "personReport/:buyerOrSeller?",
+  "chunk": null,
+  "compVar": "_N"
+ },
+ "ContraryToNatureAccountsBalance": {
+  "path": "contraryToNatureAccountsBalance",
+  "chunk": null,
+  "compVar": "Rq"
+ },
+ "BuyChartReport": {
+  "path": "buyChartReport",
+  "chunk": null,
+  "compVar": "yB"
+ },
+ "SaleChartReport": {
+  "path": "saleChartReport",
+  "chunk": null,
+  "compVar": "SB"
+ },
+ "WareProfitReport": {
+  "path": "wareProfit/:mode",
+  "chunk": null,
+  "compVar": "_M"
+ },
+ "ServicesProfitReport": {
+  "path": "servicesProfit",
+  "chunk": null,
+  "compVar": "YB"
+ },
+ "NewBalanceSheet": {
+  "path": "newBalanceSheet",
+  "chunk": null,
+  "compVar": "QB"
+ }
+}

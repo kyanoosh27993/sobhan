@@ -1,0 +1,135 @@
+{
+ "url": "https://app.sobhan.cloud/panel/closing",
+ "title": "عملیات بستن و انتقال",
+ "labels": [
+  {
+   "label": "* سال مالی جدید",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "حساب ها",
+   "type": "checkbox",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "کالا ها",
+   "type": "checkbox",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "لغو بستن سال مالی جاری",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "دائمی",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ادواری",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مشاهده صورت سود و زیان",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مشاهده ترازنامه",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "بستن و انتقال",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "انتقال",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "last_page",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_right",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_left",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "first_page",
+   "icon": false,
+   "disabled": true
+  }
+ ],
+ "tabs": [],
+ "alerts": [],
+ "tableCols": [
+  "عملیات",
+  "کاربر",
+  "تاریخ",
+  "سال مالی مقصد"
+ ],
+ "selectOptions": {},
+ "checkboxes": [
+  {
+   "label": "حساب ها",
+   "checked": false
+  },
+  {
+   "label": "کالا ها",
+   "checked": false
+  }
+ ],
+ "dialogs": [],
+ "breadcrumbs": []
+}

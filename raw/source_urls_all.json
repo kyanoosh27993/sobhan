@@ -1,0 +1,241 @@
+{
+ "": [
+  "chunk-vendors"
+ ],
+ "balance/": [
+  "app"
+ ],
+ "cheques/cheques/meta": [
+  "app"
+ ],
+ "companies/companyUsers/": [
+  "app"
+ ],
+ "distributions/cars/": [
+  "app"
+ ],
+ "distributions/commissionRanges/": [
+  "app"
+ ],
+ "distributions/distributors/": [
+  "app"
+ ],
+ "distributions/drivers/": [
+  "app"
+ ],
+ "distributions/lists/distributions": [
+  "chunk-2d0db243.e2da36be"
+ ],
+ "distributions/paths/": [
+  "app"
+ ],
+ "home/defaultTexts": [
+  "app"
+ ],
+ "lodging/checkInList/": [
+  "app"
+ ],
+ "lodging/guests/": [
+  "app"
+ ],
+ "moadian/keysan/config/": [
+  "chunk-2d0e55e2.4d0ac1be"
+ ],
+ "moadian/keysan/factor/": [
+  "chunk-2d0aa5d6.2f150c53"
+ ],
+ "moadian/keysan/factor/{+var}": [
+  "chunk-2d0aa5d6.2f150c53"
+ ],
+ "moadian/keysan/factors/": [
+  "chunk-420765ad.0c9c7d16"
+ ],
+ "moadian/keysan/referencefactors/": [
+  "chunk-2d0aa5d6.2f150c53"
+ ],
+ "moadian/keysan/referencefactors/{+var}": [
+  "chunk-2d0aa5d6.2f150c53"
+ ],
+ "moadian/keysan/revoke/factor/": [
+  "chunk-2d0aa5d6.2f150c53"
+ ],
+ "paylist/item/": [
+  "app"
+ ],
+ "payroll/absence/all": [
+  "app"
+ ],
+ "payroll/absence/report/": [
+  "app",
+  "chunk-13c3709a.2260eb6c"
+ ],
+ "payroll/adjustment/all": [
+  "app"
+ ],
+ "payroll/contract/all": [
+  "app"
+ ],
+ "payroll/contract/form": [
+  "app"
+ ],
+ "payroll/contractRows/all": [
+  "app"
+ ],
+ "payroll/deduction/all": [
+  "app"
+ ],
+ "payroll/eydi/report/": [
+  "app"
+ ],
+ "payroll/hrTemplate/all": [
+  "app"
+ ],
+ "payroll/hrletter/all": [
+  "app"
+ ],
+ "payroll/listOfPay/all": [
+  "app"
+ ],
+ "payroll/listOfPay/report": [
+  "app"
+ ],
+ "payroll/listOfPay/simple": [
+  "app"
+ ],
+ "payroll/listOfPay/summaryReport": [
+  "app"
+ ],
+ "payroll/listOfPayItem/less": [
+  "app"
+ ],
+ "payroll/listOfPayLess/all": [
+  "app"
+ ],
+ "payroll/loan/all": [
+  "app"
+ ],
+ "payroll/mission/all": [
+  "app"
+ ],
+ "payroll/overtime/report/": [
+  "app"
+ ],
+ "payroll/pay/all": [
+  "app"
+ ],
+ "payroll/payroll": [
+  "app"
+ ],
+ "payroll/personnel/all": [
+  "app"
+ ],
+ "payroll/personnel/family/all": [
+  "app"
+ ],
+ "payroll/personnelBalanceDetailExport": [
+  "app"
+ ],
+ "payroll/saveLeave/report/": [
+  "app"
+ ],
+ "payroll/settlement/all": [
+  "app"
+ ],
+ "payroll/tax/all": [
+  "app"
+ ],
+ "payroll/workshop/all": [
+  "app"
+ ],
+ "payroll/workshop/personnel/absence": [
+  "app"
+ ],
+ "payroll/workshop/personnel/all": [
+  "app"
+ ],
+ "payroll/workshop/personnel/report?reportType=leaves": [
+  "app"
+ ],
+ "payroll/workshop/personnel/report?reportType=overtimes": [
+  "app"
+ ],
+ "payroll/workshop/personnel/report?reportType=total_payment": [
+  "app"
+ ],
+ "payroll/workshopPersonnelListOfPayItemsReport": [
+  "app"
+ ],
+ "reports/accounts": [
+  "app"
+ ],
+ "reports/balance": [
+  "app"
+ ],
+ "reports/buySale": [
+  "app"
+ ],
+ "reports/contract/all": [
+  "app"
+ ],
+ "reports/distributionReceivables": [
+  "app"
+ ],
+ "reports/inventory/ware": [
+  "app"
+ ],
+ "reports/inventory/ware/all": [
+  "app"
+ ],
+ "reports/inventory/warehouse": [
+  "app"
+ ],
+ "reports/inventory/warehouse/all": [
+  "app"
+ ],
+ "reports/lists/cheques": [
+  "app"
+ ],
+ "reports/lists/factors": [
+  "app",
+  "chunk-23815938.e3fcd5d0"
+ ],
+ "reports/lists/factorsAggregatedSanads": [
+  "app"
+ ],
+ "reports/lists/imprestSettlements": [
+  "app"
+ ],
+ "reports/lists/salePrices": [
+  "app"
+ ],
+ "reports/lists/sstransactions": [
+  "app"
+ ],
+ "reports/lists/transactions": [
+  "app"
+ ],
+ "reports/lists/transfers": [
+  "app"
+ ],
+ "reports/lists/warehouseHandlings": [
+  "app"
+ ],
+ "reports/serviceProfitRepor": [
+  "app"
+ ],
+ "reports/statement/all": [
+  "app"
+ ],
+ "reports/supplement/all": [
+  "app"
+ ],
+ "reports/tender/all": [
+  "app"
+ ],
+ "transactions/bankingOperations/": [
+  "app"
+ ],
+ "undefined": [
+  "chunk-vendors"
+ ]
+}

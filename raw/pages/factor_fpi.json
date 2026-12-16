@@ -1,0 +1,145 @@
+{
+ "url": "https://app.sobhan.cloud/panel/factor/form/false/fpi",
+ "title": "موجودی اول دوره",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* تاریخ",
+   "type": "text",
+   "required": true,
+   "value": "1405/09/22",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "شرح",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "0",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "",
+   "type": "textarea",
+   "required": false,
+   "value": "ثبت موجودی اول دوره",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* حساب",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "clear",
+  "prepend icon",
+  "delete",
+  "حذف همه ردیف ها",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page",
+  "ثبت",
+  "ثبت و صدور جدید"
+ ],
+ "tabs": [
+  "موجودی اول دوره"
+ ],
+ "tableCols": [
+  "* نام کالا",
+  "* واحد",
+  "* انبار",
+  "* تعداد",
+  "* قیمت واحد",
+  "مبلغ کل",
+  "توضیحات",
+  "#"
+ ],
+ "cards": [
+  "موجودی اول دوره"
+ ],
+ "messages": []
+}

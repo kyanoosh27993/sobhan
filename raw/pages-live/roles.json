@@ -1,0 +1,458 @@
+{
+ "url": "https://app.sobhan.cloud/panel/roles",
+ "title": "نقش ها",
+ "labels": [
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "عدم انتخاب همه",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "انتخاب همه",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "نقش هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "کاربرانkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دعوت نامه keyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "اعلانkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "شهر هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "کسب و کار هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "سال های مالیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "اشتراکkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "گروه حساب شناورkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حساب شناورkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "گروه حسابkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حساب کلkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حساب معینkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حساب تفصیلیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مشاهده حساب هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حساب های پیشفرضkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "واحد هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "انبار هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "انبارگردانkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "کالا و سطوح کالاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "انواع نرخ های فروشkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "نرخ های فروشkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "تغییرات نرخ های فروشkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "اسنادkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مانده اول دورهkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "شرکا و سهام‌دارانkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دریافتkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پرداختkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پرداخت بین بانک هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "اسناد ضمانتی دریافتیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "اسناد ضمانتی پرداختیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "عملیات های بانکیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پرداخت تنخواهkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "تسویه تنخواهkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسته چکkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "چک دریافتنیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "چک پرداختنیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "هزینه های فاکتورkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "رسیدkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حوالهkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پیش فاکتور خریدkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پیش فاکتور فروشkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "فاکتور خریدkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "فاکتور فروشkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "فاکتور برگشت از خریدkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "فاکتور برگشت از فروشkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "موجودی اول دورهkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حواله کالای مصرفیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "انتقالkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "انبارگردانیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "رسید تعدیل انبارkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حواله تعدیل انبارkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "گزارش هاkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "تایید کنندگان خروجیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "تنظیماتkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پی نوشت های فاکتورkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "کارگاهkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ردیف پیمانkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "تعدیل ردیف پیمانkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پرسنلkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "خانواده پرسنلkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "پرسنل کارگاهkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "قراردادkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حکم کار گزینیkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "وامkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "کسورات اختیاریkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرخصی و غیبتkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ماموریتkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حقوق و دستمزدkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "حقوق و دستمزد جزییاتkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "تنظیمات مودیانkeyboard_arrow_down",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "last_page",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_right",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "chevron_left",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "first_page",
+   "icon": false,
+   "disabled": true
+  }
+ ],
+ "tabs": [
+  "کاربران",
+  "نقش ها",
+  "دعوت نامه ها"
+ ],
+ "alerts": [],
+ "tableCols": [
+  "نام"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه مالی لوکال</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="loginView" class="login-wrap hidden">
+  <form id="loginForm" class="login-card">
+    <div class="login-logo">سامانه مالی لوکال</div>
+    <div class="login-sub">نسخه بازطراحی — اجرای کامل آفلاین</div>
+    <label>نام کاربری</label>
+    <input id="loginUser" autocomplete="username" value="admin">
+    <label>رمز عبور</label>
+    <input id="loginPass" type="password" autocomplete="current-password">
+    <div id="loginErr" class="err hidden"></div>
+    <button type="submit" class="btn primary w100">ورود</button>
+    <div class="login-hint">کاربر پیش‌فرض: admin / admin123</div>
+  </form>
+</div>
+
+<div id="shell" class="shell hidden">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuToggle" title="منو">☰</button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="topbar-space"></div>
+      <select id="companySel" class="sel" title="کسب‌وکار"></select>
+      <select id="fySel" class="sel" title="سال مالی"></select>
+      <span id="whoAmI" class="who"></span>
+      <button class="btn ghost" id="logoutBtn">خروج</button>
+    </header>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js?v=3"></script>
+<script src="pages.js?v=3"></script>
+</body>
+</html>

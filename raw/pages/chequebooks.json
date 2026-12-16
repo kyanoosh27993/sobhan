@@ -1,0 +1,103 @@
+{
+ "url": "https://app.sobhan.cloud/panel/chequebooks",
+ "title": "دسته چک",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* حساب بانک",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* سری",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* از شماره سریال",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* تا شماره سریال",
+   "type": "number",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* حساب بانک",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ثبت چک دریافتنی",
+  "لیست چک های دریافتنی",
+  "ثبت چک پرداختنی",
+  "لیست چک های پرداختنی",
+  "تعریف دسته چک"
+ ],
+ "tableCols": [
+  "حساب",
+  "سری",
+  "از سریال",
+  "تا سریال",
+  "توضیحات"
+ ],
+ "cards": [
+  "دسته چک"
+ ],
+ "messages": []
+}

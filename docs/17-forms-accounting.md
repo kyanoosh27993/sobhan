@@ -1,0 +1,1174 @@
+# 17. فرم‌های حسابداری (سطح قدرتمند/FOUR)
+
+استخراج کامل از سورس (render + component objects). هر کامپوننت شامل: فیلدها (label)، مسیر v-model، متدها، APIها و مجوزها.
+
+**سند دستی (SanadForm)**: قلب سیستم. داده‌های اصلی سند: local_id (عطف)، code (شماره سند)، date، type (نوع سند)، is_auto_created، is_defined (قطعی)، explanation؛ ردیف‌ها: row.account / row.explanation / row.bed (بدهکار) / row.bes (بستانکار). متدهای کلیدی: validateRows، submit، submitFromDialog، submitFromConfirmDialog، copySanadToNewSanad، getItemTemplate، getRowTemplate، canActOn، onWindowKeydown (میانبرها). computed: bedSum/besSum (جمع بدهکار/بستانکار و توازن).
+
+**قفل اسناد**: data دارای hasLock و isDefinable — سند فقط با مجوز verify قابل قطعی و با مجوز lock قابل قفل است (docs/15 بخش 9).
+
+**حسابداری ۸ سطحی**: accountsCoding با ۵ تب (کدینگ، سطوح، دفاتر، تراز، گزارش) — سطوح: گروه/کل/معین/تفصیلی دوگانه (مستند docs/04).
+
+**تاییدکنندگان خروجی (ExportVerifiers)**: extensionName=FORM_VERIFIERS، تب مستقل با API `reports/exportVerifiers/` — فرم JI شامل forms و items.
+
+
+---
+
+
+### Sanad — `sanad`
+
+- **کامپوننت** `Sanad` (obj=40, render=84)
+
+
+### SanadForm — `form/:id?`
+
+- **کامپوننت** `SanadForm` (obj=9710, render=9614)
+  - data: confirmDialog, dialog, baseUrl, permissionBasename, appendSlash, hasList, hasIdProp, isDefinable, hasLock, rowKey, filters, invalidRowKeys, deleteAllDialog, lastDeleted, sanadTypes, headers
+  - computed: title, inputTableHeight, relatedForm, canEdit, filtersActive, firstRowKey, lastRowKey, bedSum, besSum
+  - methods: onWindowKeydown, validateRows, scrollToInvalidRow, submit, submitFromDialog, submitFromConfirmDialog, getItemTemplate, getRowTemplate, getItemByCode, success, setItem, copySanadToNewSanad, clearForm, isTrailingRow, canActOn, onRowAction, insertAt, insertRow, duplicateRowBelow, deleteRowWithUndo, undoDelete, resetUndo, deleteAllRows, addRow, rowElement, rowFields, fieldOf, focusRowField, keepFocusThroughLateBlur, isAutocompleteMenuOpen, onRowsKeydown, onFieldEnter, onFieldTab, getSerialized
+  - فیلدها (labels): عطف | شماره سند |  * تاریخ سند | نوع سند | نوع ثبت | قطعی شده | شرح سند | کاربر ایجاد کننده | تاریخ و ساعت ایجاد | آخرین ویرایش کننده | تاریخ و ساعت ویرایش
+  - v-model: item.local_id | item.code | item.date | item.type | item.is_auto_created | item.is_defined | item.explanation | item.created_by.name | item.created_at | item.updated_at | confirmDialog | deleteAllDialog | dialog
+  - API: sanads/byCode
+  - متون UI:  کپی سند به سند جدید  | fa-external-link-square-alt |  این سند قفل است و قابل ویرایش نیست  | fa-search | fa-trash |  + افزودن ردیف  | توجه! | سند تراز نیست، میخواهید ادامه دهید؟ | خیر | بله | همه ردیف های سند حذف شوند؟ |  بله  | از انجام این عملیات اطمینان دارید؟
+  - **کامپوننت** `SanadForm>SanadTabs` (obj=1096, render=443)
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - v-model: selectedTab
+  - **کامپوننت** `SanadForm>SanadRow` (obj=396, render=2839)
+    - computed: invalid
+    - methods: swapAmounts
+    - v-model: row.account | row.explanation | row.bed | row.bes
+    - متون UI: delete | more_vert
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: width
+      - computed: limitedValue
+    - computed: bedSum, besSum
+    - متون UI:  حذف همه ردیف ها  | اختلاف: | مجموع:
+  - **کامپوننت** `SanadForm>SanadRowMenu` (obj=480, render=1045)
+    - data: open, x, y, row, actions
+    - methods: show, isBlocked, choose
+    - v-model: open
+    - متون UI:  برای درج ردیف ابتدا فیلترها را پاک کنید 
+    - data: visible, text
+    - methods: show, hide, onInput, undo
+    - متون UI: بازگردانی
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+
+
+### SanadsList — `lists/sanads/:type?`
+
+- **کامپوننت** `SanadsList` (obj=2460, render=2159)
+  - data: confirmDialog, order, filters, users, names
+  - computed: url, exportUrl, title, headers
+  - methods: list_export, normal_view, cl, to, confirm, reorder, reorderSanads, success
+  - v-model: confirmDialog
+  - API: companies/companyUsers/ | sanads/reorder
+  - متون UI: مرتب کردن کد اسناد بر اساس تاریخ  | مرتب کردن کد اسناد بر اساس عطف  | بازگردانی کد اسناد به حالت اولیه  |  توجه!  |  با انجام این عملیات کد اسناد تغییر میکنند. میخواهید ادامه دهید؟  |  خیر  |  بله 
+  - **کامپوننت** `SanadsList>SanadTabs` (obj=1096, render=443)
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - v-model: selectedTab
+
+
+### SanadItemsList — `lists/sanadItems`
+
+- **کامپوننت** `SanadItemsList` (obj=1571, render=731)
+  - data: filters
+  - computed: title, headers
+  - methods: getFiltersTemplate, getFloatAccountNames
+  - **کامپوننت** `SanadItemsList>SanadTabs` (obj=1096, render=443)
+    - computed: selectedTab, tabs
+    - methods: changeRoute
+    - v-model: selectedTab
+    - data: apiData, localFilters, previousApiData
+    - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+    - methods: openSanad, getHeaders, to, getRelatedForm
+    - watch: handler
+    - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+
+
+### AccountsCoding — `accountsCoding`
+
+- **کامپوننت** `AccountsCoding` (obj=944, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB mq:
+    - **کامپوننت** `AccountsCoding~mq` (obj=779, render=1218)
+      - data: url, filters, ACCOUNT_LEVELS, headers
+      - computed: title, textFilterKeys, permissionBasename, items
+      - methods: getData
+      - فیلدها (labels):  سطح حساب |  نوع
+      - v-model: filters.level | filters['type.name']
+  - TAB oq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `AccountsCoding~oq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB bq:
+    - **کامپوننت** `AccountsCoding~bq` (obj=1094, render=1940)
+      - data: bill, filters
+      - computed: title
+      - methods: setAccount
+      - watch: handler
+      - فیلدها (labels): حساب | احتساب مانده از قبل
+      - v-model: bill.account | filters.consider_previous_remain
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Cq:
+    - **کامپوننت** `AccountsCoding~Cq` (obj=3459, render=4609)
+      - data: month_items, apiData, ledger, filters, accountLevels
+      - computed: title, showAccountInTable, showFloatAccount
+      - methods: getFiltersTemplate, init, updateFloatAccountFilter
+      - watch: level
+      - فیلدها (labels): سطح حساب | حساب | شناور | تاریخ سند | شماره سند | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره | تا شماره
+      - v-model: ledger.level | ledger.account | ledger.floatAccount | filters.order_sanads_by | filters.sanad__date__gte | filters.sanad__date__lte | filters.sanad__code__gte | filters.sanad__code__lte
+      - متون UI: مرتب سازی بر اساس:
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Dq:
+    - **کامپوننت** `AccountsCoding~Dq` (obj=2976, render=2490)
+      - data: exportDialog, journal, filters, sortable, filterable, accountLevels
+      - computed: title, exportLinks, headers
+      - فیلدها (labels): سطح حساب
+      - v-model: journal.level | exportDialog
+      - متون UI:  دریافت خروجی دفاتر الکترونیکی  | خروجی دفاتر الکترونیکی |  چاپ  |  PDF  |  اکسل 
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### Accounts — `accounts/:level/:accountType?`
+
+- **کامپوننت** `Accounts` (obj=858, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Dc:
+    - **کامپوننت** `Accounts~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `Accounts~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `Accounts~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB qP:
+    - **کامپوننت** `Accounts~qP` (obj=1598, render=2209)
+      - computed: baseUrl, permissionBasename, cols, title, items, exportUrl
+      - methods: getItemTemplate, getData, getSerialized
+      - watch: isGroup
+      - فیلدها (labels):  * نام | توضیحات | * گروه حساب شناور
+      - v-model: item.name | item.explanation | item.floatAccountGroups
+      - متون UI:  گروه حساب شناور  |  حساب شناور 
+  - TAB ZP:
+      - data: account, root, tree, parent, level
+      - methods: setAccount, contextMenu, updateRoot, appendChildren, editAccount, createChildAccount
+      - watch: accounts
+      - متون UI: نمودار درختی حساب ها | fas fa-plus | fas fa-book-open | گردش این حساب
+        - data: searchValue, filteredData
+        - computed: childBind
+        - methods: performSearch, isLeaf, emitEventToParent, addNode, addNodes, delNode, openTree, expandNode
+        - watch: searchValue, data
+      - **کامپوننت** `Accounts~ZP>Accounts` (obj=7535, render=22440)
+        - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+        - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+        - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+        - watch: parent
+        - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+        - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+        - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### AccountsTree — `accounts/tree`
+
+- **کامپوننت** `AccountsTree` (obj=858, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Dc:
+    - **کامپوننت** `AccountsTree~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `AccountsTree~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `AccountsTree~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB qP:
+    - **کامپوننت** `AccountsTree~qP` (obj=1598, render=2209)
+      - computed: baseUrl, permissionBasename, cols, title, items, exportUrl
+      - methods: getItemTemplate, getData, getSerialized
+      - watch: isGroup
+      - فیلدها (labels):  * نام | توضیحات | * گروه حساب شناور
+      - v-model: item.name | item.explanation | item.floatAccountGroups
+      - متون UI:  گروه حساب شناور  |  حساب شناور 
+  - TAB ZP:
+      - data: account, root, tree, parent, level
+      - methods: setAccount, contextMenu, updateRoot, appendChildren, editAccount, createChildAccount
+      - watch: accounts
+      - متون UI: نمودار درختی حساب ها | fas fa-plus | fas fa-book-open | گردش این حساب
+        - data: searchValue, filteredData
+        - computed: childBind
+        - methods: performSearch, isLeaf, emitEventToParent, addNode, addNodes, delNode, openTree, expandNode
+        - watch: searchValue, data
+      - **کامپوننت** `AccountsTree~ZP>Accounts` (obj=7535, render=22440)
+        - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+        - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+        - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+        - watch: parent
+        - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+        - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+        - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### FloatAccounts — `floatAccounts/:isGroup/:is_cost_center?`
+
+- **کامپوننت** `FloatAccounts` (obj=858, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Dc:
+    - **کامپوننت** `FloatAccounts~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `FloatAccounts~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `FloatAccounts~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB qP:
+    - **کامپوننت** `FloatAccounts~qP` (obj=1598, render=2209)
+      - computed: baseUrl, permissionBasename, cols, title, items, exportUrl
+      - methods: getItemTemplate, getData, getSerialized
+      - watch: isGroup
+      - فیلدها (labels):  * نام | توضیحات | * گروه حساب شناور
+      - v-model: item.name | item.explanation | item.floatAccountGroups
+      - متون UI:  گروه حساب شناور  |  حساب شناور 
+  - TAB ZP:
+      - data: account, root, tree, parent, level
+      - methods: setAccount, contextMenu, updateRoot, appendChildren, editAccount, createChildAccount
+      - watch: accounts
+      - متون UI: نمودار درختی حساب ها | fas fa-plus | fas fa-book-open | گردش این حساب
+        - data: searchValue, filteredData
+        - computed: childBind
+        - methods: performSearch, isLeaf, emitEventToParent, addNode, addNodes, delNode, openTree, expandNode
+        - watch: searchValue, data
+      - **کامپوننت** `FloatAccounts~ZP>Accounts` (obj=7535, render=22440)
+        - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+        - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+        - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+        - watch: parent
+        - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+        - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+        - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### FloatAccountGroups — `floatAccountGroups/:is_cost_center?`
+
+- **کامپوننت** `FloatAccountGroups` (obj=858, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Dc:
+    - **کامپوننت** `FloatAccountGroups~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `FloatAccountGroups~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB Dc:
+    - **کامپوننت** `FloatAccountGroups~Dc` (obj=7535, render=22440)
+      - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+      - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+      - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+      - watch: parent
+      - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+      - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+      - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+        - data: formattedAmount, rules
+        - computed: listeners
+        - methods: reverseString, setAmount, getAmount, change
+        - watch: value
+  - TAB qP:
+    - **کامپوننت** `FloatAccountGroups~qP` (obj=1598, render=2209)
+      - computed: baseUrl, permissionBasename, cols, title, items, exportUrl
+      - methods: getItemTemplate, getData, getSerialized
+      - watch: isGroup
+      - فیلدها (labels):  * نام | توضیحات | * گروه حساب شناور
+      - v-model: item.name | item.explanation | item.floatAccountGroups
+      - متون UI:  گروه حساب شناور  |  حساب شناور 
+  - TAB ZP:
+      - data: account, root, tree, parent, level
+      - methods: setAccount, contextMenu, updateRoot, appendChildren, editAccount, createChildAccount
+      - watch: accounts
+      - متون UI: نمودار درختی حساب ها | fas fa-plus | fas fa-book-open | گردش این حساب
+        - data: searchValue, filteredData
+        - computed: childBind
+        - methods: performSearch, isLeaf, emitEventToParent, addNode, addNodes, delNode, openTree, expandNode
+        - watch: searchValue, data
+      - **کامپوننت** `FloatAccountGroups~ZP>Accounts` (obj=7535, render=22440)
+        - data: BANK_NAMES, CITY_LIST, PROVINCES, item, baseUrl, personTypes, fetchedItems, path, TAX_TYPES
+        - computed: rules, max_cart, max_sheba, max_non_iranian_national_code, min_cart, min_sheba, min_non_iranian_national_code, cols, textFilterKeys, title, permissionBasename, parentTitle, itemsType, hasParent, hasDetail, isBank, isPerson, isPartner, items, parentItems, canClear, canEdit, parents, shenaseMeliRules, canDeleteAccount, showActions, filteredCities
+        - methods: getRemainType, setItem, success, setPath, getItemTemplate, checkFormAndSubmit, getData, getAccount, getSerialized, getPathTitle, getPathItems, clearPath, clearForm, NumbersTo16Only, NumbersTo24Only, BankNumbersTo24Only
+        - watch: parent
+        - فیلدها (labels):  *  | نوع | کد |  * نام |  * نوع شخص |  * حساب شخص |  تجاری | l | نام |  * نام کسب و کار | * نوع پرونده مالیاتی | شناسه ملی | کد فراگیر اتباع غیر ایرانی | کد ملی | کد اقتصادی |  * نام شرکت پذیرنده |  * شماره تماس پشتیبانی | سقف بدهکاری | سقف بستانکاری | توضیحات | نام بانک | شماره حساب | نام شعبه | کد شعبه | شماره تماس | کد شبا | شماره کارت  | نرخ پیشفرض فروش | موبایل | شماره تماس 1 | شماره تماس 2 | ایمیل |  استان  |  شهر  | کد پستی | آدرس | فکس | وبسایت | شماره حساب 1 | شماره حساب 2 | شماره شبا | آدرس 1 | آدرس 2 | استفاده در دریافت | استفاده در پرداخت | حساب فعال
+        - v-model: item.parent | item.type | item.code | item.name | item.person_type | item.buyer_or_seller | item.is_commercial | item.first_name | item.last_name | item.tax_type | item.melli_code | item.eghtesadi_code | item.acceptor_company_name | item.phone_1 | item[floatAccountType.groupKey] | item.max_bed | item.max_bes | item.explanation | item.bank_name | item.account_number | item.branch_name | item.branch_code | item.phone | item.sheba | item.account_number_1 | item.defaultSalePriceType | item.mobile | item.phone_2 | item.email | item.province | item.city | item.postal_code | item.address_1 | item.fax | item.website | item.account_number_2 | item.address_2 | path[i] | item.show_in_receive_transaction | item.show_in_payment_transaction | item.is_active
+        - متون UI:  گردش این حساب  |  بانک  |  کارتخوان  |  درگاه بانکی  |  صندوق  |  تنخواه گردان  |  اشخاص  |  جاری شرکا دریافنتی  |  جاری شرکا پرداختنی  | fa-chevron-left | بدهکار | بستانکار | مانده | تشخیص | مسیر
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### OpeningBalance — `opening-balance`
+
+- **کامپوننت** `OpeningBalance` (obj=6609, render=9524)
+  - data: SECTIONS, VIEW_SECTIONS, HINTS, loaded, isEditing, item, applying, source, existingSanad, view, isLocked, lockReason, sanadId, registeredCapital, shares, shareholders, cashRows, personRows, otherRows, currentRows, receivedCheques, paidCheques, inventoryValue, deletedShareIds, deletedItemIds, deletedChequeIds, allowed, errors, preview, previewDialog, dirty
+  - computed: isClosedSource, readOnlyBanner, hasDocumentsMismatch, inventoryDiffers, canEdit, editable, sharesValid, canSave, canDelete, itemRows, summary, snapshotShareholders, ownerDefaultName, watchedState
+  - methods: viewRows, sanadRoute, load, success, apply, loadAllowedAccounts, success, payload, checkSides, requestWithErrors, submit, success, openPreview, success, remove, success, onShareholderSaved, hasUnsavedChanges, cancelEdit, goToFpi
+  - watch: handler
+  - v-model: previewDialog
+  - API: accounts/accounts
+  - متون UI: مانده اول دوره |  مشاهده سند افتتاحیه  | موجودی کالا | مبلغ در سند افتتاحیه:  | ارزش موجودی کالای اول دوره (فاکتور):  | مبلغ موجودی کالا در سند افتتاحیه با ارزش فاکتور موجودی اول دوره برابر نیست. | خلاصه | جمع بدهکار | جمع بستانکار | حقوق مالکانه | (بدهکار) | بررسی و اصلاح سند افتتاحیه |  پیش‌نمایش سند  |  ثبت  |  انصراف  | ارزش موجودی کالای اول دوره:  | ثبت / ویرایش موجودی اول دوره | سرمایه (حقوق مالکانه) = بدهکار − بستانکار | سرمایه ثبتی | سود (زیان) انباشته = حقوق مالکانه − سرمایه ثبتی |  جمع سهام باید دقیقاً ۱۰۰٪ باشد. 
+    - data: BED, BES
+    - computed: isView, isShareholderCurrent, accountFilter
+    - methods: addRow, removeRow, rowErrors
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: BED, BES
+      - computed: hasShareholders, totals
+      - متون UI: حساب | شناورها | شریک | بدهکار | بستانکار | جمع |  ردیفی در سند افتتاحیه نیست 
+  - **کامپوننت** `OpeningBalance>OpeningShares` (obj=3259, render=5261)
+    - data: dialog, editing, ownerName, companyShareholders
+    - computed: total, totalValid, dialogValid, addable, get, set
+    - methods: snapshotRow, addExisting, removeShare, openDialog, shareholderBody, saveShareholder, success, loadCompanyShareholders, success, confirmOwner, success
+    - watch: ownerDefaultName
+    - فیلدها (labels): نام مالک | ٪ سهم | ٪ سهم (در تاریخ شروع سال) | افزودن شریک موجود به سهم‌ها | سرمایه ثبتی | * نام | شخص مرتبط (اختیاری) | * ٪ سهم فعلی شرکت | تعداد سهام (اختیاری) | فعال
+    - v-model: ownerName | share.share_percent | registeredCapitalModel | dialog | editing.name | editing.person | editing.share_percent | editing.share_count | editing.is_active
+    - API: accounts/shareholders
+    - متون UI:  شرکا / سهام‌داران  | fa-user-plus |  شریک جدید  | اگر کسب‌وکار یک مالک دارد، همین را تأیید کنید. | تأیید | غیرفعال | fa-pen | fa-trash | انصراف | ذخیره
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+  - **کامپوننت** `OpeningBalance>OpeningCheques` (obj=2664, render=11559)
+    - data: HINTS, BOUNCED_HINT, RECEIVED_STATES, blankSerials, loadingSerials
+    - computed: isView, mismatchedAccounts
+    - methods: statusLabel, chip, chequebookText, isDisabled, blankRow, addReceived, addPaid, remove, serialItems, loadBlankSerials, success, chequeErrors
+    - فیلدها (labels): * شخص | * شماره چک | بانک | * تاریخ دریافت | * سررسید | * مبلغ | * وضعیت در تاریخ شروع سال | بلندمدت | * دسته چک | * سریال | * در وجه | * تاریخ صدور
+    - v-model: cheque.person | cheque.serial | cheque.bank_name | cheque.date | cheque.due | cheque.value | cheque.status | cheque.is_long_term | cheque.chequebook
+    - API: reports/lists/chequebookCheques
+    - متون UI: شماره چک | تاریخ | سررسید | مبلغ | وضعیت در شروع سال | وضعیت فعلی | (بلندمدت) | بدون تغییر |  چکی نیست  |  جمع چک‌ها:  | اسناد دریافتنی و پرداختنی در سند افتتاحیه | حساب اسناد | جمع چک‌های باز ابتدای سال | مانده در سند افتتاحیه | وضعیت | بررسی و اصلاح سند افتتاحیه |  چک‌های دریافتی  | fa-plus |  افزودن چک  |  چکی ثبت نشده است  | fa-lock |  این چک تغییر وضعیت داده است  | fa-trash |  چک‌های پرداختی 
+      - data: formattedAmount
+      - computed: listeners
+      - methods: setAmount, getAmount, change
+      - watch: value
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value
+      - data: BED, BES
+      - computed: hasShareholders, totals
+      - متون UI: حساب | شناورها | شریک | بدهکار | بستانکار | جمع |  ردیفی در سند افتتاحیه نیست 
+    - computed: balanced, floatAccountsById
+    - methods: floatNames
+    - متون UI: پیش‌نمایش سند افتتاحیه | کد حساب | نام حساب | شناور | شرح | بدهکار | بستانکار | جمع | بستن
+    - data: BED, BES
+    - computed: hasShareholders, totals
+    - متون UI: حساب | شناورها | شریک | بدهکار | بستانکار | جمع |  ردیفی در سند افتتاحیه نیست 
+
+
+### Closing — `closing`
+
+- **کامپوننت** `Closing` (obj=2620, render=6337)
+  - data: targetFinancialYear, password, financialYears, entities, confirmDialog, balanceDialog, incomeStatementDialog, operation, errors, errorDialog, isAdvari, headers
+  - computed: title, listItems, selectItems, canPerform
+  - methods: getData, clearForm, openConfirmDialog, confirm, close, closeAndMove, success, move, success, error, cancelClosing, success
+  - فیلدها (labels):  * سال مالی جدید | حساب ها | کالا ها
+  - v-model: targetFinancialYear | entities.accounts | entities.wares | isAdvari | confirmDialog | password | errorDialog | balanceDialog | incomeStatementDialog
+  - API: companies/closeFinancialYear | companies/moveFinancialYear | companies/cancelFinancialYearClosing
+  - متون UI: لغو بستن سال مالی جاری | نوع سیستم موجودی: |  دائمی  |  ادواری  |  fa-eye  |  مشاهده صورت سود و زیان  |  مشاهده ترازنامه  | بستن و انتقال | انتقال | آیا از انجام این عملیات اطمینان دارید؟ | بسته شدن سال مالی لغو می شود و سند های بستن خالی می گردند |  بسته می شود و به  |  انتقال پیدا میکند  |  به  |  انتقال می کند  |  fa-times  | رمز عبور | تایید و انجام عملیات | تراز نامه  | fa-times | صورت سود و زیان 
+  - **کامپوننت** `Closing>BalanceSheet` (obj=1293, render=8197)
+    - data: d, filters, accountStatuses, accountLevels
+    - computed: _, title
+    - methods: getData, success
+    - فیلدها (labels): سطح حساب | وضعیت حساب | در نظر نگرفتن سند بستن
+    - v-model: false | filters.level | filters.status | filters.from_date | filters.to_date | filters.skip_closing_sanads
+    - API: reports/newBalanceSheet
+    - متون UI: گزارش  | دارایی ها | دارایی های جاری | دارایی های غیر جاری | بدهی ها و حقوق صاحبان سهام | بدهی های جاری | بدهی های غیر جاری | حقوق صاحبان سهام | ندارد
+      - computed: tabs, selectedTab
+      - methods: to, changeRoute
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value
+  - **کامپوننت** `Closing>IncomeStatement` (obj=1845, render=6142)
+    - data: special_income, tax_amount, rows, filters, accountStatuses, accountLevels
+    - computed: special_income_after_tax, title, passed_filters
+    - methods: getData, success
+    - فیلدها (labels): سطح حساب | وضعیت حساب | در نظر نگرفتن سند بستن
+    - v-model: false | !isDialog | filters.level | filters.status | filters.from_date | filters.to_date | filters.skip_closing_sanads | tax_amount
+    - API: reports/newIncomeStatement
+    - متون UI: گزارش | ردیف | شرح | مبلغ | مبلغ مالیات عملکرد |  سود و زیان ویژه  | پس از کسر مالیات عملکرد | پس از کسر مالیات
+      - computed: selectedTab, tabs
+      - methods: to, changeRoute
+      - data: localValue, mask, isDirty, id
+      - methods: getValue, change, setToday
+      - watch: value
+    - data: errorHeaders
+      - methods: openInventory
+      - متون UI: fa-pallet
+
+
+### DefaultAccounts — `defaultAccounts/:usage`
+
+- **کامپوننت** `DefaultAccounts` (obj=1085, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB cI:
+    - **کامپوننت** `DefaultAccounts~cI` (obj=1934, render=3114)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, accountLevel, shouldShowDefaultContent, items, canSubmit
+      - methods: goUsage, getItemTemplate, getData, setItem, getSerialized
+      - فیلدها (labels): نام |  * حساب | توضیحات
+      - v-model: item.name | item.account | item.explanation
+      - متون UI: دریافت  | پرداخت  | اسناد ضمانتی  | تعریف حساب تفصیلی 
+        - computed: selectedTab, filteredTabs, tabs
+        - methods: changeRoute
+  - TAB hI:
+    - **کامپوننت** `DefaultAccounts~hI` (obj=1017, render=2356)
+      - data: item, baseUrl, permissionBasename, appendSlash, cols
+      - computed: title, items
+      - methods: goBuy, goSale, getItemTemplate, getData, setItem, getSerialized
+      - فیلدها (labels):  * نام |  * حساب | توضیحات
+      - v-model: item.name | item.account | item.explanation
+      - متون UI: هزینه های خرید  | هزینه های فروش 
+  - TAB cI:
+    - **کامپوننت** `DefaultAccounts~cI` (obj=1934, render=3114)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, accountLevel, shouldShowDefaultContent, items, canSubmit
+      - methods: goUsage, getItemTemplate, getData, setItem, getSerialized
+      - فیلدها (labels): نام |  * حساب | توضیحات
+      - v-model: item.name | item.account | item.explanation
+      - متون UI: دریافت  | پرداخت  | اسناد ضمانتی  | تعریف حساب تفصیلی 
+        - computed: selectedTab, filteredTabs, tabs
+        - methods: changeRoute
+  - TAB cI:
+    - **کامپوننت** `DefaultAccounts~cI` (obj=1934, render=3114)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, accountLevel, shouldShowDefaultContent, items, canSubmit
+      - methods: goUsage, getItemTemplate, getData, setItem, getSerialized
+      - فیلدها (labels): نام |  * حساب | توضیحات
+      - v-model: item.name | item.account | item.explanation
+      - متون UI: دریافت  | پرداخت  | اسناد ضمانتی  | تعریف حساب تفصیلی 
+        - computed: selectedTab, filteredTabs, tabs
+        - methods: changeRoute
+  - TAB cI:
+    - **کامپوننت** `DefaultAccounts~cI` (obj=1934, render=3114)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, accountLevel, shouldShowDefaultContent, items, canSubmit
+      - methods: goUsage, getItemTemplate, getData, setItem, getSerialized
+      - فیلدها (labels): نام |  * حساب | توضیحات
+      - v-model: item.name | item.account | item.explanation
+      - متون UI: دریافت  | پرداخت  | اسناد ضمانتی  | تعریف حساب تفصیلی 
+        - computed: selectedTab, filteredTabs, tabs
+        - methods: changeRoute
+  - TAB cI:
+    - **کامپوننت** `DefaultAccounts~cI` (obj=1934, render=3114)
+      - data: item, baseUrl, permissionBasename, cols
+      - computed: title, accountLevel, shouldShowDefaultContent, items, canSubmit
+      - methods: goUsage, getItemTemplate, getData, setItem, getSerialized
+      - فیلدها (labels): نام |  * حساب | توضیحات
+      - v-model: item.name | item.account | item.explanation
+      - متون UI: دریافت  | پرداخت  | اسناد ضمانتی  | تعریف حساب تفصیلی 
+        - computed: selectedTab, filteredTabs, tabs
+        - methods: changeRoute
+  - TAB wI:
+    - **کامپوننت** `DefaultAccounts~wI` (obj=405, render=973)
+      - data: item, baseUrl, appendSlash, permissionBasename, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels):  * نام | توضیحات
+      - v-model: item.name | item.explanation
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### FinancialYears — `financialYears`
+
+- **کامپوننت** `FinancialYears` (obj=401, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB W_:
+    - **کامپوننت** `FinancialYears~W_` (obj=890, render=529)
+      - data: step, isCreatingCompany
+      - methods: surveyFinished, createCompany, success, error
+      - v-model: step
+      - API: subscriptions/createCompany
+      - **کامپوننت** `FinancialYears~W_>SurveySteps` (obj=2423, render=1940)
+        - data: loading, questions, index, answers, skipped, advancing
+        - computed: current, isLast
+        - methods: toFa, start, selection, isSelected, isDisabled, save, success, choose, continueMultiple, forward, back, skipRest
+        - API: users/survey/questions/ | users/survey/answers/
+        - متون UI: برای اینکه سبحان را متناسب با کسب‌وکار شما آماده کنیم | fa-arrow-right |  قبلی  | رد شدن | fa-check |  ادامه 
+      - **کامپوننت** `FinancialYears~W_>Packages` (obj=156, render=552)
+        - data: billingCycle
+        - methods: selectPackage
+        - v-model: billingCycle
+        - متون UI: لیست قیمت سبحان | بر اساس نیاز خود بهترین بسته را انتخاب کنید.
+      - **کامپوننت** `FinancialYears~W_>Extensions` (obj=190, render=917)
+        - data: billingCycle, selectedExtensions
+        - methods: selectExtensions
+        - v-model: selectedExtensions
+        - متون UI: افزونه های سبحان | در این بخش، می‌توانید افزونه‌های مورد نیاز خود را انتخاب کنید. | مرحله بعد | به افزونه ای نیاز ندارم
+      - **کامپوننت** `FinancialYears~W_>CreateCompany` (obj=2292, render=7032)
+        - data: companyData, showAccountantDialog, showDaemiWarningDialog, acceptedDaemiWarning, invitations, warehouseSystems
+        - computed: currentYear, isDaemi, hasDaemiSystem, invitationCount
+        - methods: confirmDaemiSystem, cancelDaemiSystem, setDefaults, viewInvitations, getInvitations, success, continueToNextStep, createCompany, selectAccountant
+        - watch: handler
+        - فیلدها (labels): نام کسب و کار | نام سال مالی | سیستم انبار | شروع سال مالی | پایان سال مالی
+        - v-model: companyData.name | companyData.financialYear.name | companyData.financialYear.warehouse_system | companyData.financialYear.start | companyData.financialYear.end | showDaemiWarningDialog | showAccountantDialog
+        - API: users/invitations
+        - متون UI: تعریف کسب و کار |  لیست دعوت‌ها  | fa-user-plus | اطلاعات کسب و کار و سال مالی خود را تعریف کنید. |  ابرمالی سبحان امکان نگهداری موجودی کلا به روش ادواری و دائمی را دارد  |  در روش دائمی شما میتوانید بهای تمام شده کالا فروش رفته را به صورت لحظه ای مشاهده کنید  |  اما در روش ادواری تنها در پایان دوره مالی با بستن سال مالی بصورت خودکار محاسبه میشود  |  سیستم انبار تنها در زمان ایجاد کسب‌وکار قابل انتخاب است و پس از آن امکان تغییر آن وجود ندارد  | شروع به کار با سبحان | توجه: |  شماره تماس پشتیبانی: ۰۹۰۰۱۰۴۰۷۵۲  |  هشدار انتخاب سیستم انبار دائمی  |  سیستم انبار دائمی برای کسب‌وکارهایی مناسب است که با فرآیندهای انبارداری و حسابداری موجودی کالا آشنایی کافی دارند.  |  در این روش، موجودی کالا و بهای تمام‌شده به‌صورت لحظه‌ای محاسبه می‌شود و عملیات مالی و انباری به یکدیگر وابسته هستند.  |  در صورت استفاده نادرست ممکن است با موارد زیر مواجه شوید:  | مغایرت موجودی کالا | منفی شدن موجودی انبار | اختلال در بهای تمام‌شده کالا | مشکل در ویرایش یا حذف فاکتورهای قدیمی | تغییر در محاسبات مالی با ویرایش اسناد گذشته |  پس از ایجاد کسب‌وکار، امکان تغییر سیستم انبار از دائمی به ادواری یا بالعکس وجود ندارد.  |  بازگشت به ادواری  |  متوجه شدم و ادامه می‌دهم  |  حسابداری بلدی یا حسابدار داری؟  |  اگه نه، خیالت راحت! 
+  - TAB YR:
+    - **کامپوننت** `FinancialYears~YR` (obj=1126, render=6657)
+      - data: baseUrl, permissionBasename, items, cols, TYPES
+      - computed: title, exportBaseUrl, createUrl, updateUrl, deleteUrl, canSubmit, shenaseMeliRules
+      - methods: getData, getCompanies, success, getSerialized
+      - فیلدها (labels):  نوع کسب و کار |  * نام کسب و کار | لوگو | شناسه ملی | مدیر سیستم | کد اقتصادی | شماره ثبت |  تاریخ ثبت | تلفن 1 | تلفن 2 | فکس | ایمیل | کد پستی | وبسایت | کشور | آدرس 1 | آدرس 2 | توضیحات
+      - v-model: item.is_real | item.name | item.logo | item.shenase | item.superuser_name | item.eghtesadi_code | item.ceo_name | item.ceo_national_code | item.sabt_number | item.sabt_date | item.phone1 | item.phone2 | item.fax | item.email | item.postal_code | item.website | item.country | item.address1 | item.address2 | item.explanation
+      - API: companies/list
+      - متون UI: fa-check |  کسب و کار فعال  | fa-power-off |  فعال سازی 
+  - TAB QR:
+    - **کامپوننت** `FinancialYears~QR` (obj=1519, render=3877)
+      - data: baseUrl, permissionBasename, items, settingUpFinancialYearDialog, warehouseSystems, cols
+      - computed: title, exportBaseUrl, createUrl, updateUrl, deleteUrl
+      - methods: getItemTemplate, getData, getSerialized
+      - فیلدها (labels):  * نام | * سیستم انبار |  * شروع |  * پایان | توضیحات
+      - v-model: item.name | item.warehouse_system | item.start | item.end | item.explanation | settingUpFinancialYearDialog
+      - متون UI:  ابرمالی سبحان امکان نگهداری موجودی کلا به روش ادواری و دائمی را دارد  |  در روش دائمی شما میتوانید بهای تمام شده کالا فروش رفته را به صورت لحظه ای مشاهده کنید  |  اما در روش ادواری تنها در پایان دوره مالی با بستن سال مالی بصورت خودکار محاسبه میشود  | fa-check |  سال مالی فعال  | fa-power-off |  فعال سازی  |  تبریک !  |  شما برای اولین بار کسب و کار خود را راه اندازی کردید  |  برای شروع کار با سامانه اولین سال مالی خود را ثبت و فعال کنید  |  متوجه شدم 
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### ExportVerifiers — `exportVerifiers`
+
+- **کامپوننت** `ExportVerifiers` (obj=656, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB qI:
+    - **کامپوننت** `ExportVerifiers~qI` (obj=45, render=1642)
+      - v-model: row.value
+      - متون UI: ویرایش | ثبت
+  - TAB zI:
+    - **کامپوننت** `ExportVerifiers~zI` (obj=425, render=934)
+      - data: item, baseUrl, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels): عنوان | متن
+      - v-model: item.name | item.value
+  - TAB zI:
+    - **کامپوننت** `ExportVerifiers~zI` (obj=425, render=934)
+      - data: item, baseUrl, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels): عنوان | متن
+      - v-model: item.name | item.value
+  - TAB JI:
+    - **کامپوننت** `ExportVerifiers~JI` (obj=1242, render=1301)
+      - data: item, items, baseUrl, appendSlash, forms, cols
+      - computed: title, hasParent
+      - methods: getData, getVerifiers, success, setItem, getSerialized
+      - فیلدها (labels):  * فرم | نام |  * سمت
+      - v-model: item.form | item.name | item.post
+      - API: reports/exportVerifiers/
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### DefaultTexts — `defaultTexts/:usage`
+
+- **کامپوننت** `DefaultTexts` (obj=656, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB qI:
+    - **کامپوننت** `DefaultTexts~qI` (obj=45, render=1642)
+      - v-model: row.value
+      - متون UI: ویرایش | ثبت
+  - TAB zI:
+    - **کامپوننت** `DefaultTexts~zI` (obj=425, render=934)
+      - data: item, baseUrl, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels): عنوان | متن
+      - v-model: item.name | item.value
+  - TAB zI:
+    - **کامپوننت** `DefaultTexts~zI` (obj=425, render=934)
+      - data: item, baseUrl, cols
+      - computed: title, items
+      - methods: getData
+      - فیلدها (labels): عنوان | متن
+      - v-model: item.name | item.value
+  - TAB JI:
+    - **کامپوننت** `DefaultTexts~JI` (obj=1242, render=1301)
+      - data: item, items, baseUrl, appendSlash, forms, cols
+      - computed: title, hasParent
+      - methods: getData, getVerifiers, success, setItem, getSerialized
+      - فیلدها (labels):  * فرم | نام |  * سمت
+      - v-model: item.form | item.name | item.post
+      - API: reports/exportVerifiers/
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### AccountsBalanceReport — `balance/accounts`
+
+- **کامپوننت** `AccountsBalanceReport` (obj=956, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Mq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `AccountsBalanceReport~Mq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB Gq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `AccountsBalanceReport~Gq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB eN:
+      - computed: title, cols, url
+      - methods: getAccountLedgerQuery
+      - **کامپوننت** `AccountsBalanceReport~eN>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB mN:
+    - **کامپوننت** `AccountsBalanceReport~mN` (obj=725, render=516)
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - v-model: false
+        - data: tabs
+        - computed: selectedTab
+        - methods: to, changeRoute
+      - **کامپوننت** `AccountsBalanceReport~mN>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### AccountReviewBalance — `balance/review`
+
+- **کامپوننت** `AccountReviewBalance` (obj=956, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB Mq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `AccountReviewBalance~Mq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB Gq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `AccountReviewBalance~Gq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB eN:
+      - computed: title, cols, url
+      - methods: getAccountLedgerQuery
+      - **کامپوننت** `AccountReviewBalance~eN>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB mN:
+    - **کامپوننت** `AccountReviewBalance~mN` (obj=725, render=516)
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - v-model: false
+        - data: tabs
+        - computed: selectedTab
+        - methods: to, changeRoute
+      - **کامپوننت** `AccountReviewBalance~mN>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### JournalReport — `journal`
+
+- **کامپوننت** `JournalReport` (obj=944, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB mq:
+    - **کامپوننت** `JournalReport~mq` (obj=779, render=1218)
+      - data: url, filters, ACCOUNT_LEVELS, headers
+      - computed: title, textFilterKeys, permissionBasename, items
+      - methods: getData
+      - فیلدها (labels):  سطح حساب |  نوع
+      - v-model: filters.level | filters['type.name']
+  - TAB oq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `JournalReport~oq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB bq:
+    - **کامپوننت** `JournalReport~bq` (obj=1094, render=1940)
+      - data: bill, filters
+      - computed: title
+      - methods: setAccount
+      - watch: handler
+      - فیلدها (labels): حساب | احتساب مانده از قبل
+      - v-model: bill.account | filters.consider_previous_remain
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Cq:
+    - **کامپوننت** `JournalReport~Cq` (obj=3459, render=4609)
+      - data: month_items, apiData, ledger, filters, accountLevels
+      - computed: title, showAccountInTable, showFloatAccount
+      - methods: getFiltersTemplate, init, updateFloatAccountFilter
+      - watch: level
+      - فیلدها (labels): سطح حساب | حساب | شناور | تاریخ سند | شماره سند | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره | تا شماره
+      - v-model: ledger.level | ledger.account | ledger.floatAccount | filters.order_sanads_by | filters.sanad__date__gte | filters.sanad__date__lte | filters.sanad__code__gte | filters.sanad__code__lte
+      - متون UI: مرتب سازی بر اساس:
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Dq:
+    - **کامپوننت** `JournalReport~Dq` (obj=2976, render=2490)
+      - data: exportDialog, journal, filters, sortable, filterable, accountLevels
+      - computed: title, exportLinks, headers
+      - فیلدها (labels): سطح حساب
+      - v-model: journal.level | exportDialog
+      - متون UI:  دریافت خروجی دفاتر الکترونیکی  | خروجی دفاتر الکترونیکی |  چاپ  |  PDF  |  اکسل 
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### LedgerReport — `ledger/:level?`
+
+- **کامپوننت** `LedgerReport` (obj=944, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB mq:
+    - **کامپوننت** `LedgerReport~mq` (obj=779, render=1218)
+      - data: url, filters, ACCOUNT_LEVELS, headers
+      - computed: title, textFilterKeys, permissionBasename, items
+      - methods: getData
+      - فیلدها (labels):  سطح حساب |  نوع
+      - v-model: filters.level | filters['type.name']
+  - TAB oq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `LedgerReport~oq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB bq:
+    - **کامپوننت** `LedgerReport~bq` (obj=1094, render=1940)
+      - data: bill, filters
+      - computed: title
+      - methods: setAccount
+      - watch: handler
+      - فیلدها (labels): حساب | احتساب مانده از قبل
+      - v-model: bill.account | filters.consider_previous_remain
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Cq:
+    - **کامپوننت** `LedgerReport~Cq` (obj=3459, render=4609)
+      - data: month_items, apiData, ledger, filters, accountLevels
+      - computed: title, showAccountInTable, showFloatAccount
+      - methods: getFiltersTemplate, init, updateFloatAccountFilter
+      - watch: level
+      - فیلدها (labels): سطح حساب | حساب | شناور | تاریخ سند | شماره سند | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره | تا شماره
+      - v-model: ledger.level | ledger.account | ledger.floatAccount | filters.order_sanads_by | filters.sanad__date__gte | filters.sanad__date__lte | filters.sanad__code__gte | filters.sanad__code__lte
+      - متون UI: مرتب سازی بر اساس:
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Dq:
+    - **کامپوننت** `LedgerReport~Dq` (obj=2976, render=2490)
+      - data: exportDialog, journal, filters, sortable, filterable, accountLevels
+      - computed: title, exportLinks, headers
+      - فیلدها (labels): سطح حساب
+      - v-model: journal.level | exportDialog
+      - متون UI:  دریافت خروجی دفاتر الکترونیکی  | خروجی دفاتر الکترونیکی |  چاپ  |  PDF  |  اکسل 
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### NewBalanceSheet — `newBalanceSheet`
+
+- **کامپوننت** `NewBalanceSheet` (obj=1591, render=10683)
+  - data: d, filters, accountStatuses, accountLevels
+  - computed: _, title, queryParams
+  - methods: getData, success
+  - فیلدها (labels): سطح حساب | وضعیت حساب | در نظر نگرفتن سند بستن
+  - v-model: false | filters.level | filters.status | filters.from_date | filters.to_date | filters.skip_closing_sanads
+  - API: reports/newBalanceSheet
+  - متون UI: گزارش  | دارایی ها | دارایی های جاری | دارایی های غیر جاری | حقوق مالکانه و بدهی ها | بدهی های جاری | بدهی های غیر جاری | حقوق مالکانه | ندارد
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+
+
+### BalanceSheetReport — `balanceSheet/:detailed?`
+
+- **کامپوننت** `BalanceSheetReport` (obj=1293, render=8197)
+  - data: d, filters, accountStatuses, accountLevels
+  - computed: _, title
+  - methods: getData, success
+  - فیلدها (labels): سطح حساب | وضعیت حساب | در نظر نگرفتن سند بستن
+  - v-model: false | filters.level | filters.status | filters.from_date | filters.to_date | filters.skip_closing_sanads
+  - API: reports/newBalanceSheet
+  - متون UI: گزارش  | دارایی ها | دارایی های جاری | دارایی های غیر جاری | بدهی ها و حقوق صاحبان سهام | بدهی های جاری | بدهی های غیر جاری | حقوق صاحبان سهام | ندارد
+    - computed: tabs, selectedTab
+    - methods: to, changeRoute
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+
+
+### IncomeStatementReport — `incomeStatement/:detailed?`
+
+- **کامپوننت** `IncomeStatementReport` (obj=1845, render=6142)
+  - data: special_income, tax_amount, rows, filters, accountStatuses, accountLevels
+  - computed: special_income_after_tax, title, passed_filters
+  - methods: getData, success
+  - فیلدها (labels): سطح حساب | وضعیت حساب | در نظر نگرفتن سند بستن
+  - v-model: false | !isDialog | filters.level | filters.status | filters.from_date | filters.to_date | filters.skip_closing_sanads | tax_amount
+  - API: reports/newIncomeStatement
+  - متون UI: گزارش | ردیف | شرح | مبلغ | مبلغ مالیات عملکرد |  سود و زیان ویژه  | پس از کسر مالیات عملکرد | پس از کسر مالیات
+    - computed: selectedTab, tabs
+    - methods: to, changeRoute
+    - data: localValue, mask, isDirty, id
+    - methods: getValue, change, setToday
+    - watch: value
+
+
+### ContraryToNatureAccountsBalance — `contraryToNatureAccountsBalance`
+
+- **کامپوننت** `ContraryToNatureAccountsBalance` (obj=944, render=223)
+  - data: activeTab
+  - computed: tabs
+  - TAB mq:
+    - **کامپوننت** `ContraryToNatureAccountsBalance~mq` (obj=779, render=1218)
+      - data: url, filters, ACCOUNT_LEVELS, headers
+      - computed: title, textFilterKeys, permissionBasename, items
+      - methods: getData
+      - فیلدها (labels):  سطح حساب |  نوع
+      - v-model: filters.level | filters['type.name']
+  - TAB oq:
+      - data: datatableCols, defaultFilters, mobileCols
+      - computed: title
+      - methods: getAccountLedgerQuery, getSubAccountLedgerQuery
+      - **کامپوننت** `ContraryToNatureAccountsBalance~oq>Balance` (obj=6114, render=8792)
+        - data: month_items, sanadFilters, accountFilters, select_account_name, filters, showSum, allAccounts, items, debouncedGetData, debouncedFilterAccounts, accountLevels, specialAccounts, accountStatuses
+        - computed: balanceTypes, sum, hiddenCols, headers, additionalAppliedFilters
+        - methods: setFilters, clearReviewFilter, openLedger, updateFilters, setShowSum, hasSubAccount, getSubAccounts, getData, success, clearFilters, getFilters, refreshPage
+        - watch: url, handler, handler
+        - فیلدها (labels): نوع تراز | وضعیت حساب | نمایش حساب های خلاف ماهیت | سطح حساب | حساب های خاص | نمایش حساب های تفضیلی شناور | از کد حساب | تا کد حساب | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره سند | تا شماره سند
+        - v-model: filters.cols_count | filters.balance_status | filters.show_differences | !isPersonReport | filters.level | filters.account_type | !isXs | filters.show_float_accounts | filters.account__code__gte | filters.account__code__lte | filters.from_date | filters.to_date | !isXs && !isPersonReport | filters.from_code | filters.to_code
+        - متون UI:  بازگشت به گروه حساب ها  |  دریافت دوباره اطلاعات  | جمع کل
+  - TAB bq:
+    - **کامپوننت** `ContraryToNatureAccountsBalance~bq` (obj=1094, render=1940)
+      - data: bill, filters
+      - computed: title
+      - methods: setAccount
+      - watch: handler
+      - فیلدها (labels): حساب | احتساب مانده از قبل
+      - v-model: bill.account | filters.consider_previous_remain
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Cq:
+    - **کامپوننت** `ContraryToNatureAccountsBalance~Cq` (obj=3459, render=4609)
+      - data: month_items, apiData, ledger, filters, accountLevels
+      - computed: title, showAccountInTable, showFloatAccount
+      - methods: getFiltersTemplate, init, updateFloatAccountFilter
+      - watch: level
+      - فیلدها (labels): سطح حساب | حساب | شناور | تاریخ سند | شماره سند | از ماه | تا ماه | از تاریخ | تا تاریخ | از شماره | تا شماره
+      - v-model: ledger.level | ledger.account | ledger.floatAccount | filters.order_sanads_by | filters.sanad__date__gte | filters.sanad__date__lte | filters.sanad__code__gte | filters.sanad__code__lte
+      - متون UI: مرتب سازی بر اساس:
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+  - TAB Dq:
+    - **کامپوننت** `ContraryToNatureAccountsBalance~Dq` (obj=2976, render=2490)
+      - data: exportDialog, journal, filters, sortable, filterable, accountLevels
+      - computed: title, exportLinks, headers
+      - فیلدها (labels): سطح حساب
+      - v-model: journal.level | exportDialog
+      - متون UI:  دریافت خروجی دفاتر الکترونیکی  | خروجی دفاتر الکترونیکی |  چاپ  |  PDF  |  اکسل 
+        - data: apiData, localFilters, previousApiData
+        - computed: lastItem, previousLastItem, previousRemain, previousRemainType, pageSum
+        - methods: openSanad, getHeaders, to, getRelatedForm
+        - watch: handler
+        - متون UI: منقول از صفحه قبل | مانده از قبل | جمع این صفحه | جمع تا این صفحه
+    - data: internalActiveTab
+    - computed: filteredTabs
+    - watch: activeTab, internalActiveTab, $route
+
+
+### ReportList — `reportList`
+
+- **کامپوننت** `ReportList` (obj=3459, render=12737)
+  - data: ULTIMATE_TYPES, CALCULATE_TYPES, url, exportUrl, export_url, filters, export_filter, accept_dialog, un_accept_dialog, closeMenu, delete_dialog, warningDialog, workshop_personnels, workshop_personnel, ids, person_string, workshop_dialog, un_ultimate_dialog, list_of_pay, my_list, contract_row
+  - computed: headers, getAllPerson, getSomePerson, icon
+  - methods: to, printThis, goPay, printInsurance, printRowInsurance, printTaxCardex, printTaxWorkshop, printCardex, printRowCardex, goToList, closeMenuChange, goToListOfPay, toggle, reportTaxPerson
+  - فیلدها (labels): انتخاب پرسنل
+  - v-model: workshop_personnel | false | warningDialog
+  - API: payroll/paylist/simple/ | payroll/workshop/workshop_personnel/ | payroll/contract/row/
+  - متون UI:  لیست  |  بازگشت  | گزارشات مالیات |  فایل اطلاعات کارکنان جدید |  فایل اطلاعات ماهانه کارگران |  گزارش ماهانه مالیات | فایل اطلاعات کارکنان جدید برای مالیات  |  fa-check  |  در صورت وجود پرسنل جدید در ماه جاری از این گزینه استفاده نموده و پرسنل جدید مورد نظر را انتخاب کنید  |  انتخاب همه  |  fa-plus  |  همه پرسنل ها  |  تعداد پرسنل ها  |  پرسنلی انتخاب نشده  |  برای گزارش حداقل یک پرسنل نیاز است  |  تایید  | بستن  | گزارش  |  چاپ گزارش ماهانه مالیات  |  خروجی PDF گزارش ماهانه مالیات  |  خروجی اکسل گزارش ماهانه مالیات  | گزارشات بیمه |  کد کارگاه |  ردیف پیمان |  فایل اطلاعات ماهانه کارگاه
+
+
+### ReportListDetail — `:id`
+
+- **کامپوننت** `ReportListDetail` (obj=3459, render=12737)
+  - data: ULTIMATE_TYPES, CALCULATE_TYPES, url, exportUrl, export_url, filters, export_filter, accept_dialog, un_accept_dialog, closeMenu, delete_dialog, warningDialog, workshop_personnels, workshop_personnel, ids, person_string, workshop_dialog, un_ultimate_dialog, list_of_pay, my_list, contract_row
+  - computed: headers, getAllPerson, getSomePerson, icon
+  - methods: to, printThis, goPay, printInsurance, printRowInsurance, printTaxCardex, printTaxWorkshop, printCardex, printRowCardex, goToList, closeMenuChange, goToListOfPay, toggle, reportTaxPerson
+  - فیلدها (labels): انتخاب پرسنل
+  - v-model: workshop_personnel | false | warningDialog
+  - API: payroll/paylist/simple/ | payroll/workshop/workshop_personnel/ | payroll/contract/row/
+  - متون UI:  لیست  |  بازگشت  | گزارشات مالیات |  فایل اطلاعات کارکنان جدید |  فایل اطلاعات ماهانه کارگران |  گزارش ماهانه مالیات | فایل اطلاعات کارکنان جدید برای مالیات  |  fa-check  |  در صورت وجود پرسنل جدید در ماه جاری از این گزینه استفاده نموده و پرسنل جدید مورد نظر را انتخاب کنید  |  انتخاب همه  |  fa-plus  |  همه پرسنل ها  |  تعداد پرسنل ها  |  پرسنلی انتخاب نشده  |  برای گزارش حداقل یک پرسنل نیاز است  |  تایید  | بستن  | گزارش  |  چاپ گزارش ماهانه مالیات  |  خروجی PDF گزارش ماهانه مالیات  |  خروجی اکسل گزارش ماهانه مالیات  | گزارشات بیمه |  کد کارگاه |  ردیف پیمان |  فایل اطلاعات ماهانه کارگاه
+
+
+### Reports — `/report`
+
+- **کامپوننت** `Reports` (obj=2654, render=277)
+  - data: notificationDialog, notification, shownNotificationIds, notificationShowTimeout, notificationsStopped, notificationsReady, notificationCheckInterval, notificationRequestInFlight, dialog
+  - methods: refreshSubscription, showWizard, showNextNotification, startNotificationCheck, getUserNotification, success, error, onSetup
+  - API: users/currentUserNotification/
+  - **کامپوننت** `Reports>NotificationDialog` (obj=1307, render=1793)
+    - data: pendingStatusIds
+    - methods: changeStatus, error, success, onDialogInput, closeDetailDialog
+    - API: users/notifications/changeStatus
+    - متون UI: ساخته شده در | توسط | در کسب و کار | fa-check-double |  خوانده شد 

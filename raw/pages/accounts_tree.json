@@ -1,0 +1,98 @@
+{
+ "url": "https://app.sobhan.cloud/panel/accounts/tree",
+ "title": "تعریف سرفصل حساب > گروه",
+ "labels": [
+  {
+   "label": "جستجو",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": true,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "حساب فعال",
+   "type": "checkbox",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "باز کردن تمام درخت حساب",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "گروه",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "کل",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "معین",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "تفصیلی",
+   "icon": false,
+   "disabled": true
+  },
+  {
+   "text": "ثبت",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت و صدور جدید",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "تعریف سرفصل حساب",
+  "تعریف حساب اشخاص و جاری شرکا",
+  "تعریف حساب های خزانه",
+  "تعریف حساب شناور",
+  "نمودار درختی حساب ها"
+ ],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

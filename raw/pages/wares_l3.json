@@ -1,0 +1,330 @@
+{
+ "url": "https://app.sobhan.cloud/panel/wares/3",
+ "title": "کالا",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* دسته بندی کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "کد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "* نام",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ایران کد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "واحد کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ عادی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ عمده",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نرخ همکار",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نحوه ارسال به مودیان",
+   "type": "text",
+   "required": false,
+   "value": "انتخاب از لیست کالا های سامانه مودیان",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نام کالا در سامانه مودیان",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نوع کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "شناسه کالا در سامانه مودیان",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "نرخ مالیات ارزش افزوده کالا",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "شرح شناسه کالا یا خدمت",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "موجودی کالای منفی",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "* نوع قیمت گذاری",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "label": "* انبار پیشفرض",
+   "type": "text",
+   "required": false,
+   "value": "انبار مرکزی",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "بارکد",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حداقل فروش",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حداکثر فروش",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حداقل موجودی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حداکثر موجودی",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "توضیحات",
+   "type": "textarea",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "فعال",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* دسته بندی کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "واحد کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نحوه ارسال به مودیان",
+   "value": "انتخاب از لیست کالا های سامانه مودیان",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نام کالا در سامانه مودیان",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نوع کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "شناسه کالا در سامانه مودیان",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نرخ مالیات ارزش افزوده کالا",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* نوع قیمت گذاری",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "* انبار پیشفرض",
+   "value": "انبار مرکزی",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "ماهیت کالا",
+  "گروه کالا",
+  "دسته بندی کالا",
+  "کالا",
+  "ثبت",
+  "ثبت و صدور جدید",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "تعریف محصولات",
+  "ورود کالا با اکسل",
+  "نمودار درختی کالا",
+  "انواع نرخ های فروش",
+  "مدیریت گروهی کالا ها",
+  "لیست واحد شمارش کالا"
+ ],
+ "tableCols": [
+  "کد",
+  "نام",
+  "قیمت",
+  "فعال"
+ ],
+ "cards": [
+  "تعریف > کالا ماهیت کالا گروه کالا دسته بندی کالا کالا",
+  "* واحد و قیمت فروش",
+  "اطلاعات مربوط به سامانه مودیان"
+ ],
+ "messages": [
+  "اختیاری؛ این شرح همراه با ردیف کالا یا خدمت در صورتحساب مودیان ارسال می‌شود."
+ ]
+}

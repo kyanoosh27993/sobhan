@@ -1,0 +1,92 @@
+{
+ "url": "https://app.sobhan.cloud/report/lists/adjustments/ia",
+ "title": "لیست رسید های تعدیل انبار",
+ "headings": [],
+ "fields": [
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [
+  "ثبت رسید تعدیل انبار",
+  "لیست رسید تعدیل انبار",
+  "ثبت حواله تعدیل انبار",
+  "لیست حواله تعدیل انبار"
+ ],
+ "tableCols": [
+  "check_box_outline_blank",
+  "شماره",
+  "تاریخ",
+  "از انبارگردانی",
+  "توضیحات",
+  "جزئیات"
+ ],
+ "cards": [
+  "لیست رسید های تعدیل انبار"
+ ],
+ "messages": []
+}

@@ -1,0 +1,99 @@
+{
+ "url": "https://app.sobhan.cloud/report/inventory/ware/detailed",
+ "title": "کاردکس کالا",
+ "labels": [
+  {
+   "label": "نام کالا",
+   "type": "wares",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "کد کالا",
+   "type": "wares",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "واحد",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": true,
+   "readonly": false
+  },
+  {
+   "label": "انبار",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "نمایش فی مرکب",
+   "type": "checkbox",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "نمایش انبار",
+   "type": "checkbox",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "مرتب سازی کاردکس کالا",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "کاردکس کالا",
+  "کاردکس همه کالا ها",
+  "گزارش خرید",
+  "گزارش فروش",
+  "گزارش ویزیتور",
+  "گزارش مطالبات پخش",
+  "گزارش سود کالا و خدمات",
+  "کاردکس انبار",
+  "کاردکس انبار همه کالا ها"
+ ],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

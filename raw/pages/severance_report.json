@@ -1,0 +1,88 @@
+{
+ "url": "https://app.sobhan.cloud/panel/severancePayReport",
+ "title": "ابر مالی سبحان",
+ "headings": [],
+ "fields": [
+  {
+   "label": "کارگاه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "نوع",
+   "type": "text",
+   "required": false,
+   "value": " ماهانه قطعی",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "سال",
+   "type": "text",
+   "required": false,
+   "value": "1405",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": true
+  },
+  {
+   "label": "انتخاب ماه",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": true
+  },
+  {
+   "kind": "select",
+   "label": "کارگاه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "نوع",
+   "value": " ماهانه قطعی",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "سال",
+   "value": "1405",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "انتخاب ماه",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "گزارش"
+ ],
+ "tabs": [],
+ "tableCols": [
+  "check_box_outline_blank",
+  "کارگاه",
+  "ماه"
+ ],
+ "cards": [],
+ "messages": []
+}

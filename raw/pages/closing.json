@@ -1,0 +1,83 @@
+{
+ "url": "https://app.sobhan.cloud/panel/closing",
+ "title": "عملیات بستن و انتقال",
+ "headings": [],
+ "fields": [
+  {
+   "label": "* سال مالی جدید",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "حساب ها",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "کالا ها",
+   "type": "checkbox",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "ردیف در صفحه:",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "* سال مالی جدید",
+   "value": "",
+   "options": []
+  },
+  {
+   "kind": "select",
+   "label": "ردیف در صفحه:",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی",
+  "لغو بستن سال مالی جاری",
+  "دائمی",
+  "ادواری",
+  "مشاهده صورت سود و زیان",
+  "مشاهده ترازنامه",
+  "بستن و انتقال",
+  "انتقال",
+  "last_page",
+  "chevron_right",
+  "chevron_left",
+  "first_page"
+ ],
+ "tabs": [],
+ "tableCols": [
+  "عملیات",
+  "کاربر",
+  "تاریخ",
+  "سال مالی مقصد"
+ ],
+ "cards": [
+  "عملیات بستن و انتقال لغو بستن سال مالی جاری"
+ ],
+ "messages": []
+}

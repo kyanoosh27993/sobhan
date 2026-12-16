@@ -1,0 +1,76 @@
+{
+ "url": "https://app.sobhan.cloud/panel/support/new",
+ "title": "ثبت تیکت جدید",
+ "labels": [
+  {
+   "label": "نوع درخواست",
+   "type": "text",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": true
+  },
+  {
+   "label": "عنوان",
+   "type": "text",
+   "required": false,
+   "maxlength": "150",
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "شرح مشکل",
+   "type": "textarea",
+   "required": false,
+   "maxlength": "5000",
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  },
+  {
+   "label": "",
+   "type": "file",
+   "required": false,
+   "maxlength": null,
+   "value": "",
+   "disabled": false,
+   "readonly": false
+  }
+ ],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "arrow_forward",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "ثبت تیکت",
+   "icon": false,
+   "disabled": true
+  }
+ ],
+ "tabs": [],
+ "alerts": [],
+ "tableCols": [],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

@@ -1,0 +1,44 @@
+{
+ "url": "https://app.sobhan.cloud/panel/warehouseHome",
+ "title": "داشبورد انبارداری",
+ "labels": [],
+ "buttons": [
+  {
+   "text": "راهکار",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "1405",
+   "icon": false,
+   "disabled": false
+  },
+  {
+   "text": "دسترسی سریع",
+   "icon": false,
+   "disabled": false
+  }
+ ],
+ "tabs": [
+  "داشبورد حسابداری",
+  "داشبورد خزانه داری",
+  "داشبورد بازرگانی",
+  "داشبورد انبارداری",
+  "داشبورد حقوق و دستمزد",
+  "داشبورد گزارش"
+ ],
+ "alerts": [
+  "خطایی در سرور رخ داده است. لطفاً کمی بعد تلاش کنید یا با پشتیبانی تماس بگیرید."
+ ],
+ "tableCols": [
+  "نام کالا",
+  "نقطه سفارش",
+  "موجودی فعلی",
+  "نام کالا",
+  "موجودی فعلی"
+ ],
+ "selectOptions": {},
+ "checkboxes": [],
+ "dialogs": [],
+ "breadcrumbs": []
+}

@@ -1,0 +1,43 @@
+{
+ "url": "https://app.sobhan.cloud/panel/moadian/config",
+ "title": "اتصال به مودیان",
+ "headings": [],
+ "fields": [
+  {
+   "label": "نام کاربری کیسان",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  },
+  {
+   "label": "کلمه عبور کیسان",
+   "type": "password",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": false,
+   "disabled": false
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی"
+ ],
+ "tabs": [
+  "اتصال به مودیان",
+  "ثبت فاکتور",
+  "لیست فاکتور های ثبت شده"
+ ],
+ "tableCols": [],
+ "cards": [],
+ "messages": [
+  "info نام کاربری و کلمه عبور را طبق اطلاعات وب‌سرویس کیسان وارد کنید.",
+  "نام کاربری را وارد کنید.",
+  "کلمه عبور را وارد کنید."
+ ]
+}

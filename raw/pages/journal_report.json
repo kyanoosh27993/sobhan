@@ -1,0 +1,40 @@
+{
+ "url": "https://app.sobhan.cloud/report/journal",
+ "title": "دفتر روزنامه",
+ "headings": [],
+ "fields": [
+  {
+   "label": "سطح حساب",
+   "type": "text",
+   "required": false,
+   "value": "",
+   "placeholder": "",
+   "readonly": true,
+   "disabled": false
+  },
+  {
+   "kind": "select",
+   "label": "سطح حساب",
+   "value": "",
+   "options": []
+  }
+ ],
+ "buttons": [
+  "راهکار",
+  "1405",
+  "دسترسی سریع",
+  "پشتیبانی"
+ ],
+ "tabs": [
+  "گزارش کدینگ حساب ها",
+  "گزارش حساب های خلاف ماهیت",
+  "صورت حساب تفصیلی",
+  "گردش حساب",
+  "دفتر روزنامه"
+ ],
+ "tableCols": [],
+ "cards": [
+  "دفتر روزنامه"
+ ],
+ "messages": []
+}

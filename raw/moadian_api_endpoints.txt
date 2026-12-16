@@ -1,0 +1,18 @@
+moadian/config
+moadian/factorDetail/:id
+moadian/factors
+moadian/keysan/invoiceSubjectStatus/
+moadian/keysan/reconcileFactors/
+moadian/keysan/updateFactor/
+moadian/submit# افزوده‌های تحلیل سورس (session 2):
+# GET  moadian/keysan/config/                 -> {id?, username, password}
+# POST moadian/keysan/config/                 -> {username, password}
+# GET  reports/lists/factors?type=sale&is_pre_factor=false&is_defined=true&is_moadian_back_factor=false
+# POST moadian/keysan/submitFactors/          -> {factors:[id], invoice_type:1|2, peyment_type:1|2} => {factorId:{success,message}}
+# POST moadian/keysan/reconcileFactors/       -> {factors:[id], subject?} => {factorId:{success,state,message}}
+# GET  moadian/keysan/factors/                -> لیست ثبت‌شده‌ها
+# GET  moadian/keysan/factor/{id}/            -> جزئیات صورتحساب (+invoiceItems)
+# GET  moadian/keysan/referencefactors/{id}/  -> صورتحساب‌های مرجع (اصلاحی)
+# POST moadian/keysan/revoke/factor/          -> {factorId} (ابطال)
+# دسترسی‌ها: perm keysan_company / keysan_factor، افزونه MOADIAN
+# وضعیت‌ها: StatusCode=14 (درج در کارپوشه، قابل ابطال)؛ موضوع: 0 ارسال نشده،1 اصلی،2 اصلاحی،3 ابطالی،4 برگشت از فروش

@@ -1,0 +1,882 @@
+[
+ {
+  "app": "users",
+  "name": "role",
+  "label": "نقش ها",
+  "extension": null,
+  "modelKey": "users.role",
+  "ownModelKey": "users.role.own",
+  "otherModelKey": "users.role.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "users",
+  "name": "user",
+  "label": "کاربران",
+  "extension": null,
+  "modelKey": "users.user",
+  "ownModelKey": "users.user.own",
+  "otherModelKey": "users.user.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "companies",
+  "name": "userInvitation",
+  "label": "دعوت نامه",
+  "extension": null,
+  "modelKey": "companies.userInvitation",
+  "ownModelKey": "companies.userInvitation.own",
+  "otherModelKey": "companies.userInvitation.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "users",
+  "name": "notification",
+  "label": "اعلان",
+  "extension": null,
+  "modelKey": "users.notification",
+  "ownModelKey": "users.notification.own",
+  "otherModelKey": "users.notification.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "users",
+  "name": "city",
+  "label": "شهر ها",
+  "extension": null,
+  "modelKey": "users.city",
+  "ownModelKey": "users.city.own",
+  "otherModelKey": "users.city.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "companies",
+  "name": "company",
+  "label": "کسب و کار ها",
+  "extension": null,
+  "modelKey": "companies.company",
+  "ownModelKey": "companies.company.own",
+  "otherModelKey": "companies.company.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "companies",
+  "name": "financialYear",
+  "label": "سال های مالی",
+  "extension": null,
+  "modelKey": "companies.financialYear",
+  "ownModelKey": "companies.financialYear.own",
+  "otherModelKey": "companies.financialYear.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "subscription",
+  "name": "plan",
+  "label": "اشتراک",
+  "extension": null,
+  "modelKey": "subscription.plan",
+  "ownModelKey": "subscription.plan.own",
+  "otherModelKey": "subscription.plan.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "accounts",
+  "name": "floatAccountGroup",
+  "label": "گروه حساب شناور",
+  "extension": null,
+  "modelKey": "accounts.floatAccountGroup",
+  "ownModelKey": "accounts.floatAccountGroup.own",
+  "otherModelKey": "accounts.floatAccountGroup.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "accounts",
+  "name": "floatAccount",
+  "label": "حساب شناور",
+  "extension": null,
+  "modelKey": "accounts.floatAccount",
+  "ownModelKey": "accounts.floatAccount.own",
+  "otherModelKey": "accounts.floatAccount.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "accounts",
+  "name": "account0",
+  "label": "گروه حساب",
+  "extension": null,
+  "modelKey": "accounts.account0",
+  "ownModelKey": "accounts.account0.own",
+  "otherModelKey": "accounts.account0.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "accounts",
+  "name": "account1",
+  "label": "حساب کل",
+  "extension": null,
+  "modelKey": "accounts.account1",
+  "ownModelKey": "accounts.account1.own",
+  "otherModelKey": "accounts.account1.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "accounts",
+  "name": "account2",
+  "label": "حساب معین",
+  "extension": null,
+  "modelKey": "accounts.account2",
+  "ownModelKey": "accounts.account2.own",
+  "otherModelKey": "accounts.account2.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "accounts",
+  "name": "account3",
+  "label": "حساب تفصیلی",
+  "extension": null,
+  "modelKey": "accounts.account3",
+  "ownModelKey": "accounts.account3.own",
+  "otherModelKey": "accounts.account3.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "accounts",
+  "name": "account",
+  "label": "مشاهده حساب ها",
+  "extension": null,
+  "modelKey": "accounts.account",
+  "ownModelKey": "accounts.account.own",
+  "otherModelKey": "accounts.account.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "accounts",
+  "name": "defaultAccount",
+  "label": "حساب های پیشفرض",
+  "extension": null,
+  "modelKey": "accounts.defaultAccount",
+  "ownModelKey": "accounts.defaultAccount.own",
+  "otherModelKey": "accounts.defaultAccount.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "wares",
+  "name": "unit",
+  "label": "واحد ها",
+  "extension": null,
+  "modelKey": "wares.unit",
+  "ownModelKey": "wares.unit.own",
+  "otherModelKey": "wares.unit.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "wares",
+  "name": "warehouse",
+  "label": "انبار ها",
+  "extension": null,
+  "modelKey": "wares.warehouse",
+  "ownModelKey": "wares.warehouse.own",
+  "otherModelKey": "wares.warehouse.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "wares",
+  "name": "inventory_clerk",
+  "label": "انبارگردان",
+  "extension": null,
+  "modelKey": "wares.inventory_clerk",
+  "ownModelKey": "wares.inventory_clerk.own",
+  "otherModelKey": "wares.inventory_clerk.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "wares",
+  "name": "ware",
+  "label": "کالا و سطوح کالا",
+  "extension": null,
+  "modelKey": "wares.ware",
+  "ownModelKey": "wares.ware.own",
+  "otherModelKey": "wares.ware.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "wares",
+  "name": "salePriceType",
+  "label": "انواع نرخ های فروش",
+  "extension": null,
+  "modelKey": "wares.salePriceType",
+  "ownModelKey": "wares.salePriceType.own",
+  "otherModelKey": "wares.salePriceType.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "wares",
+  "name": "salePrice",
+  "label": "نرخ های فروش",
+  "extension": null,
+  "modelKey": "wares.salePrice",
+  "ownModelKey": "wares.salePrice.own",
+  "otherModelKey": "wares.salePrice.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "wares",
+  "name": "salePriceChange",
+  "label": "تغییرات نرخ های فروش",
+  "extension": null,
+  "modelKey": "wares.salePriceChange",
+  "ownModelKey": "wares.salePriceChange.own",
+  "otherModelKey": "wares.salePriceChange.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "sanads",
+  "name": "sanad",
+  "label": "اسناد",
+  "extension": null,
+  "modelKey": "sanads.sanad",
+  "ownModelKey": "sanads.sanad.own",
+  "otherModelKey": "sanads.sanad.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "sanads",
+  "name": "openingBalance",
+  "label": "مانده اول دوره",
+  "extension": null,
+  "modelKey": "sanads.openingBalance",
+  "ownModelKey": "sanads.openingBalance.own",
+  "otherModelKey": "sanads.openingBalance.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "accounts",
+  "name": "shareholder",
+  "label": "شرکا و سهام‌داران",
+  "extension": null,
+  "modelKey": "accounts.shareholder",
+  "ownModelKey": "accounts.shareholder.own",
+  "otherModelKey": "accounts.shareholder.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "transactions",
+  "name": "receiveTransaction",
+  "label": "دریافت",
+  "extension": null,
+  "modelKey": "transactions.receiveTransaction",
+  "ownModelKey": "transactions.receiveTransaction.own",
+  "otherModelKey": "transactions.receiveTransaction.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "transactions",
+  "name": "paymentTransaction",
+  "label": "پرداخت",
+  "extension": null,
+  "modelKey": "transactions.paymentTransaction",
+  "ownModelKey": "transactions.paymentTransaction.own",
+  "otherModelKey": "transactions.paymentTransaction.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "transactions",
+  "name": "bankTransferTransaction",
+  "label": "پرداخت بین بانک ها",
+  "extension": null,
+  "modelKey": "transactions.bankTransferTransaction",
+  "ownModelKey": "transactions.bankTransferTransaction.own",
+  "otherModelKey": "transactions.bankTransferTransaction.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "transactions",
+  "name": "receivedGuaranteeTransaction",
+  "label": "اسناد ضمانتی دریافتی",
+  "extension": null,
+  "modelKey": "transactions.receivedGuaranteeTransaction",
+  "ownModelKey": "transactions.receivedGuaranteeTransaction.own",
+  "otherModelKey": "transactions.receivedGuaranteeTransaction.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "transactions",
+  "name": "paymentGuaranteeTransaction",
+  "label": "اسناد ضمانتی پرداختی",
+  "extension": null,
+  "modelKey": "transactions.paymentGuaranteeTransaction",
+  "ownModelKey": "transactions.paymentGuaranteeTransaction.own",
+  "otherModelKey": "transactions.paymentGuaranteeTransaction.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "transactions",
+  "name": "bankingOperation",
+  "label": "عملیات های بانکی",
+  "extension": null,
+  "modelKey": "transactions.bankingOperation",
+  "ownModelKey": "transactions.bankingOperation.own",
+  "otherModelKey": "transactions.bankingOperation.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "transactions",
+  "name": "imprestTransaction",
+  "label": "پرداخت تنخواه",
+  "extension": null,
+  "modelKey": "transactions.imprestTransaction",
+  "ownModelKey": "transactions.imprestTransaction.own",
+  "otherModelKey": "transactions.imprestTransaction.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "imprests",
+  "name": "imprestSettlement",
+  "label": "تسویه تنخواه",
+  "extension": null,
+  "modelKey": "imprests.imprestSettlement",
+  "ownModelKey": "imprests.imprestSettlement.own",
+  "otherModelKey": "imprests.imprestSettlement.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "cheques",
+  "name": "chequebook",
+  "label": "دسته چک",
+  "extension": null,
+  "modelKey": "cheques.chequebook",
+  "ownModelKey": "cheques.chequebook.own",
+  "otherModelKey": "cheques.chequebook.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "cheques",
+  "name": "receivedCheque",
+  "label": "چک دریافتنی",
+  "extension": null,
+  "modelKey": "cheques.receivedCheque",
+  "ownModelKey": "cheques.receivedCheque.own",
+  "otherModelKey": "cheques.receivedCheque.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "cheques",
+  "name": "paidCheque",
+  "label": "چک پرداختنی",
+  "extension": null,
+  "modelKey": "cheques.paidCheque",
+  "ownModelKey": "cheques.paidCheque.own",
+  "otherModelKey": "cheques.paidCheque.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "expense",
+  "label": "هزینه های فاکتور",
+  "extension": null,
+  "modelKey": "factors.expense",
+  "ownModelKey": "factors.expense.own",
+  "otherModelKey": "factors.expense.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "receipt",
+  "label": "رسید",
+  "extension": null,
+  "modelKey": "factors.receipt",
+  "ownModelKey": "factors.receipt.own",
+  "otherModelKey": "factors.receipt.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "remittance",
+  "label": "حواله",
+  "extension": null,
+  "modelKey": "factors.remittance",
+  "ownModelKey": "factors.remittance.own",
+  "otherModelKey": "factors.remittance.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "buyPreFactor",
+  "label": "پیش فاکتور خرید",
+  "extension": null,
+  "modelKey": "factors.buyPreFactor",
+  "ownModelKey": "factors.buyPreFactor.own",
+  "otherModelKey": "factors.buyPreFactor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "salePreFactor",
+  "label": "پیش فاکتور فروش",
+  "extension": null,
+  "modelKey": "factors.salePreFactor",
+  "ownModelKey": "factors.salePreFactor.own",
+  "otherModelKey": "factors.salePreFactor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "buyFactor",
+  "label": "فاکتور خرید",
+  "extension": null,
+  "modelKey": "factors.buyFactor",
+  "ownModelKey": "factors.buyFactor.own",
+  "otherModelKey": "factors.buyFactor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "saleFactor",
+  "label": "فاکتور فروش",
+  "extension": null,
+  "modelKey": "factors.saleFactor",
+  "ownModelKey": "factors.saleFactor.own",
+  "otherModelKey": "factors.saleFactor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "backFromBuyFactor",
+  "label": "فاکتور برگشت از خرید",
+  "extension": null,
+  "modelKey": "factors.backFromBuyFactor",
+  "ownModelKey": "factors.backFromBuyFactor.own",
+  "otherModelKey": "factors.backFromBuyFactor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "backFromSaleFactor",
+  "label": "فاکتور برگشت از فروش",
+  "extension": null,
+  "modelKey": "factors.backFromSaleFactor",
+  "ownModelKey": "factors.backFromSaleFactor.own",
+  "otherModelKey": "factors.backFromSaleFactor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "firstPeriodInventory",
+  "label": "موجودی اول دوره",
+  "extension": null,
+  "modelKey": "factors.firstPeriodInventory",
+  "ownModelKey": "factors.firstPeriodInventory.own",
+  "otherModelKey": "factors.firstPeriodInventory.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "factors",
+  "name": "consumptionWareFactor",
+  "label": "حواله کالای مصرفی",
+  "extension": null,
+  "modelKey": "factors.consumptionWareFactor",
+  "ownModelKey": "factors.consumptionWareFactor.own",
+  "otherModelKey": "factors.consumptionWareFactor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "transfer",
+  "label": "انتقال",
+  "extension": null,
+  "modelKey": "factors.transfer",
+  "ownModelKey": "factors.transfer.own",
+  "otherModelKey": "factors.transfer.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "warehouseHandling",
+  "label": "انبارگردانی",
+  "extension": null,
+  "modelKey": "factors.warehouseHandling",
+  "ownModelKey": "factors.warehouseHandling.own",
+  "otherModelKey": "factors.warehouseHandling.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "inputAdjustment",
+  "label": "رسید تعدیل انبار",
+  "extension": null,
+  "modelKey": "factors.inputAdjustment",
+  "ownModelKey": "factors.inputAdjustment.own",
+  "otherModelKey": "factors.inputAdjustment.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "factors",
+  "name": "outputAdjustment",
+  "label": "حواله تعدیل انبار",
+  "extension": null,
+  "modelKey": "factors.outputAdjustment",
+  "ownModelKey": "factors.outputAdjustment.own",
+  "otherModelKey": "factors.outputAdjustment.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "reports",
+  "name": "reports",
+  "label": "گزارش ها",
+  "extension": null,
+  "modelKey": "reports.reports",
+  "ownModelKey": "reports.reports.own",
+  "otherModelKey": "reports.reports.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "reports",
+  "name": "exportVerifier",
+  "label": "تایید کنندگان خروجی",
+  "extension": null,
+  "modelKey": "reports.exportVerifier",
+  "ownModelKey": "reports.exportVerifier.own",
+  "otherModelKey": "reports.exportVerifier.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "home",
+  "name": "option",
+  "label": "تنظیمات",
+  "extension": null,
+  "modelKey": "home.option",
+  "ownModelKey": "home.option.own",
+  "otherModelKey": "home.option.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "home",
+  "name": "defaultText",
+  "label": "پی نوشت های فاکتور",
+  "extension": null,
+  "modelKey": "home.defaultText",
+  "ownModelKey": "home.defaultText.own",
+  "otherModelKey": "home.defaultText.other",
+  "shortcutPerms": false
+ },
+ {
+  "app": "dashtbashi",
+  "name": "driver",
+  "label": "راننده",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.driver",
+  "ownModelKey": "dashtbashi.driver.own",
+  "otherModelKey": "dashtbashi.driver.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "car",
+  "label": "ماشین",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.car",
+  "ownModelKey": "dashtbashi.car.own",
+  "otherModelKey": "dashtbashi.car.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "driving",
+  "label": "انتصاب راننده به ماشین",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.driving",
+  "ownModelKey": "dashtbashi.driving.own",
+  "otherModelKey": "dashtbashi.driving.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "association",
+  "label": "انجمن",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.association",
+  "ownModelKey": "dashtbashi.association.own",
+  "otherModelKey": "dashtbashi.association.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "remittance",
+  "label": "حواله حمل و نقل",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.remittance",
+  "ownModelKey": "dashtbashi.remittance.own",
+  "otherModelKey": "dashtbashi.remittance.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "ladingBillSeries",
+  "label": "سری بارگیری",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.ladingBillSeries",
+  "ownModelKey": "dashtbashi.ladingBillSeries.own",
+  "otherModelKey": "dashtbashi.ladingBillSeries.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "ladingBillNumber",
+  "label": "کد بارگیری",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.ladingBillNumber",
+  "ownModelKey": "dashtbashi.ladingBillNumber.own",
+  "otherModelKey": "dashtbashi.ladingBillNumber.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "lading",
+  "label": "بارگیری",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.lading",
+  "ownModelKey": "dashtbashi.lading.own",
+  "otherModelKey": "dashtbashi.lading.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "oilCompanyLading",
+  "label": "بارگیری شرکت نفت",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.oilCompanyLading",
+  "ownModelKey": "dashtbashi.oilCompanyLading.own",
+  "otherModelKey": "dashtbashi.oilCompanyLading.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "dashtbashi",
+  "name": "otherDriverPayment",
+  "label": "پرداخت رانندگان متفرقه",
+  "extension": "dashtbashi",
+  "modelKey": "dashtbashi.otherDriverPayment",
+  "ownModelKey": "dashtbashi.otherDriverPayment.own",
+  "otherModelKey": "dashtbashi.otherDriverPayment.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "workshop",
+  "label": "کارگاه",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.workshop",
+  "ownModelKey": "payroll.workshop.own",
+  "otherModelKey": "payroll.workshop.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "contract_row",
+  "label": "ردیف پیمان",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.contract_row",
+  "ownModelKey": "payroll.contract_row.own",
+  "otherModelKey": "payroll.contract_row.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "adjustment",
+  "label": "تعدیل ردیف پیمان",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.adjustment",
+  "ownModelKey": "payroll.adjustment.own",
+  "otherModelKey": "payroll.adjustment.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "personnel",
+  "label": "پرسنل",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.personnel",
+  "ownModelKey": "payroll.personnel.own",
+  "otherModelKey": "payroll.personnel.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "personnel_family",
+  "label": "خانواده پرسنل",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.personnel_family",
+  "ownModelKey": "payroll.personnel_family.own",
+  "otherModelKey": "payroll.personnel_family.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "workshop_personnel",
+  "label": "پرسنل کارگاه",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.workshop_personnel",
+  "ownModelKey": "payroll.workshop_personnel.own",
+  "otherModelKey": "payroll.workshop_personnel.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "contract",
+  "label": "قرارداد",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.contract",
+  "ownModelKey": "payroll.contract.own",
+  "otherModelKey": "payroll.contract.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "hr_letter",
+  "label": "حکم کار گزینی",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.hr_letter",
+  "ownModelKey": "payroll.hr_letter.own",
+  "otherModelKey": "payroll.hr_letter.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "loan",
+  "label": "وام",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.loan",
+  "ownModelKey": "payroll.loan.own",
+  "otherModelKey": "payroll.loan.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "deductions",
+  "label": "کسورات اختیاری",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.deductions",
+  "ownModelKey": "payroll.deductions.own",
+  "otherModelKey": "payroll.deductions.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "leave_or_absence",
+  "label": "مرخصی و غیبت",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.leave_or_absence",
+  "ownModelKey": "payroll.leave_or_absence.own",
+  "otherModelKey": "payroll.leave_or_absence.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "mission",
+  "label": "ماموریت",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.mission",
+  "ownModelKey": "payroll.mission.own",
+  "otherModelKey": "payroll.mission.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "list_of_pay",
+  "label": "حقوق و دستمزد",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.list_of_pay",
+  "ownModelKey": "payroll.list_of_pay.own",
+  "otherModelKey": "payroll.list_of_pay.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "payroll",
+  "name": "list_of_pay_item",
+  "label": "حقوق و دستمزد جزییات",
+  "extension": "PAYROLL",
+  "modelKey": "payroll.list_of_pay_item",
+  "ownModelKey": "payroll.list_of_pay_item.own",
+  "otherModelKey": "payroll.list_of_pay_item.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "distributions",
+  "name": "path",
+  "label": "مسیر ها",
+  "extension": "distribution",
+  "modelKey": "distributions.path",
+  "ownModelKey": "distributions.path.own",
+  "otherModelKey": "distributions.path.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "distributions",
+  "name": "car",
+  "label": "ماشین",
+  "extension": "distribution",
+  "modelKey": "distributions.car",
+  "ownModelKey": "distributions.car.own",
+  "otherModelKey": "distributions.car.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "distributions",
+  "name": "visitor",
+  "label": "ویزیتور ها",
+  "extension": "distribution",
+  "modelKey": "distributions.visitor",
+  "ownModelKey": "distributions.visitor.own",
+  "otherModelKey": "distributions.visitor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "distributions",
+  "name": "commissionRange",
+  "label": "بازه کمیسیون",
+  "extension": "distribution",
+  "modelKey": "distributions.commissionRange",
+  "ownModelKey": "distributions.commissionRange.own",
+  "otherModelKey": "distributions.commissionRange.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "distributions",
+  "name": "distributor",
+  "label": "موزع",
+  "extension": "distribution",
+  "modelKey": "distributions.distributor",
+  "ownModelKey": "distributions.distributor.own",
+  "otherModelKey": "distributions.distributor.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "distributions",
+  "name": "driver",
+  "label": "راننده",
+  "extension": "distribution",
+  "modelKey": "distributions.driver",
+  "ownModelKey": "distributions.driver.own",
+  "otherModelKey": "distributions.driver.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "distributions",
+  "name": "distribution",
+  "label": "تحویل فاکتور جهت توزیع",
+  "extension": "distribution",
+  "modelKey": "distributions.distribution",
+  "ownModelKey": "distributions.distribution.own",
+  "otherModelKey": "distributions.distribution.other",
+  "shortcutPerms": true
+ },
+ {
+  "app": "moadian",
+  "name": "keysanfactor",
+  "label": "تنظیمات مودیان",
+  "extension": "MOADIAN",
+  "modelKey": "moadian.keysanfactor",
+  "ownModelKey": "moadian.keysanfactor.own",
+  "otherModelKey": "moadian.keysanfactor.other",
+  "shortcutPerms": false
+ }
+]
